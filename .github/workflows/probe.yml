@@ -1,0 +1,39 @@
+name: Probe sources
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        run: |
+          cat > /tmp/p.py <<'PY'
+          import sys,urllib.request,re
+          UA={"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"}
+          for u in sys.stdin.read().split():
+              try:
+                  d=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=25).read().decode('utf8','ignore')
+                  ids=set(re.findall(r'/id(\d{6,})',d))
+                  print("RESULT OK",len(d),"ids",len(ids),"free",len(re.findall(r'free|gratis|kostenlos',d,re.I)),u)
+              except Exception as e:
+                  print("RESULT FAIL",str(e)[:50],u)
+          PY
+          python3 /tmp/p.py <<'EOF2'
+          https://www.igeeksblog.com/ios-apps-price-drop/
+          https://www.appticker.de/
+          https://www.appticker.de/rss
+          https://appadvice.com/apps-gone-free
+          https://appadvice.com/rss.xml
+          https://9to5mac.com/feed/
+          https://9to5mac.com/guides/app-deals/feed/
+          https://www.macstories.net/tag/macstoriesdeals/feed/
+          https://www.macstories.net/feed/
+          https://www.iphonehacks.com/feed
+          https://www.dealabs.com/rss/groupe/applications
+          https://www.hotukdeals.com/rss/tag/ios
+          https://www.pepper.pl/rss/grupa/aplikacje
+          https://www.slickdeals.net/newsearch.php?q=ios+app+free&searchin=first&rss=1
+          https://appshopper.com/feed/
+          https://www.appsliced.co/
+          https://www.iphoneness.com/feed/
+          https://www.macrumors.com/macrumors.xml
+          EOF2
