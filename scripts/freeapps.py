@@ -11,6 +11,13 @@ FEEDS = [
     "https://www.mydealz.de/rss/gruppe/apps",
     "https://www.iphone-ticker.de/feed/",
 ]
+# مصادر موثوقة: (اسم، رابط، نوع) — نتحقق من وجود كلمة free قرب رابط التطبيق ثم من السعر الحقيقي
+EXTRA = [
+    ("iGeeksBlog", "https://www.igeeksblog.com/ios-apps-price-drop/", "page"),
+    ("MacStories Deals", "https://www.macstories.net/tag/macstoriesdeals/feed/", "feed"),
+    ("Dealabs", "https://www.dealabs.com/rss/groupe/applications", "feed"),
+    ("Pepper.pl", "https://www.pepper.pl/rss/grupa/aplikacje", "feed"),
+]
 FREE_RE = re.compile(r"(kostenlos|gratis|free|0\s?(€|eur)|0,00|statt|zeitweise)", re.I)
 IOS_RE = re.compile(r"(ios|iphone|ipad|app store|apple)", re.I)
 ANDROID_RE = re.compile(r"(google play|playstore|android only|wearos|watchface)", re.I)
@@ -71,13 +78,50 @@ def candidates():
                 out.setdefault(m.group(1), title)
     return out
 
+def near_free(blob, m):
+    w = blob[max(0, m.start() - 300): m.end() + 300]
+    return re.search(r"(free|gratis|kostenlos|gratuit|za darmo|\\$0|0\\s?€)", w, re.I) is not None
+
+def extra_candidates():
+    out = {}
+    for name, url, kind in EXTRA:
+        txt = get(url)
+        if not txt:
+            print("extra failed", url); continue
+        if kind == "page":
+            blobs = [html.unescape(txt)]
+        else:
+            try:
+                root = ET.fromstring(txt)
+            except Exception:
+                print("parse failed", url); continue
+            blobs = []
+            for it in root.iter("item"):
+                pd = it.findtext("pubDate") or ""
+                try:
+                    import email.utils
+                    ts = email.utils.parsedate_to_datetime(pd).timestamp()
+                    if time.time() - ts > 36 * 3600:
+                        continue
+                except Exception:
+                    pass
+                blobs.append(html.unescape(ET.tostring(it, encoding="unicode")))
+        for b in blobs:
+            for m in APP_RE.finditer(b):
+                if near_free(b, m):
+                    out.setdefault(m.group(1), name)
+    return out
+
 def main():
     try:
         state = json.load(open(STATE))
     except Exception:
         state = {}
     sent = 0
-    for aid, title in candidates().items():
+    cands = {k: (v, False) for k, v in candidates().items()}
+    for k, v in extra_candidates().items():
+        cands.setdefault(k, (v, True))
+    for aid, (title, trusted) in cands.items():
         if aid in state and time.time() - state[aid] < 14 * 86400:
             continue
         a, cc = lookup(aid)
@@ -98,7 +142,7 @@ def main():
         if not a.get("trackName") or a.get("kind") != "software":
             continue
         # تجاهل التطبيقات المجانية دائماً مع مشتريات داخلية: العنوان يجب أن يوحي بالعرض
-        if not re.search(r"(statt|kostenlos|gratis|free|zeitweise|0\s?€)", title, re.I):
+        if not trusted and not re.search(r"(statt|kostenlos|gratis|free|zeitweise|0\s?€)", title, re.I):
             continue
         name = a["trackName"]
         link = a.get("trackViewUrl", "").split("?")[0]
@@ -106,7 +150,7 @@ def main():
                f"📱 {name}\n"
                f"🏷️ السعر الآن: {ltr('0')}\n"
                f"🗂️ الفئة: {a.get('primaryGenreName','')}\n"
-               f"📝 {title}\n\n"
+               f"📝 {'المصدر: ' + title if trusted else title}\n\n"
                f"🔗 {link}\n\n⚠️ تأكد من السعر في المتجر قبل التحميل، فالعرض قد ينتهي في أي لحظة.")
         if tg(msg):
             state[aid] = time.time(); sent += 1
