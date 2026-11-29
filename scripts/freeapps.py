@@ -144,6 +144,17 @@ def main():
         # تجاهل التطبيقات المجانية دائماً مع مشتريات داخلية: العنوان يجب أن يوحي بالعرض
         if not trusted and not re.search(r"(statt|kostenlos|gratis|free|zeitweise|0\s?€)", title, re.I):
             continue
+        if a.get("isGameCenterEnabled"):
+            continue
+        if re.search(r"\b(game|games|gameplay|multiplayer|spiel|spiele|levels?)\b", (a.get("description") or "")[:700], re.I):
+            continue
+        # استبعاد التطبيقات التي فيها شراء داخلي/اشتراك: صفحة المتجر تعرض "Kostenlos · In-App-Käufe"
+        page = get((a.get("trackViewUrl") or "").split("?")[0], 2)
+        if not page:
+            continue  # لا نرسل دون تحقق، نعيد المحاولة في الساعة القادمة
+        if re.search(r"In-App-K|In-App Purchases|Achats intégrés|Subscriptions|Abonnements", page):
+            state[aid] = time.time()  # لا نعيد فحصه
+            continue
         name = a["trackName"]
         link = a.get("trackViewUrl", "").split("?")[0]
         msg = ("🆓 تطبيق آيفون أصبح مجانياً لفترة محدودة\n\n"
