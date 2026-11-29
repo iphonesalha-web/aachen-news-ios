@@ -1,0 +1,22 @@
+name: Probe sources
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        run: |
+          cat > /tmp/p.py <<'PY'
+          import urllib.request,urllib.parse,json,re
+          UA={"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"}
+          def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=25).read().decode('utf8','ignore')
+          r=json.loads(get("https://itunes.apple.com/search?term="+urllib.parse.quote("MSR Easy Connect")+"&entity=software&country=de&limit=3"))["results"]
+          for a in r:
+              print("RESULT app",a["trackId"],a["trackName"],a["price"],a.get("isGameCenterEnabled"),a.get("primaryGenreName"))
+              try:
+                  h=get(a["trackViewUrl"])
+                  print("RESULT   page",len(h),"IAP-de",bool(re.search(r'In-App-K',h)),"IAP-en",bool(re.search(r'In-App Purchases',h)),"offers",re.findall(r'"offers":\{[^}]{0,150}',h)[:1])
+                  print("RESULT   ctx",re.findall(r'.{60}In-App.{60}',h)[:2])
+              except Exception as e: print("RESULT   page fail",e)
+          PY
+          python3 /tmp/p.py
