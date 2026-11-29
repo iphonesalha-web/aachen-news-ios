@@ -80,7 +80,7 @@ def candidates():
 
 def near_free(blob, m):
     w = blob[max(0, m.start() - 300): m.end() + 300]
-    return re.search(r"(free|gratis|kostenlos|gratuit|za darmo|\\$0|0\\s?€)", w, re.I) is not None
+    return re.search(r"(free|gratis|kostenlos|gratuit|za darmo|\$0|0\s?€)", w, re.I) is not None
 
 def extra_candidates():
     out = {}
