@@ -112,6 +112,68 @@ def extra_candidates():
                     out.setdefault(m.group(1), name)
     return out
 
+WATCH = "data/freeapps_watch.json"
+TOP_URLS = [
+    "https://itunes.apple.com/de/rss/toppaidapplications/limit=200/json",
+    "https://itunes.apple.com/us/rss/toppaidapplications/limit=200/json",
+    "https://itunes.apple.com/gb/rss/toppaidapplications/limit=200/json",
+    "https://rss.applemarketingtools.com/api/v2/de/apps/top-paid/100/apps.json",
+]
+WATCH_MAX = 1500
+
+def top_paid_ids():
+    ids = []
+    for u in TOP_URLS:
+        t = get(u, 2)
+        try:
+            j = json.loads(t)
+        except Exception:
+            print("top list failed", u); continue
+        if "feed" in j and "entry" in j["feed"]:
+            for e in j["feed"]["entry"]:
+                try:
+                    ids.append(str(e["id"]["attributes"]["im:id"]))
+                except Exception:
+                    pass
+        elif "feed" in j and "results" in j["feed"]:
+            ids += [str(r["id"]) for r in j["feed"]["results"]]
+    return ids
+
+def watch_candidates():
+    """نراقب سعر أشهر التطبيقات المدفوعة كل ساعة: من >0 إلى 0 = أصبح مجاناً الآن (أسرع من أي موقع أخبار)."""
+    try:
+        w = json.load(open(WATCH))
+    except Exception:
+        w = {}
+    for i in top_paid_ids():
+        w.setdefault(i, None)
+    ids = list(w.keys())
+    if len(ids) > WATCH_MAX:  # نحذف الأقدم (الأولى إدراجاً)
+        for i in ids[: len(ids) - WATCH_MAX]:
+            w.pop(i, None)
+        ids = list(w.keys())
+    out = {}
+    for k in range(0, len(ids), 150):
+        batch = ids[k:k + 150]
+        t = get("https://itunes.apple.com/lookup?country=de&id=" + ",".join(batch), 2)
+        try:
+            res = json.loads(t).get("results", [])
+        except Exception:
+            continue
+        for a in res:
+            i = str(a.get("trackId"))
+            price = a.get("price")
+            if price is None:
+                continue
+            prev = w.get(i)
+            if prev is not None and prev > 0 and price == 0:
+                out[i] = "Apple App Store (انخفاض سعر من " + str(prev) + "€)"
+            w[i] = price
+    os.makedirs("data", exist_ok=True)
+    json.dump(w, open(WATCH, "w"))
+    print("watching", len(w), "apps; price-drops to free:", len(out))
+    return out
+
 def main():
     try:
         state = json.load(open(STATE))
@@ -119,6 +181,8 @@ def main():
         state = {}
     sent = 0
     cands = {k: (v, False) for k, v in candidates().items()}
+    for k, v in watch_candidates().items():
+        cands[k] = (v, True)
     for k, v in extra_candidates().items():
         cands.setdefault(k, (v, True))
     print("candidates:", len(cands))
