@@ -119,7 +119,11 @@ TOP_URLS = [
     "https://itunes.apple.com/gb/rss/toppaidapplications/limit=200/json",
     "https://rss.applemarketingtools.com/api/v2/de/apps/top-paid/100/apps.json",
 ]
-WATCH_MAX = 1500
+WATCH_MAX = 3000
+GENRES = [6000, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6009, 6010, 6011, 6012, 6013, 6015, 6016, 6017, 6018, 6020, 6023, 6024]
+for _cc in ("de", "us"):
+    for _g in GENRES:
+        TOP_URLS.append(f"https://itunes.apple.com/{_cc}/rss/toppaidapplications/genre={_g}/limit=100/json")
 
 def top_paid_ids():
     ids = []
