@@ -121,38 +121,51 @@ def main():
     cands = {k: (v, False) for k, v in candidates().items()}
     for k, v in extra_candidates().items():
         cands.setdefault(k, (v, True))
+    print("candidates:", len(cands))
     for aid, (title, trusted) in cands.items():
         if aid in state and time.time() - state[aid] < 14 * 86400:
+            print("skip", aid, "if aid in state and time.time() - state[aid] < 14 * 86400:")
             continue
         a, cc = lookup(aid)
         if not a or a.get("price", 1) != 0:
+            print("skip", aid, "if not a or a.get('price', 1) != 0:")
             continue
         devs = " ".join(a.get("supportedDevices", [])).lower()
         if a.get("supportedDevices") and "iphone" not in devs:
+            print("skip", aid, "if a.get('supportedDevices') and 'iphone' not in devs:")
             continue
         genres = [g.lower() for g in a.get("genres", [])]
         gids = {str(x) for x in a.get("genreIds", [])} | {str(a.get("primaryGenreId", ""))}
         # الألعاب: المعرف 6014 وتصنيفاتها الفرعية 7001-7019 (الاسم يتغير حسب اللغة: Games/Spiele)
         if "6014" in gids or any(7001 <= int(g) <= 7019 for g in gids if g.isdigit()):
+            print("skip", aid, "if '6014' in gids or any(7001 <= int(g) <= 7019 for g in gid")
             continue
         if any(g in ("games", "spiele") for g in genres):
+            print("skip", aid, "if any(g in ('games', 'spiele') for g in genres):")
             continue
         if re.search(r"\b(spiel|game|games|rpg|puzzle|spiele)\b", title, re.I):
+            print("skip", aid, "if re.search(r'\b(spiel|game|games|rpg|puzzle|spiele)\b', ti")
             continue
         if not a.get("trackName") or a.get("kind") != "software":
+            print("skip", aid, "if not a.get('trackName') or a.get('kind') != 'software':")
             continue
         # تجاهل التطبيقات المجانية دائماً مع مشتريات داخلية: العنوان يجب أن يوحي بالعرض
         if not trusted and not re.search(r"(statt|kostenlos|gratis|free|zeitweise|0\s?€)", title, re.I):
+            print("skip", aid, "if not trusted and not re.search(r'(statt|kostenlos|gratis|f")
             continue
         if a.get("isGameCenterEnabled"):
+            print("skip", aid, "if a.get('isGameCenterEnabled'):")
             continue
         if re.search(r"\b(game|games|gameplay|multiplayer|spiel|spiele|levels?)\b", (a.get("description") or "")[:700], re.I):
+            print("skip", aid, "if re.search(r'\b(game|games|gameplay|multiplayer|spiel|spie")
             continue
         # استبعاد التطبيقات التي فيها شراء داخلي/اشتراك: صفحة المتجر تعرض "Kostenlos · In-App-Käufe"
         page = get((a.get("trackViewUrl") or "").split("?")[0], 2)
         if not page:
+            print("skip", aid, "page fetch failed")
             continue  # لا نرسل دون تحقق، نعيد المحاولة في الساعة القادمة
-        if re.search(r"In-App-K|In-App Purchases|Achats intégrés|Subscriptions|Abonnements", page):
+        if re.search(r"Kostenlos\s*·\s*In-App|Free\s*·\s*Offers In-App|In-App-Käufe</dt>|Offers In-App Purchases", page):
+            print("skip", aid, "IAP", a.get("trackName"))
             state[aid] = time.time()  # لا نعيد فحصه
             continue
         name = a["trackName"]
