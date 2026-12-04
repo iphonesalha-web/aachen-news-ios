@@ -7,7 +7,7 @@
    "bmw x1 e84 hilfsrahmen hinterachse"
   ],
   "must": [
-   "\\bx1\\b|e84",
+   "e84",
    "achsträger|achstraeger|achsträg|hilfsrahmen|achskörper|achsrahmen|achsbock|cradle|subframe"
   ],
   "exclude": "\\bsuche\\b|gesucht|vorderachs|vorne|e90|e46|e87",
