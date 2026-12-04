@@ -47,5 +47,5 @@ jobs:
           git add -A data/
           git diff --cached --quiet && { echo "no changes"; exit 0; }
           git commit -q -m "news: update"
-          git pull -q --rebase origin main
+          git pull -q --rebase -X theirs origin main
           git push -q
