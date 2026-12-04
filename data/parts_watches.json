@@ -8,7 +8,7 @@
   ],
   "must": [
    "\\bx1\\b|e84",
-   "achs|hilfsrahmen|achsk"
+   "achsträger|achstraeger|achsträg|hilfsrahmen|achskörper|achsrahmen|achsbock|cradle|subframe"
   ],
   "exclude": "\\bsuche\\b|gesucht|vorderachs|vorne|e90|e46|e87",
   "max_price": 250,
