@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""تنبيه عند نزول قطعة جديدة مطلوبة (مثلاً BMW X1 E84 Hinterachsträger) بسعر مناسب.
+المصادر: Kleinanzeigen (قراءة مباشرة) + eBay (إن وُجدت مفاتيح eBay في الأسرار)."""
+import os, re, json, html, time, base64, urllib.request, urllib.parse
+
+TOKEN = os.environ.get("TG_BOT_TOKEN", "")
+CHAT = os.environ.get("TG_CHAT_ID", "")
+EBAY_ID = os.environ.get("EBAY_CLIENT_ID", "")
+EBAY_SECRET = os.environ.get("EBAY_CLIENT_SECRET", "")
+STATE = "data/parts_state.json"
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
+      "Accept-Language": "de-DE,de;q=0.9"}
+
+# ===== إعدادات القطع المراقَبة (عدّل هنا) =====
+WATCHES = [
+    {
+        "name": "BMW X1 E84 — Hinterachsträger",
+        "queries": ["bmw x1 e84 hinterachsträger", "bmw x1 e84 achsträger hinten", "bmw x1 e84 hilfsrahmen hinterachse"],
+        "must": [r"\bx1\b|e84", r"achs|hilfsrahmen|achsk"],
+        "exclude": r"\bsuche\b|gesucht|vorderachs|vorne|e90|e46|e87",
+        "max_price": 700,        # ننبّه فقط إن كان السعر أقل أو يساوي هذا (أو غير مذكور)
+    },
+]
+
+def get(url, headers=None, data=None, tries=2):
+    for i in range(tries):
+        try:
+            r = urllib.request.Request(url, headers=headers or UA, data=data)
+            return urllib.request.urlopen(r, timeout=30).read().decode("utf8", "ignore")
+        except Exception as e:
+            err = e
+            time.sleep(2 * (i + 1))
+    print("fetch failed", url[:90], err)
+    return ""
+
+def to_price(txt):
+    m = re.search(r"(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{1,2}))?\s*€", txt or "")
+    if not m:
+        return None
+    return float(m.group(1).replace(".", "") + ("." + m.group(2) if m.group(2) else ""))
+
+def kleinanzeigen(q):
+    out = []
+    url = "https://www.kleinanzeigen.de/s-" + urllib.parse.quote(q.replace(" ", "-")) + "/k0"
+    page = get(url)
+    for m in re.finditer(r'<article[^>]*data-adid="(\d+)"[^>]*data-href="([^"]+)"(.*?)</article>', page, re.S):
+        adid, href, blk = m.group(1), m.group(2), m.group(3)
+        t = re.search(r'"title":"(.*?)"', blk)
+        title = html.unescape(json.loads('"' + t.group(1) + '"')) if t else ""
+        if not title:
+            t2 = re.search(r'<a[^>]*ellipsis[^>]*>(.*?)</a>', blk, re.S)
+            title = html.unescape(re.sub(r"<[^>]+>", "", t2.group(1))).strip() if t2 else ""
+        pm = re.search(r'"price"\s*:\s*"?([\d.,]+)', blk)
+        price = float(pm.group(1).replace(",", ".")) if pm and re.fullmatch(r"\d+(\.\d+)?", pm.group(1).replace(",", ".")) else to_price(re.sub(r"<[^>]+>", " ", blk))
+        out.append({"id": "ka" + adid, "title": title, "price": price,
+                    "url": "https://www.kleinanzeigen.de" + href, "src": "Kleinanzeigen"})
+    return out
+
+def ebay_token():
+    auth = base64.b64encode(f"{EBAY_ID}:{EBAY_SECRET}".encode()).decode()
+    t = get("https://api.ebay.com/identity/v1/oauth2/token",
+            {"Authorization": "Basic " + auth, "Content-Type": "application/x-www-form-urlencoded"},
+            urllib.parse.urlencode({"grant_type": "client_credentials", "scope": "https://api.ebay.com/oauth/api_scope"}).encode())
+    try:
+        return json.loads(t)["access_token"]
+    except Exception:
+        return ""
+
+def ebay(q, tok, maxp):
+    if not tok:
+        return []
+    params = urllib.parse.urlencode({"q": q, "sort": "newlyListed", "limit": "50",
+                                     "filter": f"price:[..{int(maxp)}],priceCurrency:EUR,conditions:{{USED}}"})
+    t = get("https://api.ebay.com/buy/browse/v1/item_summary/search?" + params,
+            {"Authorization": "Bearer " + tok, "X-EBAY-C-MARKETPLACE-ID": "EBAY_DE"})
+    out = []
+    try:
+        for it in json.loads(t).get("itemSummaries", []):
+            out.append({"id": "eb" + it["itemId"], "title": it.get("title", ""),
+                        "price": float(it.get("price", {}).get("value", 0)) or None,
+                        "url": it.get("itemWebUrl", ""), "src": "eBay"})
+    except Exception:
+        pass
+    return out
+
+def ltr(s):
+    return "⁦" + s + "⁩"
+
+def tg(text):
+    data = urllib.parse.urlencode({"chat_id": CHAT, "text": text}).encode()
+    try:
+        urllib.request.urlopen(urllib.request.Request(
+            f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=data), timeout=25).read()
+        return True
+    except Exception as e:
+        print("telegram error", e)
+        return False
+
+def main():
+    try:
+        state = json.load(open(STATE))
+    except Exception:
+        state = {}
+    first_run = not state
+    tok = ebay_token() if EBAY_ID and EBAY_SECRET else ""
+    if EBAY_ID and not tok:
+        print("ebay token failed")
+    sent = 0
+    for w in WATCHES:
+        found = {}
+        for q in w["queries"]:
+            for it in kleinanzeigen(q) + ebay(q, tok, w["max_price"]):
+                found.setdefault(it["id"], it)
+        print(w["name"], "found", len(found))
+        for it in found.values():
+            if it["id"] in state:
+                continue
+            ok = all(re.search(p, it["title"], re.I) for p in w["must"]) and not re.search(w["exclude"], it["title"], re.I)
+            state[it["id"]] = time.time()      # نسجّله دائماً حتى لا يعاد فحصه
+            if not ok:
+                continue
+            if it["price"] is not None and it["price"] > w["max_price"]:
+                continue
+            if first_run:
+                continue                         # أول تشغيل: نسجّل الموجود فقط دون إغراق المحادثة
+            price = (ltr(f"{it['price']:.0f} €") if it["price"] is not None else "غير مذكور (VB)")
+            msg = (f"🔧 قطعة جديدة: {w['name']}\n\n"
+                   f"📝 {it['title']}\n💶 السعر: {price}\n🛒 {it['src']}\n\n🔗 {it['url']}")
+            if tg(msg):
+                sent += 1
+            if sent >= 8:
+                break
+    if first_run:
+        print("first run: baseline saved,", len(state), "ads")
+    # تنظيف الأقدم من 60 يوماً
+    now = time.time()
+    state = {k: v for k, v in state.items() if now - v < 60 * 86400}
+    os.makedirs("data", exist_ok=True)
+    json.dump(state, open(STATE, "w"))
+    print("sent", sent)
+
+if __name__ == "__main__":
+    main()
