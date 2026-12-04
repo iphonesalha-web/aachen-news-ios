@@ -7,24 +7,16 @@ jobs:
       - name: Probe
         run: |
           cat > /tmp/p.py <<'PY'
-          import sys,urllib.request,re
+          import urllib.request,re
           UA={"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124.0 Safari/537.36","Accept-Language":"de-DE,de;q=0.9"}
-          for u in sys.stdin.read().split():
-              try:
-                  d=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=25).read().decode('utf8','ignore')
-                  print("RESULT OK",len(d),"items",len(re.findall(r'<item>|s-item__title|ad-listitem|aditem',d)),"x1",len(re.findall(r'X1',d)),u[:110])
-                  print("RESULT   head",re.sub(r'\s+',' ',d[:120]))
-              except Exception as e:
-                  print("RESULT FAIL",str(e)[:60],u[:110])
+          u="https://www.kleinanzeigen.de/s-bmw-x1-e84-achstraeger/k0"
+          d=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=25).read().decode('utf8','ignore')
+          i=d.find('data-adid')
+          print("RESULT idx",i, "articles",len(re.findall(r'<article',d)))
+          seg=d[i-200:i+2500]
+          for l in re.sub(r'>\s*<','>\n<',seg).split('\n')[:45]:
+              print("RESULT",l[:230])
+          print("RESULT jsonld",len(re.findall(r'application/ld\+json',d)))
+          print("RESULT sorted-url", re.findall(r'href="(/s-[^"]*sortierung[^"]*)"',d)[:2])
           PY
-          python3 /tmp/p.py <<'EOF2'
-          https://www.ebay.de/sch/i.html?_nkw=BMW+X1+E84+Achstr%C3%A4ger+Hinterachse&_sop=10&_rss=1
-          https://www.ebay.de/sch/i.html?_nkw=BMW+X1+E84+Achstr%C3%A4ger+Hinterachse&_sop=10
-          https://www.kleinanzeigen.de/s-bmw-x1-e84-achstraeger/k0
-          https://www.kleinanzeigen.de/s-anzeigen/bmw-x1-e84-hinterachstraeger/k0
-          https://www.autoscout24.de/
-          https://www.ebay.com/sch/i.html?_nkw=BMW+X1+E84+rear+subframe&_sop=10&_rss=1
-          https://www.ebay.co.uk/sch/i.html?_nkw=BMW+X1+E84+rear+subframe&_sop=10&_rss=1
-          https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz?keyword=bmw+x1+e84+hinterachstraeger
-          https://www.2ememain.be/
-          EOF2
+          python3 /tmp/p.py
