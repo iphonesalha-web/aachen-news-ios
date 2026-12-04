@@ -18,7 +18,7 @@ WATCHES = [
         "queries": ["bmw x1 e84 hinterachsträger", "bmw x1 e84 achsträger hinten", "bmw x1 e84 hilfsrahmen hinterachse"],
         "must": [r"\bx1\b|e84", r"achs|hilfsrahmen|achsk"],
         "exclude": r"\bsuche\b|gesucht|vorderachs|vorne|e90|e46|e87",
-        "max_price": 700,        # ننبّه فقط إن كان السعر أقل أو يساوي هذا (أو غير مذكور)
+        "max_price": 250,        # ننبّه فقط إن كان السعر أقل أو يساوي هذا (أو غير مذكور)
     },
 ]
 
