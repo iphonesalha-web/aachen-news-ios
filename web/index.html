@@ -47,8 +47,11 @@ const CATS = [
   { id: "germany", name: "ألمانيا 🇩🇪" },
   { id: "papers", name: "الصحف الألمانية 📰" },
   { id: "lebanon", name: "لبنان 🇱🇧" },
-  { id: "tech", name: "التقنية والذكاء الاصطناعي 🤖" }
+  { id: "tech", name: "التقنية والذكاء الاصطناعي 🤖" },
+  { id: "parts", name: "القطع 🔧" }
 ];
+const PARTS_URL = "https://raw.githubusercontent.com/iphonesalha-web/aachen-news-ios/main/data/parts_status.json";
+let parts = { watches: [], bot: "", updated: null };
 let data = { updated: null, items: [] };
 let current = "aachen";
 
@@ -70,9 +73,45 @@ function renderTabs() {
   });
 }
 
+function renderParts() {
+  const list = document.getElementById("list");
+  const add = document.createElement("article");
+  add.className = "card";
+  add.innerHTML = `<h2>إضافة قطعة للمراقبة</h2><p>أرسل للبوت في تيليجرام:<br><b dir="ltr">بحث اسم القطعة السعر</b><br>مثال: <span dir="ltr">بحث bmw x1 e84 hinterachsträger 250</span><br>للحذف: <b>حذف رقم</b> — للعرض: <b>قائمة</b></p><a class="src" target="_blank"></a>`;
+  const a0 = add.querySelector(".src");
+  a0.href = parts.bot ? "https://t.me/" + parts.bot : "#";
+  a0.textContent = "فتح البوت في تيليجرام";
+  list.appendChild(add);
+  if (!parts.watches.length) {
+    const e = document.createElement("div");
+    e.className = "empty";
+    e.textContent = "لا توجد قطع قيد المراقبة حالياً";
+    list.appendChild(e);
+    return;
+  }
+  parts.watches.forEach(w => {
+    const c = document.createElement("article");
+    c.className = "card";
+    c.innerHTML = `<div class="tag"></div><h2></h2><div class="ads"></div>`;
+    c.querySelector(".tag").textContent = `حتى ${w.max_price} € · ${w.count} إعلان مطابق`;
+    c.querySelector("h2").textContent = w.name;
+    const box = c.querySelector(".ads");
+    (w.cheapest || []).forEach(m => {
+      const p = document.createElement("p");
+      const a = document.createElement("a");
+      a.className = "src"; a.target = "_blank"; a.href = m.url;
+      a.textContent = `${m.price} € — ${m.title} (${m.src})`;
+      p.appendChild(a);
+      box.appendChild(p);
+    });
+    list.appendChild(c);
+  });
+}
+
 function renderList() {
   const list = document.getElementById("list");
   list.innerHTML = "";
+  if (current === "parts") { renderParts(); return; }
   const tab = CATS.find(c => c.id === current);
   const cats = tab.group || [tab.id];
   const items = data.items.filter(i => cats.includes(i.cat));
@@ -107,6 +146,12 @@ async function load() {
     localStorage.setItem("news", JSON.stringify(data));
   } catch (e) {
     try { data = JSON.parse(localStorage.getItem("news")) || data; } catch (_) {}
+  }
+  try {
+    const r2 = await fetch(PARTS_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (r2.ok) { parts = await r2.json(); localStorage.setItem("parts", JSON.stringify(parts)); }
+  } catch (e) {
+    try { parts = JSON.parse(localStorage.getItem("parts")) || parts; } catch (_) {}
   }
   document.getElementById("meta").textContent = data.updated
     ? "آخر تحديث: " + fmt(data.updated)

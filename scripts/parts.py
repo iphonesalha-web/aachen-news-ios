@@ -8,6 +8,9 @@ CHAT = os.environ.get("TG_CHAT_ID", "")
 EBAY_ID = os.environ.get("EBAY_CLIENT_ID", "")
 EBAY_SECRET = os.environ.get("EBAY_CLIENT_SECRET", "")
 STATE = "data/parts_state.json"
+WATCHES_FILE = "data/parts_watches.json"
+OFFSET_FILE = "data/parts_offset.json"
+STATUS_FILE = "data/parts_status.json"
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
       "Accept-Language": "de-DE,de;q=0.9"}
 
@@ -96,47 +99,122 @@ def tg(text):
         print("telegram error", e)
         return False
 
-def main():
+def load_json(path, default):
     try:
-        state = json.load(open(STATE))
+        return json.load(open(path))
     except Exception:
-        state = {}
-    first_run = not state
+        return default
+
+def save_json(path, obj):
+    os.makedirs("data", exist_ok=True)
+    json.dump(obj, open(path, "w"), ensure_ascii=False, indent=1)
+
+def tg_api(method, **params):
+    data = urllib.parse.urlencode(params).encode()
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(
+            f"https://api.telegram.org/bot{TOKEN}/{method}", data=data), timeout=30).read()
+        return json.loads(r)
+    except Exception as e:
+        print("tg api error", method, e)
+        return {}
+
+def handle_commands(watches):
+    """أوامر من تيليجرام: بحث <اسم> <سعر> | قائمة | حذف <رقم>"""
+    off = load_json(OFFSET_FILE, {}).get("offset", 0)
+    res = tg_api("getUpdates", offset=off, timeout=0, allowed_updates=json.dumps(["message"]))
+    changed = False
+    for u in res.get("result", []):
+        off = max(off, u["update_id"] + 1)
+        m = u.get("message") or {}
+        if str((m.get("chat") or {}).get("id")) != str(CHAT):
+            continue
+        text = (m.get("text") or "").strip()
+        parts = text.replace("/", "", 1).split(None, 1) if text.startswith("/") else text.split(None, 1)
+        if not parts:
+            continue
+        cmd = parts[0].lower().lstrip("/")
+        arg = parts[1].strip() if len(parts) > 1 else ""
+        if cmd in ("بحث", "watch", "add", "اضافة", "أضف", "اضف"):
+            mm = re.match(r"^(.*?)[\s]+(\d{1,5})\s*(?:€|eur|يورو)?$", arg, re.I)
+            if not mm or not mm.group(1).strip():
+                tg("اكتب هكذا: بحث اسم القطعة السعر\nمثال: بحث bmw x1 e84 hinterachsträger 250")
+                continue
+            q, price = mm.group(1).strip(), int(mm.group(2))
+            words = [w for w in re.split(r"\s+", q) if len(w) >= 2]
+            watches.append({"id": str(int(time.time())), "name": q, "queries": [q],
+                            "must": [re.escape(w) for w in words],
+                            "exclude": r"\bsuche\b|gesucht", "max_price": price, "new": True})
+            changed = True
+            tg(f"✅ أضفت للمراقبة:\n🔎 {q}\n💶 أقصى سعر: {ltr(str(price) + ' €')}\nسأخبرك عند ظهور إعلان جديد (الفحص كل ساعة).")
+        elif cmd in ("قائمة", "list", "قائمه"):
+            if not watches:
+                tg("لا توجد قطع قيد المراقبة.")
+            else:
+                tg("📋 القطع قيد المراقبة:\n" + "\n".join(
+                    f"{n}. {w['name']} — حتى {ltr(str(w['max_price']) + ' €')}" for n, w in enumerate(watches, 1)))
+        elif cmd in ("حذف", "delete", "remove", "احذف"):
+            try:
+                n = int(arg)
+                w = watches.pop(n - 1)
+                changed = True
+                tg(f"🗑️ حذفت: {w['name']}")
+            except Exception:
+                tg("اكتب: حذف رقم\nمثال: حذف 2 (الأرقام من أمر: قائمة)")
+    save_json(OFFSET_FILE, {"offset": off})
+    return changed
+
+def main():
+    state = load_json(STATE, {})
+    watches = load_json(WATCHES_FILE, None)
+    if watches is None:
+        watches = [dict(w, id="0") for w in WATCHES]
+        for w in watches:
+            w["new"] = not bool(state)      # ملف الحالة موجود = القطعة الأصلية سبق تسجيل إعلاناتها
+    handle_commands(watches)
     tok = ebay_token() if EBAY_ID and EBAY_SECRET else ""
     if EBAY_ID and not tok:
         print("ebay token failed")
     sent = 0
-    for w in WATCHES:
+    status = {"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "bot": "", "watches": []}
+    me = tg_api("getMe").get("result", {})
+    if me.get("username"):
+        status["bot"] = me["username"]
+    for w in watches:
         found = {}
         for q in w["queries"]:
             for it in kleinanzeigen(q) + ebay(q, tok, w["max_price"]):
                 found.setdefault(it["id"], it)
-        print(w["name"], "found", len(found))
+        print(w["name"], "found", len(found), "baseline" if w.get("new") else "")
+        matches = []
         for it in found.values():
-            if it["id"] in state:
-                continue
             ok = all(re.search(p, it["title"], re.I) for p in w["must"]) and not re.search(w["exclude"], it["title"], re.I)
-            state[it["id"]] = time.time()      # نسجّله دائماً حتى لا يعاد فحصه
-            if not ok:
+            if ok:
+                matches.append(it)
+            key = w["id"] + ":" + it["id"]
+            if key in state or (w["id"] == "0" and it["id"] in state):
                 continue
+            state[key] = time.time()           # نسجّله دائماً حتى لا يعاد فحصه
+            if not ok or w.get("new"):
+                continue                        # أول فحص للقطعة: نسجّل الموجود فقط دون إغراق المحادثة
             if it["price"] is not None and it["price"] > w["max_price"]:
                 continue
-            if first_run:
-                continue                         # أول تشغيل: نسجّل الموجود فقط دون إغراق المحادثة
             price = (ltr(f"{it['price']:.0f} €") if it["price"] is not None else "غير مذكور (VB)")
             msg = (f"🔧 قطعة جديدة: {w['name']}\n\n"
                    f"📝 {it['title']}\n💶 السعر: {price}\n🛒 {it['src']}\n\n🔗 {it['url']}")
-            if tg(msg):
+            if tg(msg) and sent < 50:
                 sent += 1
-            if sent >= 8:
-                break
-    if first_run:
-        print("first run: baseline saved,", len(state), "ads")
-    # تنظيف الأقدم من 60 يوماً
+        w.pop("new", None)
+        priced = sorted([m for m in matches if m["price"] is not None], key=lambda m: m["price"])
+        status["watches"].append({
+            "name": w["name"], "max_price": w["max_price"], "count": len(matches),
+            "cheapest": [{"title": m["title"], "price": m["price"], "url": m["url"], "src": m["src"]} for m in priced[:5]],
+        })
     now = time.time()
     state = {k: v for k, v in state.items() if now - v < 60 * 86400}
-    os.makedirs("data", exist_ok=True)
-    json.dump(state, open(STATE, "w"))
+    save_json(STATE, state)
+    save_json(WATCHES_FILE, watches)
+    save_json(STATUS_FILE, status)
     print("sent", sent)
 
 if __name__ == "__main__":
