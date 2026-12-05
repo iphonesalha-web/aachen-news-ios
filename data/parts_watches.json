@@ -28,5 +28,19 @@
   "exclude": "kapsel|pads|gemahlen|löslich|250\\s?g|500\\s?g|\\bsuche\\b",
   "max_price": 14,
   "deals_only": true
+ },
+ {
+  "id": "1796500849255",
+  "name": "testteil xyz",
+  "queries": [
+   "testteil xyz"
+  ],
+  "must": [
+   "testteil",
+   "xyz"
+  ],
+  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
+  "max_price": 5,
+  "deals_only": true
  }
 ]
