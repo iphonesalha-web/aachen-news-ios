@@ -241,6 +241,8 @@ def main():
             if tg(msg) and sent < 50:
                 sent += 1
         w.pop("new", None)
+        for m in matches:
+            print("match", m["src"], m["price"], m["title"][:90])
         priced = sorted([m for m in matches if m["price"] is not None], key=lambda m: m["price"])
         status["watches"].append({
             "name": w["name"], "max_price": w["max_price"], "count": len(matches),
