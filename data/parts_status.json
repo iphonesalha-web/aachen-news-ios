@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T20:42:01Z",
+ "updated": "2026-12-05T21:09:49Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
@@ -8,6 +8,7 @@
    "max_price": 250,
    "count": 2,
    "deals": false,
+   "both": false,
    "cheapest": [
     {
      "title": "BMW X1 E84 sDrive18d Hinterachsträger Achsträger mit Stabilisator",
@@ -24,48 +25,57 @@
    ]
   },
   {
-   "id": "lav",
+   "id": "1796504985089",
    "name": "Lavazza Crema e Aroma 1kg",
    "max_price": 14,
-   "count": 0,
-   "deals": true,
-   "cheapest": []
-  },
-  {
-   "id": "1796503320126",
-   "name": "BMW e87 kardanwelle",
-   "max_price": 100,
-   "count": 31,
+   "count": 3,
    "deals": false,
+   "both": true,
    "cheapest": [
     {
-     "title": "BMW E81 E82 E87 116i 118i 120i Automatik Kardanwelle 7526116",
-     "price": 20.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-e81-e82-e87-116i-118i-120i-automatik-kardanwelle-7526116/3347378328-223-1952",
+     "title": "Lavazza Crema e Aroma Kaffeebohnen 1Kg",
+     "price": 10.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-crema-e-aroma-kaffeebohnen-1kg/3573246312-248-2033",
      "src": "Kleinanzeigen"
     },
     {
-     "title": "BMW E81 E87 E82 E88 118i 120i 116i Kardanwelle 7537311",
-     "price": 20.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-e81-e87-e82-e88-118i-120i-116i-kardanwelle-7537311/3450199356-223-1952",
+     "title": "Kaffeebohnen Lavazza Crema E Aroma 1kg NEU OVP",
+     "price": 12.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/kaffeebohnen-lavazza-crema-e-aroma-1kg-neu-ovp/3532015383-248-1040",
      "src": "Kleinanzeigen"
     },
     {
-     "title": "7537311 BMW E87 E81 E82 E88 118i 120i 116i 6-Gang Kardanwelle",
-     "price": 20.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/7537311-bmw-e87-e81-e82-e88-118i-120i-116i-6-gang-kardanwelle/3343733212-223-1916",
+     "title": "3x 1kg Lavazza Cafe Crema Classic e Aroma NEU ungeöffnet",
+     "price": 30.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/3x-1kg-lavazza-cafe-crema-classic-e-aroma-neu-ungeoeffnet/3557896439-248-16779",
+     "src": "Kleinanzeigen"
+    }
+   ]
+  },
+  {
+   "id": "1796504988166",
+   "name": "Lavazza Crema e Aroma 1kg",
+   "max_price": 14,
+   "count": 3,
+   "deals": false,
+   "both": true,
+   "cheapest": [
+    {
+     "title": "Lavazza Crema e Aroma Kaffeebohnen 1Kg",
+     "price": 10.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-crema-e-aroma-kaffeebohnen-1kg/3573246312-248-2033",
      "src": "Kleinanzeigen"
     },
     {
-     "title": "BMW 1 E81 E87 2007 Gelenkscheibe Hardyscheibe Kardanwelle hinten 1225624 FBT3428",
-     "price": 27.0,
-     "url": "https://www.ebay.de/itm/336926228569?_skw=BMW+e87+kardanwelle&hash=item4e725e4059:g:iKQAAeSw-B9rEDST",
-     "src": "eBay"
+     "title": "Kaffeebohnen Lavazza Crema E Aroma 1kg NEU OVP",
+     "price": 12.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/kaffeebohnen-lavazza-crema-e-aroma-1kg-neu-ovp/3532015383-248-1040",
+     "src": "Kleinanzeigen"
     },
     {
-     "title": "BMW e81 e82 e87 118d n47 Kardanwelle Schalter 7567953",
-     "price": 34.9,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-e81-e82-e87-118d-n47-kardanwelle-schalter-7567953/2253537526-223-7489",
+     "title": "3x 1kg Lavazza Cafe Crema Classic e Aroma NEU ungeöffnet",
+     "price": 30.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/3x-1kg-lavazza-cafe-crema-classic-e-aroma-neu-ungeoeffnet/3557896439-248-16779",
      "src": "Kleinanzeigen"
     }
    ]
