@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T20:08:44Z",
+ "updated": "2026-12-05T20:42:01Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
@@ -30,6 +30,45 @@
    "count": 0,
    "deals": true,
    "cheapest": []
+  },
+  {
+   "id": "1796503320126",
+   "name": "BMW e87 kardanwelle",
+   "max_price": 100,
+   "count": 31,
+   "deals": false,
+   "cheapest": [
+    {
+     "title": "BMW E81 E82 E87 116i 118i 120i Automatik Kardanwelle 7526116",
+     "price": 20.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-e81-e82-e87-116i-118i-120i-automatik-kardanwelle-7526116/3347378328-223-1952",
+     "src": "Kleinanzeigen"
+    },
+    {
+     "title": "BMW E81 E87 E82 E88 118i 120i 116i Kardanwelle 7537311",
+     "price": 20.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-e81-e87-e82-e88-118i-120i-116i-kardanwelle-7537311/3450199356-223-1952",
+     "src": "Kleinanzeigen"
+    },
+    {
+     "title": "7537311 BMW E87 E81 E82 E88 118i 120i 116i 6-Gang Kardanwelle",
+     "price": 20.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/7537311-bmw-e87-e81-e82-e88-118i-120i-116i-6-gang-kardanwelle/3343733212-223-1916",
+     "src": "Kleinanzeigen"
+    },
+    {
+     "title": "BMW 1 E81 E87 2007 Gelenkscheibe Hardyscheibe Kardanwelle hinten 1225624 FBT3428",
+     "price": 27.0,
+     "url": "https://www.ebay.de/itm/336926228569?_skw=BMW+e87+kardanwelle&hash=item4e725e4059:g:iKQAAeSw-B9rEDST",
+     "src": "eBay"
+    },
+    {
+     "title": "BMW e81 e82 e87 118d n47 Kardanwelle Schalter 7567953",
+     "price": 34.9,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-e81-e82-e87-118d-n47-kardanwelle-schalter-7567953/2253537526-223-7489",
+     "src": "Kleinanzeigen"
+    }
+   ]
   }
  ]
 }

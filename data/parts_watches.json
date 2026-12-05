@@ -28,5 +28,20 @@
   "exclude": "kapsel|pads|gemahlen|löslich|250\\s?g|500\\s?g|\\bsuche\\b",
   "max_price": 14,
   "deals_only": true
+ },
+ {
+  "id": "1796503320126",
+  "name": "BMW e87 kardanwelle",
+  "queries": [
+   "BMW e87 kardanwelle"
+  ],
+  "must": [
+   "BMW",
+   "e87",
+   "kardanwelle"
+  ],
+  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
+  "max_price": 100,
+  "deals_only": false
  }
 ]
