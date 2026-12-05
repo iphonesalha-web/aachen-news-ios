@@ -214,7 +214,7 @@ def process_issues(watches):
         if "pull_request" in it or not (it.get("title") or "").startswith("[watch]"):
             continue
         try:
-            req = json.loads(it.get("body") or "{}")
+            req, _ = json.JSONDecoder().raw_decode((it.get("body") or "{}").strip())
         except Exception:
             req = {}
         if req.get("op") == "add" and str(req.get("name", "")).strip():
