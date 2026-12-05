@@ -175,7 +175,8 @@ def handle_commands(watches):
             words = [w for w in re.split(r"\s+", q) if len(w) >= 2]
             watches.append({"id": str(int(time.time())), "name": q, "queries": [q],
                             "must": [re.escape(w) for w in words],
-                            "exclude": r"\bsuche\b|gesucht", "max_price": price, "new": True})
+                            "exclude": r"\bsuche\b|gesucht|kapsel|pads|gemahlen",
+                            "max_price": price, "new": True, "deals_only": deals})
             changed = True
             tg(f"✅ أضفت للمراقبة ({'عروض المتاجر' if deals else 'إعلانات مستعملة'}):\n🔎 {q}\n💶 أقصى سعر: {ltr(str(price) + ' €')}\nسأخبرك عند ظهور إعلان جديد (الفحص كل ساعة).")
         elif cmd in ("قائمة", "list", "قائمه"):
