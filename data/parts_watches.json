@@ -10,9 +10,10 @@
    "e84",
    "achsträger|achstraeger|achsträg|hilfsrahmen|achskörper|achsrahmen|achsbock|cradle|subframe"
   ],
-  "exclude": "\\bsuche\\b|gesucht|vorderachs|vorne|e90|e46|e87",
+  "exclude": "\\bsuche\\b|gesucht|vorderachs|vorne|\\bvorn\\b|front|e90|e46|e87|achsschenkel|zugstrebe|differen[zt]ial|getriebe|querlenker|längslenker|lenker|radträger|radlager|spurstange|traggelenk|federbein|stoßdämpfer|dämpfer|schwingarm|halter|konsole|\\blager\\b|buchse|antriebswelle|sensor|feder\\b|federn|bremse|sturz|\\bsatz\\b.*schraub|schrauben",
   "max_price": 250,
-  "id": "0"
+  "id": "0",
+  "min_price": 60
  },
  {
   "id": "lav",

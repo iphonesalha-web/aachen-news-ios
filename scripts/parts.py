@@ -20,7 +20,8 @@ WATCHES = [
         "name": "BMW X1 E84 — Hinterachsträger",
         "queries": ["bmw x1 e84 hinterachsträger", "bmw x1 e84 achsträger hinten", "bmw x1 e84 hilfsrahmen hinterachse"],
         "must": [r"e84", r"achsträger|achstraeger|achsträg|hilfsrahmen|achskörper|achsrahmen|achsbock|cradle|subframe"],
-        "exclude": r"\bsuche\b|gesucht|vorderachs|vorne|e90|e46|e87",
+        "exclude": r"\\bsuche\\b|gesucht|vorderachs|vorne|\\bvorn\\b|front|e90|e46|e87|achsschenkel|zugstrebe|differen[zt]ial|getriebe|querlenker|längslenker|lenker|radträger|radlager|spurstange|traggelenk|federbein|stoßdämpfer|dämpfer|schwingarm|halter|konsole|\\blager\\b|buchse|antriebswelle|sensor|feder\\b|federn|bremse|sturz|\\bsatz\\b.*schraub|schrauben",
+        "min_price": 60,
         "max_price": 250,        # ننبّه فقط إن كان السعر أقل أو يساوي هذا (أو غير مذكور)
     },
 ]
@@ -225,7 +226,7 @@ def main():
         matches = []
         for it in found.values():
             ok = all(re.search(p, it["title"], re.I) for p in w["must"]) and not re.search(w["exclude"], it["title"], re.I)
-            if ok:
+            if ok and (it["price"] is None or it["price"] >= w.get("min_price", 0)):
                 matches.append(it)
             key = w["id"] + ":" + it["id"]
             if key in state or (w["id"] == "0" and it["id"] in state):
@@ -233,7 +234,7 @@ def main():
             state[key] = time.time()           # نسجّله دائماً حتى لا يعاد فحصه
             if not ok or w.get("new"):
                 continue                        # أول فحص للقطعة: نسجّل الموجود فقط دون إغراق المحادثة
-            if it["price"] is not None and it["price"] > w["max_price"]:
+            if it["price"] is not None and (it["price"] > w["max_price"] or it["price"] < w.get("min_price", 0)):
                 continue
             price = (ltr(f"{it['price']:.0f} €") if it["price"] is not None else "غير مذكور (VB)")
             msg = (f"🔧 قطعة جديدة: {w['name']}\n\n"
