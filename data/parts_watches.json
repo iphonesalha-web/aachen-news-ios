@@ -13,5 +13,20 @@
   "exclude": "\\bsuche\\b|gesucht|vorderachs|vorne|e90|e46|e87",
   "max_price": 250,
   "id": "0"
+ },
+ {
+  "id": "lav",
+  "name": "Lavazza Crema e Aroma 1kg",
+  "queries": [
+   "lavazza crema e aroma"
+  ],
+  "must": [
+   "lavazza",
+   "crema"
+  ],
+  "exclude": "kapsel|pads|gemahlen|löslich|250\\s?g|500\\s?g|\\bsuche\\b",
+  "max_price": 14,
+  "new": true,
+  "deals_only": true
  }
 ]

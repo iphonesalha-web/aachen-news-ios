@@ -59,6 +59,36 @@ def kleinanzeigen(q):
                     "url": "https://www.kleinanzeigen.de" + href, "src": "Kleinanzeigen"})
     return out
 
+DEAL_FEEDS = [
+    ("mydealz", "https://www.mydealz.de/rss/new"),
+    ("mydealz", "https://www.mydealz.de/rss/hot"),
+    ("DealDoktor", "https://www.dealdoktor.de/feed/"),
+]
+_deals_cache = []
+
+def deal_items():
+    if _deals_cache:
+        return _deals_cache
+    import xml.etree.ElementTree as ET, hashlib
+    seen = set()
+    for src, url in DEAL_FEEDS:
+        txt = get(url)
+        try:
+            root = ET.fromstring(txt)
+        except Exception:
+            continue
+        for it in root.iter("item"):
+            title = html.unescape((it.findtext("title") or "").strip())
+            link = (it.findtext("link") or "").strip()
+            if not title or not link or link in seen:
+                continue
+            seen.add(link)
+            pm = re.search(r"(\d{1,4}(?:[.,]\d{1,2})?)\s?(?:€|eur)", title, re.I)
+            price = float(pm.group(1).replace(",", ".")) if pm else None
+            _deals_cache.append({"id": "dl" + hashlib.md5(link.encode()).hexdigest()[:12], "title": title,
+                                 "price": price, "url": link, "src": src})
+    return _deals_cache
+
 def ebay_token():
     auth = base64.b64encode(f"{EBAY_ID}:{EBAY_SECRET}".encode()).decode()
     t = get("https://api.ebay.com/identity/v1/oauth2/token",
@@ -135,7 +165,8 @@ def handle_commands(watches):
             continue
         cmd = parts[0].lower().lstrip("/")
         arg = parts[1].strip() if len(parts) > 1 else ""
-        if cmd in ("بحث", "watch", "add", "اضافة", "أضف", "اضف"):
+        if cmd in ("بحث", "watch", "add", "اضافة", "أضف", "اضف", "عرض", "deal"):
+            deals = cmd in ("عرض", "deal")
             mm = re.match(r"^(.*?)[\s]+(\d{1,5})\s*(?:€|eur|يورو)?$", arg, re.I)
             if not mm or not mm.group(1).strip():
                 tg("اكتب هكذا: بحث اسم القطعة السعر\nمثال: بحث bmw x1 e84 hinterachsträger 250")
@@ -146,7 +177,7 @@ def handle_commands(watches):
                             "must": [re.escape(w) for w in words],
                             "exclude": r"\bsuche\b|gesucht", "max_price": price, "new": True})
             changed = True
-            tg(f"✅ أضفت للمراقبة:\n🔎 {q}\n💶 أقصى سعر: {ltr(str(price) + ' €')}\nسأخبرك عند ظهور إعلان جديد (الفحص كل ساعة).")
+            tg(f"✅ أضفت للمراقبة ({'عروض المتاجر' if deals else 'إعلانات مستعملة'}):\n🔎 {q}\n💶 أقصى سعر: {ltr(str(price) + ' €')}\nسأخبرك عند ظهور إعلان جديد (الفحص كل ساعة).")
         elif cmd in ("قائمة", "list", "قائمه"):
             if not watches:
                 tg("لا توجد قطع قيد المراقبة.")
@@ -182,9 +213,13 @@ def main():
         status["bot"] = me["username"]
     for w in watches:
         found = {}
-        for q in w["queries"]:
-            for it in kleinanzeigen(q) + ebay(q, tok, w["max_price"]):
+        if w.get("deals_only"):
+            for it in deal_items():
                 found.setdefault(it["id"], it)
+        else:
+            for q in w["queries"]:
+                for it in kleinanzeigen(q) + ebay(q, tok, w["max_price"]):
+                    found.setdefault(it["id"], it)
         print(w["name"], "found", len(found), "baseline" if w.get("new") else "")
         matches = []
         for it in found.values():
