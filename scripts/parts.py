@@ -197,6 +197,53 @@ def handle_commands(watches):
     save_json(OFFSET_FILE, {"offset": off})
     return changed
 
+def process_issues(watches):
+    """طلبات من التطبيق: تُنشأ كـ Issue بعنوان [watch] من صاحب المستودع فقط."""
+    tok, repo = os.environ.get("GH_TOKEN", ""), os.environ.get("GH_REPO", "")
+    if not tok or not repo:
+        return False
+    owner = repo.split("/")[0]
+    hdr = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "User-Agent": "parts-bot"}
+    t = get(f"https://api.github.com/repos/{repo}/issues?state=open&creator={owner}&per_page=30", hdr)
+    try:
+        issues = json.loads(t)
+    except Exception:
+        return False
+    changed = False
+    for it in issues:
+        if "pull_request" in it or not (it.get("title") or "").startswith("[watch]"):
+            continue
+        try:
+            req = json.loads(it.get("body") or "{}")
+        except Exception:
+            req = {}
+        if req.get("op") == "add" and str(req.get("name", "")).strip():
+            q = re.sub(r"\s+", " ", str(req["name"]).strip())[:80]
+            price = int(float(req.get("max", 0)) or 0)
+            deals = bool(req.get("deals"))
+            words = [w for w in q.split(" ") if len(w) >= 2]
+            watches.append({"id": str(int(time.time() * 1000)), "name": q, "queries": [q],
+                            "must": [re.escape(w) for w in words],
+                            "exclude": r"\bsuche\b|gesucht|kapsel|pads|gemahlen",
+                            "max_price": price, "new": True, "deals_only": deals})
+            changed = True
+            tg(f"✅ أضفت من التطبيق ({'عروض المتاجر' if deals else 'إعلانات مستعملة'}):\n🔎 {q}\n💶 أقصى سعر: {ltr(str(price) + ' €')}")
+        elif req.get("op") == "del":
+            before = len(watches)
+            watches[:] = [w for w in watches if str(w.get("id")) != str(req.get("id"))]
+            if len(watches) != before:
+                changed = True
+                tg("🗑️ حُذفت قطعة من المراقبة (من التطبيق).")
+        # نغلق الطلب في كل الأحوال
+        try:
+            r = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues/{it['number']}",
+                                       data=json.dumps({"state": "closed"}).encode(), method="PATCH",
+                                       headers=dict(hdr, **{"Content-Type": "application/json"}))
+            urllib.request.urlopen(r, timeout=20).read()
+        except Exception as e:
+            print("close issue failed", it.get("number"), e)
+    return changed
+
 def main():
     state = load_json(STATE, {})
     watches = load_json(WATCHES_FILE, None)
@@ -205,6 +252,7 @@ def main():
         for w in watches:
             w["new"] = not bool(state)      # ملف الحالة موجود = القطعة الأصلية سبق تسجيل إعلاناتها
     handle_commands(watches)
+    process_issues(watches)
     tok = ebay_token() if EBAY_ID and EBAY_SECRET else ""
     if EBAY_ID and not tok:
         print("ebay token failed")
@@ -246,7 +294,8 @@ def main():
             print("match", m["src"], m["price"], m["title"][:90])
         priced = sorted([m for m in matches if m["price"] is not None], key=lambda m: m["price"])
         status["watches"].append({
-            "name": w["name"], "max_price": w["max_price"], "count": len(matches),
+            "id": w["id"], "name": w["name"], "max_price": w["max_price"], "count": len(matches),
+            "deals": bool(w.get("deals_only")),
             "cheapest": [{"title": m["title"], "price": m["price"], "url": m["url"], "src": m["src"]} for m in priced[:5]],
         })
     now = time.time()

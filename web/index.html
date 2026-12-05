@@ -73,15 +73,46 @@ function renderTabs() {
   });
 }
 
+const REPO = "iphonesalha-web/aachen-news-ios";
+function ghToken() { try { return localStorage.getItem("ghtoken") || ""; } catch (_) { return ""; } }
+async function sendReq(payload, title) {
+  let tok = ghToken();
+  if (!tok) {
+    tok = (prompt("الصق مفتاح GitHub (صلاحية Issues فقط). يُحفظ على جهازك فقط:") || "").trim();
+    if (!tok) return false;
+    try { localStorage.setItem("ghtoken", tok); } catch (_) {}
+  }
+  const r = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
+    method: "POST",
+    headers: { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+    body: JSON.stringify({ title: "[watch] " + title, body: JSON.stringify(payload) })
+  });
+  if (r.status === 401 || r.status === 403) { try { localStorage.removeItem("ghtoken"); } catch (_) {} }
+  return r.ok;
+}
+
 function renderParts() {
   const list = document.getElementById("list");
   const add = document.createElement("article");
   add.className = "card";
-  add.innerHTML = `<h2>إضافة قطعة للمراقبة</h2><p>أرسل للبوت في تيليجرام:<br><b dir="ltr">بحث اسم القطعة السعر</b><br>مثال: <span dir="ltr">بحث bmw x1 e84 hinterachsträger 250</span><br>للحذف: <b>حذف رقم</b> — للعرض: <b>قائمة</b></p><a class="src" target="_blank"></a>`;
-  const a0 = add.querySelector(".src");
-  a0.href = parts.bot ? "https://t.me/" + parts.bot : "#";
-  a0.textContent = "فتح البوت في تيليجرام";
+  add.innerHTML = `<h2>إضافة قطعة للمراقبة</h2>
+    <p><input id="pn" placeholder="اسم القطعة (مثال: bmw x1 e84 hinterachsträger)" dir="ltr" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px;box-sizing:border-box"></p>
+    <p><input id="pp" type="number" inputmode="numeric" placeholder="أقصى سعر بـ €" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px;box-sizing:border-box"></p>
+    <p><select id="pt" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px"><option value="used">إعلانات مستعملة (Kleinanzeigen / eBay)</option><option value="deal">عروض المتاجر (mydealz)</option></select></p>
+    <p><button class="refresh" id="pa">إضافة للمراقبة</button></p><p id="pm"></p>`;
   list.appendChild(add);
+  add.querySelector("#pa").onclick = async () => {
+    const name = add.querySelector("#pn").value.trim();
+    const max = parseFloat(add.querySelector("#pp").value);
+    const msg = add.querySelector("#pm");
+    if (!name || !(max > 0)) { msg.textContent = "اكتب اسم القطعة والسعر"; return; }
+    msg.textContent = "جارٍ الإرسال…";
+    try {
+      const ok = await sendReq({ op: "add", name, max, deals: add.querySelector("#pt").value === "deal" }, "add " + name);
+      msg.textContent = ok ? "✅ أُرسل. ستبدأ المراقبة خلال ساعة، ويصلك تأكيد في تيليجرام." : "تعذّر الإرسال، تحقق من المفتاح.";
+      if (ok) { add.querySelector("#pn").value = ""; add.querySelector("#pp").value = ""; }
+    } catch (e) { msg.textContent = "تعذّر الاتصال"; }
+  };
   if (!parts.watches.length) {
     const e = document.createElement("div");
     e.className = "empty";
@@ -92,8 +123,8 @@ function renderParts() {
   parts.watches.forEach(w => {
     const c = document.createElement("article");
     c.className = "card";
-    c.innerHTML = `<div class="tag"></div><h2></h2><div class="ads"></div>`;
-    c.querySelector(".tag").textContent = `حتى ${w.max_price} € · ${w.count} إعلان مطابق`;
+    c.innerHTML = `<div class="tag"></div><h2></h2><div class="ads"></div><p><button class="refresh del">حذف من المراقبة</button></p>`;
+    c.querySelector(".tag").textContent = `حتى ${w.max_price} € · ${w.count} إعلان مطابق` + (w.deals ? " · عروض" : "");
     c.querySelector("h2").textContent = w.name;
     const box = c.querySelector(".ads");
     (w.cheapest || []).forEach(m => {
@@ -104,6 +135,14 @@ function renderParts() {
       p.appendChild(a);
       box.appendChild(p);
     });
+    c.querySelector(".del").onclick = async (ev) => {
+      if (!confirm("حذف «" + w.name + "» من المراقبة؟")) return;
+      ev.target.textContent = "جارٍ الإرسال…";
+      try {
+        const ok = await sendReq({ op: "del", id: w.id }, "del " + w.name);
+        ev.target.textContent = ok ? "تم الطلب — يُحذف خلال ساعة" : "تعذّر، تحقق من المفتاح";
+      } catch (e) { ev.target.textContent = "تعذّر الاتصال"; }
+    };
     list.appendChild(c);
   });
 }
