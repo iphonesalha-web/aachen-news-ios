@@ -138,7 +138,12 @@ function renderParts() {
       box.appendChild(p);
     });
     c.querySelector(".del").onclick = async (ev) => {
-      if (!confirm("حذف «" + w.name + "» من المراقبة؟")) return;
+      if (!ev.target.dataset.sure) {
+        ev.target.dataset.sure = "1";
+        ev.target.textContent = "اضغط مرة ثانية للتأكيد";
+        setTimeout(() => { delete ev.target.dataset.sure; ev.target.textContent = "حذف من المراقبة"; }, 4000);
+        return;
+      }
       ev.target.textContent = "جارٍ الإرسال…";
       try {
         const ok = await sendReq({ op: "del", id: w.id }, "del " + w.name);
