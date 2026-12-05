@@ -220,14 +220,16 @@ def process_issues(watches):
         if req.get("op") == "add" and str(req.get("name", "")).strip():
             q = re.sub(r"\s+", " ", str(req["name"]).strip())[:80]
             price = int(float(req.get("max", 0)) or 0)
-            deals = bool(req.get("deals"))
+            mode = str(req.get("mode") or ("deal" if req.get("deals") else "used"))
+            deals = mode == "deal"
+            both = mode == "both"
             words = [w for w in q.split(" ") if len(w) >= 2]
             watches.append({"id": str(int(time.time() * 1000)), "name": q, "queries": [q],
                             "must": [re.escape(w) for w in words],
                             "exclude": r"\bsuche\b|gesucht|kapsel|pads|gemahlen",
-                            "max_price": price, "new": True, "deals_only": deals})
+                            "max_price": price, "new": True, "deals_only": deals, "deals_too": both})
             changed = True
-            tg(f"✅ أضفت من التطبيق ({'عروض المتاجر' if deals else 'إعلانات مستعملة'}):\n🔎 {q}\n💶 أقصى سعر: {ltr(str(price) + ' €')}")
+            tg(f"✅ أضفت من التطبيق ({'الإعلانات + العروض' if both else 'عروض المتاجر' if deals else 'إعلانات مستعملة'}):\n🔎 {q}\n💶 أقصى سعر: {ltr(str(price) + ' €')}")
         elif req.get("op") == "del":
             before = len(watches)
             watches[:] = [w for w in watches if str(w.get("id")) != str(req.get("id"))]
@@ -263,10 +265,10 @@ def main():
         status["bot"] = me["username"]
     for w in watches:
         found = {}
-        if w.get("deals_only"):
+        if w.get("deals_only") or w.get("deals_too"):
             for it in deal_items():
                 found.setdefault(it["id"], it)
-        else:
+        if not w.get("deals_only"):
             for q in w["queries"]:
                 for it in kleinanzeigen(q) + ebay(q, tok, w["max_price"]):
                     found.setdefault(it["id"], it)
@@ -296,6 +298,7 @@ def main():
         status["watches"].append({
             "id": w["id"], "name": w["name"], "max_price": w["max_price"], "count": len(matches),
             "deals": bool(w.get("deals_only")),
+            "both": bool(w.get("deals_too")),
             "cheapest": [{"title": m["title"], "price": m["price"], "url": m["url"], "src": m["src"]} for m in priced[:5]],
         })
     now = time.time()

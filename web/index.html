@@ -99,7 +99,7 @@ function renderParts() {
   add.innerHTML = `<h2>إضافة قطعة للمراقبة</h2>
     <p><input id="pn" placeholder="اسم القطعة (مثال: bmw x1 e84 hinterachsträger)" dir="ltr" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px;box-sizing:border-box"></p>
     <p><input id="pp" type="number" inputmode="numeric" placeholder="أقصى سعر بـ €" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px;box-sizing:border-box"></p>
-    <p><select id="pt" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px"><option value="used">إعلانات مستعملة (Kleinanzeigen / eBay)</option><option value="deal">عروض المتاجر (mydealz)</option></select></p>
+    <p><select id="pt" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px"><option value="used">إعلانات مستعملة (Kleinanzeigen / eBay)</option><option value="both">الاثنان معاً</option><option value="deal">عروض المتاجر (mydealz)</option></select></p>
     ${ghToken() ? "" : '<p><input id="pk" type="password" placeholder="مفتاح GitHub (مرة واحدة فقط)" dir="ltr" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px;box-sizing:border-box"></p>'}
     <p><button class="refresh" id="pa">إضافة للمراقبة</button></p><p id="pm"></p>`;
   list.appendChild(add);
@@ -110,7 +110,7 @@ function renderParts() {
     if (!name || !(max > 0)) { msg.textContent = "اكتب اسم القطعة والسعر"; return; }
     msg.textContent = "جارٍ الإرسال…";
     try {
-      const ok = await sendReq({ op: "add", name, max, deals: add.querySelector("#pt").value === "deal" }, "add " + name);
+      const ok = await sendReq({ op: "add", name, max, mode: add.querySelector("#pt").value }, "add " + name);
       msg.textContent = ok ? "✅ أُرسل. ستبدأ المراقبة خلال ساعة، ويصلك تأكيد في تيليجرام." : "تعذّر الإرسال، تحقق من المفتاح.";
       if (ok) { add.querySelector("#pn").value = ""; add.querySelector("#pp").value = ""; }
     } catch (e) { msg.textContent = "تعذّر الاتصال"; }
@@ -126,7 +126,7 @@ function renderParts() {
     const c = document.createElement("article");
     c.className = "card";
     c.innerHTML = `<div class="tag"></div><h2></h2><div class="ads"></div><p><button class="refresh del">حذف من المراقبة</button></p>`;
-    c.querySelector(".tag").textContent = `حتى ${w.max_price} € · ${w.count} إعلان مطابق` + (w.deals ? " · عروض" : "");
+    c.querySelector(".tag").textContent = `حتى ${w.max_price} € · ${w.count} إعلان مطابق` + (w.both ? " · إعلانات + عروض" : w.deals ? " · عروض" : "");
     c.querySelector("h2").textContent = w.name;
     const box = c.querySelector(".ads");
     (w.cheapest || []).forEach(m => {
