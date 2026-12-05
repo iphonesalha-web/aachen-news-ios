@@ -78,7 +78,8 @@ function ghToken() { try { return localStorage.getItem("ghtoken") || ""; } catch
 async function sendReq(payload, title) {
   let tok = ghToken();
   if (!tok) {
-    tok = (prompt("الصق مفتاح GitHub (صلاحية Issues فقط). يُحفظ على جهازك فقط:") || "").trim();
+    const f = document.getElementById("pk");
+    tok = (f && f.value || "").trim();
     if (!tok) return false;
     try { localStorage.setItem("ghtoken", tok); } catch (_) {}
   }
@@ -99,6 +100,7 @@ function renderParts() {
     <p><input id="pn" placeholder="اسم القطعة (مثال: bmw x1 e84 hinterachsträger)" dir="ltr" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px;box-sizing:border-box"></p>
     <p><input id="pp" type="number" inputmode="numeric" placeholder="أقصى سعر بـ €" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px;box-sizing:border-box"></p>
     <p><select id="pt" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px"><option value="used">إعلانات مستعملة (Kleinanzeigen / eBay)</option><option value="deal">عروض المتاجر (mydealz)</option></select></p>
+    ${ghToken() ? "" : '<p><input id="pk" type="password" placeholder="مفتاح GitHub (مرة واحدة فقط)" dir="ltr" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px;box-sizing:border-box"></p>'}
     <p><button class="refresh" id="pa">إضافة للمراقبة</button></p><p id="pm"></p>`;
   list.appendChild(add);
   add.querySelector("#pa").onclick = async () => {
