@@ -64,6 +64,7 @@ DEAL_FEEDS = [
     ("mydealz", "https://www.mydealz.de/rss/new"),
     ("mydealz", "https://www.mydealz.de/rss/hot"),
     ("DealDoktor", "https://www.dealdoktor.de/feed/"),
+    ("mein-deal", "https://www.mein-deal.com/feed/"),
 ]
 _deals_cache = []
 
