@@ -133,7 +133,7 @@ function renderParts() {
       const p = document.createElement("p");
       const a = document.createElement("a");
       a.className = "src"; a.target = "_blank"; a.href = m.url;
-      a.textContent = `${m.price} € — ${m.title} (${m.src})`;
+      a.textContent = `${m.price} € — ${m.title} (${m.src})` + (m.date ? ` · 📅 ${m.date}` : "");
       p.appendChild(a);
       box.appendChild(p);
     });

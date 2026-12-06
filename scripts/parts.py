@@ -43,6 +43,23 @@ def to_price(txt):
         return None
     return float(m.group(1).replace(".", "") + ("." + m.group(2) if m.group(2) else ""))
 
+def _berlin(ts=None):
+    from zoneinfo import ZoneInfo
+    import datetime as dt
+    z = ZoneInfo("Europe/Berlin")
+    return dt.datetime.fromtimestamp(ts, z) if ts else dt.datetime.now(z)
+
+def ka_date(blk):
+    """تاريخ الإعلان من نص البطاقة: «Heute, 14:20» / «Gestern, 09:05» / «05.12.2026»."""
+    import datetime as dt
+    txt = re.sub(r"<[^>]+>", " ", blk)
+    m = re.search(r"(Heute|Gestern),?\s*(\d{1,2}:\d{2})", txt)
+    if m:
+        d = _berlin() - dt.timedelta(days=1 if m.group(1) == "Gestern" else 0)
+        return d.strftime("%Y-%m-%d") + " " + m.group(2)
+    m = re.search(r"\b(\d{2})\.(\d{2})\.(\d{4})\b", txt)
+    return f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else ""
+
 def kleinanzeigen(q):
     out = []
     url = "https://www.kleinanzeigen.de/s-" + urllib.parse.quote(q.replace(" ", "-")) + "/k0"
@@ -57,7 +74,7 @@ def kleinanzeigen(q):
         pm = re.search(r'"price"\s*:\s*"?([\d.,]+)', blk)
         price = float(pm.group(1).replace(",", ".")) if pm and re.fullmatch(r"\d+(\.\d+)?", pm.group(1).replace(",", ".")) else to_price(re.sub(r"<[^>]+>", " ", blk))
         out.append({"id": "ka" + adid, "title": title, "price": price,
-                    "url": "https://www.kleinanzeigen.de" + href, "src": "Kleinanzeigen"})
+                    "url": "https://www.kleinanzeigen.de" + href, "src": "Kleinanzeigen", "date": ka_date(blk)})
     return out
 
 DEAL_FEEDS = [
@@ -87,9 +104,22 @@ def deal_items():
             seen.add(link)
             pm = re.search(r"(\d{1,4}(?:[.,]\d{1,2})?)\s?(?:€|eur)", title, re.I)
             price = float(pm.group(1).replace(",", ".")) if pm else None
+            try:
+                from email.utils import parsedate_to_datetime
+                dd = _berlin(parsedate_to_datetime(it.findtext("pubDate")).timestamp()).strftime("%Y-%m-%d %H:%M")
+            except Exception:
+                dd = ""
             _deals_cache.append({"id": "dl" + hashlib.md5(link.encode()).hexdigest()[:12], "title": title,
-                                 "price": price, "url": link, "src": src})
+                                 "price": price, "url": link, "src": src, "date": dd})
     return _deals_cache
+
+def _iso_local(iso):
+    import datetime as dt
+    try:
+        d = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+        return _berlin(d.timestamp()).strftime("%Y-%m-%d %H:%M")
+    except Exception:
+        return ""
 
 def ebay_token():
     auth = base64.b64encode(f"{EBAY_ID}:{EBAY_SECRET}".encode()).decode()
@@ -113,7 +143,8 @@ def ebay(q, tok, maxp):
         for it in json.loads(t).get("itemSummaries", []):
             out.append({"id": "eb" + it["itemId"], "title": it.get("title", ""),
                         "price": float(it.get("price", {}).get("value", 0)) or None,
-                        "url": it.get("itemWebUrl", ""), "src": "eBay"})
+                        "url": it.get("itemWebUrl", ""), "src": "eBay",
+                        "date": _iso_local(it.get("itemCreationDate", ""))})
     except Exception:
         pass
     return out
@@ -290,7 +321,7 @@ def main():
                 continue
             price = (ltr(f"{it['price']:.0f} €") if it["price"] is not None else "غير مذكور (VB)")
             msg = (f"🔧 قطعة جديدة: {w['name']}\n\n"
-                   f"📝 {it['title']}\n💶 السعر: {price}\n🛒 {it['src']}\n\n🔗 {it['url']}")
+                   f"📝 {it['title']}\n💶 السعر: {price}\n🛒 {it['src']}" + (f"\n📅 {it['date']}" if it.get("date") else "") + f"\n\n🔗 {it['url']}")
             if tg(msg) and sent < 50:
                 sent += 1
         w.pop("new", None)
@@ -302,7 +333,7 @@ def main():
             "deals": bool(w.get("deals_only")),
             "both": bool(w.get("deals_too")),
             "deal_count": len([m for m in matches if m["id"].startswith("dl")]),
-            "cheapest": [{"title": m["title"], "price": m["price"], "url": m["url"], "src": m["src"]} for m in priced[:5]],
+            "cheapest": [{"title": m["title"], "price": m["price"], "url": m["url"], "src": m["src"], "date": m.get("date", "")} for m in priced[:5]],
         })
     now = time.time()
     state = {k: v for k, v in state.items() if now - v < 60 * 86400}
