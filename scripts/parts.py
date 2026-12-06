@@ -300,6 +300,7 @@ def main():
             "id": w["id"], "name": w["name"], "max_price": w["max_price"], "count": len(matches),
             "deals": bool(w.get("deals_only")),
             "both": bool(w.get("deals_too")),
+            "deal_count": len([m for m in matches if m["id"].startswith("dl")]),
             "cheapest": [{"title": m["title"], "price": m["price"], "url": m["url"], "src": m["src"]} for m in priced[:5]],
         })
     now = time.time()

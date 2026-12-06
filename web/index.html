@@ -126,7 +126,7 @@ function renderParts() {
     const c = document.createElement("article");
     c.className = "card";
     c.innerHTML = `<div class="tag"></div><h2></h2><div class="ads"></div><p><button class="refresh del">حذف من المراقبة</button></p>`;
-    c.querySelector(".tag").textContent = `حتى ${w.max_price} € · ${w.count} إعلان مطابق` + (w.both ? " · إعلانات + عروض" : w.deals ? " · عروض" : "");
+    c.querySelector(".tag").textContent = `حتى ${w.max_price} € · ${w.count} إعلان مطابق` + (w.both ? " · إعلانات + عروض" : w.deals ? " · عروض" : "") + ((w.both || w.deals) ? ` · عروض المتاجر الآن: ${w.deal_count || 0}` : "");
     c.querySelector("h2").textContent = w.name;
     const box = c.querySelector(".ads");
     (w.cheapest || []).forEach(m => {
