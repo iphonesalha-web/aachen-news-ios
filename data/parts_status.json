@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:08:53Z",
+ "updated": "2026-12-06T21:01:57Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
@@ -15,13 +15,15 @@
      "title": "BMW X1 E84 sDrive18d Hinterachsträger Achsträger mit Stabilisator",
      "price": 200.0,
      "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-x1-e84-sdrive18d-hinterachstraeger-achstraeger-mit-stabilisator/3583713747-223-8339",
-     "src": "Kleinanzeigen"
+     "src": "Kleinanzeigen",
+     "date": "2026-11-27"
     },
     {
      "title": "Bmw X1 E84 Achsträger Hinterachse Hintenachsträger hinten",
      "price": 999.0,
      "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-x1-e84-achstraeger-hinterachse-hintenachstraeger-hinten/3414491717-223-1714",
-     "src": "Kleinanzeigen"
+     "src": "Kleinanzeigen",
+     "date": "2026-11-17"
     }
    ]
   },
@@ -38,31 +40,36 @@
      "title": "Lavazza Kaffeebohnen  Crema e Aroma , 1 kg– Neu & ungeöffnet",
      "price": 10.0,
      "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-kaffeebohnen-crema-e-aroma-1-kg-neu-ungeoeffnet/3582128809-248-4325",
-     "src": "Kleinanzeigen"
+     "src": "Kleinanzeigen",
+     "date": "2026-11-25"
     },
     {
      "title": "Lavazza Crema e Aroma Kaffeebohnen 1Kg",
      "price": 10.0,
      "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-crema-e-aroma-kaffeebohnen-1kg/3573246312-248-2033",
-     "src": "Kleinanzeigen"
+     "src": "Kleinanzeigen",
+     "date": "2026-11-16"
     },
     {
      "title": "Kaffeebohnen Lavazza Crema E Aroma 1kg NEU OVP",
      "price": 12.0,
      "url": "https://www.kleinanzeigen.de/s-anzeige/kaffeebohnen-lavazza-crema-e-aroma-1kg-neu-ovp/3532015383-248-1040",
-     "src": "Kleinanzeigen"
+     "src": "Kleinanzeigen",
+     "date": "2026-10-05"
     },
     {
      "title": "☕ Lavazza Crema e Aroma – 2 x 1 kg Kaffeebohnen ☕",
      "price": 20.0,
      "url": "https://www.kleinanzeigen.de/s-anzeige/-lavazza-crema-e-aroma-2-x-1-kg-kaffeebohnen-/3576382085-248-3074",
-     "src": "Kleinanzeigen"
+     "src": "Kleinanzeigen",
+     "date": "2026-11-19"
     },
     {
      "title": "3x 1kg Lavazza Cafe Crema Classic e Aroma NEU ungeöffnet",
      "price": 30.0,
      "url": "https://www.kleinanzeigen.de/s-anzeige/3x-1kg-lavazza-cafe-crema-classic-e-aroma-neu-ungeoeffnet/3557896439-248-16779",
-     "src": "Kleinanzeigen"
+     "src": "Kleinanzeigen",
+     "date": "2026-10-31"
     }
    ]
   },
@@ -109,27 +116,41 @@
      "title": "BMW X1 E84 Querlenker hinten links 6782158 2.00 Diesel 105kw 2011 28433565",
      "price": 27.23,
      "url": "https://www.ebay.de/itm/178446129552?_skw=6782158&hash=item298c37d990:g:fuYAAeSwTtFqkMFN",
-     "src": "eBay"
+     "src": "eBay",
+     "date": "2026-08-28 00:57"
     },
     {
      "title": "BMW X1 E84 Querlenker hinten links 6782158 2.00 Diesel 105kw 2011 28433565",
      "price": 27.23,
      "url": "https://www.ebay.de/itm/168904305860?_skw=6782158&hash=item27537b2cc4:g:TsMAAeSwFplqgXYs",
-     "src": "eBay"
+     "src": "eBay",
+     "date": "2026-12-04 12:57"
     },
     {
      "title": "871024226 gasfeder kofferraum 6782158 OPEL ASTRA H CARAVAN ENERGY 2004",
      "price": 44.49,
      "url": "https://www.ebay.de/itm/366410844408?_skw=6782158&hash=item554fc9c8f8:g:scYAAeSwfndo~YaS",
-     "src": "eBay"
+     "src": "eBay",
+     "date": "2026-05-15 16:01"
     },
     {
      "title": "871024226 gasfeder kofferraum OPEL ASTRA H CARAVAN ENERGY demip6782158",
      "price": 72.19,
      "url": "https://www.ebay.de/itm/317988602889?_skw=6782158&hash=item4a09990409:g:Cf8AAeSwd59prFHf",
-     "src": "eBay"
+     "src": "eBay",
+     "date": "2026-03-12 03:14"
     }
    ]
+  },
+  {
+   "id": "1796590915989",
+   "name": "6792474",
+   "max_price": 299,
+   "count": 0,
+   "deals": false,
+   "both": true,
+   "deal_count": 0,
+   "cheapest": []
   }
  ]
 }
