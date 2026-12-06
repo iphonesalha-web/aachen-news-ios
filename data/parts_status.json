@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T07:44:35Z",
+ "updated": "2026-12-06T08:09:41Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
@@ -51,6 +51,15 @@
      "src": "Kleinanzeigen"
     }
    ]
+  },
+  {
+   "id": "1796544579119",
+   "name": "33316782158",
+   "max_price": 250,
+   "count": 0,
+   "deals": false,
+   "both": false,
+   "cheapest": []
   }
  ]
 }
