@@ -276,7 +276,8 @@ def main():
         print(w["name"], "found", len(found), "baseline" if w.get("new") else "")
         matches = []
         for it in found.values():
-            ok = all(re.search(p, it["title"], re.I) for p in w["must"]) and not re.search(w["exclude"], it["title"], re.I)
+            squeezed = re.sub(r"[\s.\-/]", "", it["title"])      # أرقام القطع تُكتب بمسافات/نقاط: 33 31 6 792 474
+            ok = all(re.search(p, it["title"], re.I) or (re.fullmatch(r"[0-9A-Za-z\\]+", p) and re.search(p, squeezed, re.I)) for p in w["must"]) and not re.search(w["exclude"], it["title"], re.I)
             if ok and (it["price"] is None or it["price"] >= w.get("min_price", 0)):
                 matches.append(it)
             key = w["id"] + ":" + it["id"]
