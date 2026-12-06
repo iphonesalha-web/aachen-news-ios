@@ -67,5 +67,29 @@
   "max_price": 299,
   "deals_only": false,
   "deals_too": false
+ },
+ {
+  "id": "1796584130126",
+  "name": "BMW X1 E84 Hinter Achs Träger Hilfs Rahmen Aufhängung Cradle 6792474",
+  "queries": [
+   "BMW X1 E84 Hinter Achs Träger Hilfs Rahmen Aufhängung Cradle 6792474"
+  ],
+  "must": [
+   "BMW",
+   "X1",
+   "E84",
+   "Hinter",
+   "Achs",
+   "Träger",
+   "Hilfs",
+   "Rahmen",
+   "Aufhängung",
+   "Cradle",
+   "6792474"
+  ],
+  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
+  "max_price": 500,
+  "deals_only": false,
+  "deals_too": false
  }
 ]
