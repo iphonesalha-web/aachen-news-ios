@@ -1,0 +1,31 @@
+name: ebay-item
+on: workflow_dispatch
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TOK: ${{ secrets.EBAY_USER_TOKEN }}
+          APP: ${{ secrets.EBAY_CLIENT_ID }}
+          CERT: ${{ secrets.EBAY_CLIENT_SECRET }}
+        run: |
+          curl -s -m 40 https://api.ebay.com/ws/api.dll \
+            -H "X-EBAY-API-COMPATIBILITY-LEVEL: 1193" -H "X-EBAY-API-CALL-NAME: GetItem" -H "X-EBAY-API-SITEID: 77" \
+            -H "X-EBAY-API-APP-NAME: $APP" -H "X-EBAY-API-DEV-NAME: dev" -H "X-EBAY-API-CERT-NAME: $CERT" \
+            -H "Content-Type: text/xml" \
+            --data "<?xml version=\"1.0\" encoding=\"utf-8\"?><GetItemRequest xmlns=\"urn:ebay:apis:eBLBaseComponents\"><RequesterCredentials><eBayAuthToken>$TOK</eBayAuthToken></RequesterCredentials><ItemID>275332556614</ItemID><DetailLevel>ReturnAll</DetailLevel><IncludeItemSpecifics>true</IncludeItemSpecifics></GetItemRequest>" -o /tmp/item.xml
+          python3 - <<'P'
+          import re
+          x=open("/tmp/item.xml",encoding="utf8").read()
+          def f(t,n=1):
+              return re.findall(r"<%s>([^<]*)</%s>"%(t,t),x)[:n]
+          print("Ack",f("Ack"),"Err",f("ShortMessage"))
+          print("Seller",f("UserID"),"Title",f("Title"))
+          print("Price",f("CurrentPrice"),"Cond",f("ConditionDisplayName"),"Cat",f("CategoryID"),f("CategoryName"))
+          print("Loc",f("Location"),f("PostalCode"),"Pics",len(re.findall("<PictureURL>",x)))
+          print("Spec",re.findall(r"<Name>([^<]*)</Name><Value>([^<]*)</Value>",x)[:25])
+          print("Ship",f("ShippingService",3),f("ShippingServiceCost",3),f("DispatchTimeMax"))
+          print("Ret",f("ReturnsAcceptedOption"),f("ReturnsWithinOption"))
+          d=re.search(r"<Description>(.*?)</Description>",x,re.S)
+          print("DESC",re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",d.group(1).replace("&lt;","<").replace("&gt;",">")))[:700] if d else "")
+          P
