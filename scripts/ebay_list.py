@@ -51,4 +51,11 @@ def main():
     print("FEES", [f for f in fees if float(f[1]) > 0])
     print("ITEMID", re.findall(r"<ItemID>(\d+)</ItemID>", r))
 
-main()
+if MODE == "profiles":
+    r = call("GetUserPreferences", "<ShowSellerProfilePreferences>true</ShowSellerProfilePreferences>")
+    print("Ack", re.findall(r"<Ack>(.*?)</Ack>", r), re.findall(r"<LongMessage>(.*?)<", r)[:2])
+    for m in re.finditer(r"<SupportedSellerProfile>(.*?)</SupportedSellerProfile>", r, re.S):
+        b = m.group(1)
+        print("PROFILE", re.findall(r"<ProfileType>(.*?)<", b), re.findall(r"<ProfileID>(.*?)<", b), re.findall(r"<ProfileName>(.*?)<", b), re.findall(r"<ShortSummary>(.*?)<", b)[:1])
+else:
+    main()
