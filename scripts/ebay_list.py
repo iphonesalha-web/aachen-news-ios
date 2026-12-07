@@ -39,8 +39,8 @@ def main():
             f"<PictureDetails>{''.join('<PictureURL>'+esc(u)+'</PictureURL>' for u in urls)}</PictureDetails>"
             f"<ShippingDetails><ShippingType>Flat</ShippingType><ShippingServiceOptions><ShippingServicePriority>1</ShippingServicePriority>"
             f"<ShippingService>{L['shipping_service']}</ShippingService><ShippingServiceCost currencyID=\"EUR\">{L['shipping_cost']}</ShippingServiceCost></ShippingServiceOptions></ShippingDetails>"
-            f"<ReturnPolicy><ReturnsAcceptedOption>ReturnsAccepted</ReturnsAcceptedOption><ReturnsWithinOption>{L['returns']}</ReturnsWithinOption>"
-            f"<ShippingCostPaidByOption>Buyer</ShippingCostPaidByOption></ReturnPolicy></Item>")
+            f"<SellerProfiles><SellerPaymentProfile><PaymentProfileID>{L['payment_profile']}</PaymentProfileID></SellerPaymentProfile>"
+            f"<SellerReturnProfile><ReturnProfileID>{L['return_profile']}</ReturnProfileID></SellerReturnProfile></SellerProfiles></Item>")
     name = "AddFixedPriceItem" if MODE == "publish" else "VerifyAddFixedPriceItem"
     r = call(name, item)
     print("MODE", MODE, "Ack", re.findall(r"<Ack>(.*?)</Ack>", r))
