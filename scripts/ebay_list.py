@@ -84,6 +84,9 @@ elif MODE == "intl":
 elif MODE.startswith("check:"):
     r = call("GetItem", f"<ItemID>{MODE[6:]}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
     print("CK", re.findall(r"<Ack>(.*?)</Ack>", r), re.findall(r"<ListingStatus>(.*?)<", r), re.findall(r"<ViewItemURL>(.*?)<", r))
+    print("CKSHIP", re.findall(r"<ShippingService>(.*?)<", r), re.findall(r"<ShippingServiceCost[^>]*>(.*?)<", r))
+    print("CKTO", re.findall(r"<ShipToLocations>(.*?)<", r))
+    print("CKRET", re.findall(r"<ReturnsAcceptedOption>(.*?)<", r), re.findall(r"<InternationalReturnsAcceptedOption>(.*?)<", r))
     print("CKPIC", [u[:70] for u in re.findall(r"<(?:eBayPictureURL|PictureURL|ExternalPictureURL)>(.*?)<", r)])
 else:
     main()
