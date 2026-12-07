@@ -81,6 +81,12 @@ elif MODE.startswith("revise-intl:"):
     print("REV Ack", re.findall(r"<Ack>(.*?)</Ack>", r))
     for m in re.finditer(r"<Errors>(.*?)</Errors>", r, re.S):
         print("REVERR", re.findall(r"<SeverityCode>(.*?)<", m.group(1)), re.findall(r"<LongMessage>(.*?)<", m.group(1)))
+elif MODE == "mylist":
+    r = call("GetMyeBaySelling", "<ActiveList><Include>true</Include><Pagination><EntriesPerPage>200</EntriesPerPage><PageNumber>1</PageNumber></Pagination></ActiveList>")
+    print("ML Ack", re.findall(r"<Ack>(.*?)</Ack>", r), "total", re.findall(r"<TotalNumberOfEntries>(\d+)<", r))
+    for m in re.finditer(r"<Item>(.*?)</Item>", r, re.S):
+        b = m.group(1)
+        print("ML", re.findall(r"<ItemID>(\d+)<", b), re.findall(r"<Title>(.*?)</Title>", b)[:1], re.findall(r"<CurrentPrice[^>]*>(.*?)<", b)[:1])
 elif MODE == "cbt":
     r = call("GetUserPreferences", "<ShowCrossBorderTradePreference>true</ShowCrossBorderTradePreference>")
     print("CBT", re.findall(r"<Ack>(.*?)</Ack>", r), re.findall(r"<CrossBorderTradePreference>(.*?)</CrossBorderTradePreference>", r, re.S), re.findall(r"<LongMessage>(.*?)<", r)[:2])
