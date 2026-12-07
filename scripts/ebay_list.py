@@ -81,6 +81,12 @@ elif MODE.startswith("revise-intl:"):
     print("REV Ack", re.findall(r"<Ack>(.*?)</Ack>", r))
     for m in re.finditer(r"<Errors>(.*?)</Errors>", r, re.S):
         print("REVERR", re.findall(r"<SeverityCode>(.*?)<", m.group(1)), re.findall(r"<LongMessage>(.*?)<", m.group(1)))
+elif MODE == "cbt":
+    r = call("GetUserPreferences", "<ShowCrossBorderTradePreference>true</ShowCrossBorderTradePreference>")
+    print("CBT", re.findall(r"<Ack>(.*?)</Ack>", r), re.findall(r"<CrossBorderTradePreference>(.*?)</CrossBorderTradePreference>", r, re.S), re.findall(r"<LongMessage>(.*?)<", r)[:2])
+    print("CBT2", re.findall(r"<(CrossBorder\w*|Site\w*)>([^<]*)<", r)[:12])
+    r2 = call("GetUser", "<DetailLevel>ReturnAll</DetailLevel>")
+    print("SELLER", re.findall(r"<(RegistrationSite|SellerBusinessType|FeedbackScore|Site|PositiveFeedbackPercent|SellerPaymentMethod|eBayGoodStanding|UserSubscription|Status|StoreOwner|BusinessRole|SellerInfo)>([^<]*)<", r2)[:15])
 elif MODE == "intl":
     r = call("GeteBayDetails", "<DetailName>ShippingServiceDetails</DetailName>")
     for m in re.finditer(r"<ShippingServiceDetails>(.*?)</ShippingServiceDetails>", r, re.S):
