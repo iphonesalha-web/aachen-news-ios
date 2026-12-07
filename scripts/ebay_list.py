@@ -61,7 +61,7 @@ elif MODE == "intl":
     r = call("GeteBayDetails", "<DetailName>ShippingServiceDetails</DetailName>")
     for m in re.finditer(r"<ShippingServiceDetails>(.*?)</ShippingServiceDetails>", r, re.S):
         b = m.group(1)
-        if "<InternationalService>true" in b and re.search(r"GLS|DPD|DHL|Hermes", b):
+        if "<InternationalService>true" in b and re.search(r"GLS|Sonstig|Other|Express|Spedition", b):
             print("INTL", re.findall(r"<ShippingService>(.*?)<", b), re.findall(r"<ValidForSellingFlow>(.*?)<", b), re.findall(r"<Description>(.*?)<", b))
 elif MODE.startswith("check:"):
     r = call("GetItem", f"<ItemID>{MODE[6:]}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
