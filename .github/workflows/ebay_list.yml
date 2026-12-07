@@ -1,0 +1,18 @@
+name: ebay-list
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "verify (nur prüfen) oder publish (veröffentlichen)"
+        default: verify
+jobs:
+  l:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          EBAY_USER_TOKEN: ${{ secrets.EBAY_USER_TOKEN }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          MODE: ${{ inputs.mode }}
+        run: python3 scripts/ebay_list.py
