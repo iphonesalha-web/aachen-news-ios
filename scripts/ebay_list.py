@@ -57,6 +57,24 @@ if MODE == "profiles":
     for m in re.finditer(r"<SupportedSellerProfile>(.*?)</SupportedSellerProfile>", r, re.S):
         b = m.group(1)
         print("PROFILE", re.findall(r"<ProfileType>(.*?)<", b), re.findall(r"<ProfileID>(.*?)<", b), re.findall(r"<ProfileName>(.*?)<", b), re.findall(r"<ShortSummary>(.*?)<", b)[:1])
+elif MODE.startswith("revise-intl:"):
+    L = LISTING
+    eu = "AT BE BG HR CY CZ DK EE FI FR GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
+    def opt(prio, price, locs):
+        return (f"<InternationalShippingServiceOption><ShippingService>DE_SonstigerVersandInternational</ShippingService>"
+                f"<ShippingServiceCost currencyID=\"EUR\">{price}</ShippingServiceCost><ShippingServicePriority>{prio}</ShippingServicePriority>"
+                + "".join(f"<ShipToLocation>{c}</ShipToLocation>" for c in locs) + "</InternationalShippingServiceOption>")
+    body = (f"<Item><ItemID>{MODE.split(':')[1]}</ItemID><ShippingDetails><ShippingType>Flat</ShippingType>"
+            f"<ShippingServiceOptions><ShippingServicePriority>1</ShippingServicePriority><ShippingService>{L['shipping_service']}</ShippingService>"
+            f"<ShippingServiceCost currencyID=\"EUR\">{L['shipping_cost']}</ShippingServiceCost></ShippingServiceOptions>"
+            + opt(1, "30.00", eu) + opt(2, "70.00", ["GB", "CH"]) + "</ShippingDetails>"
+            + "".join(f"<ShipToLocations>{c}</ShipToLocations>" for c in eu + ["GB", "CH"])
+            + f"<SellerProfiles><SellerPaymentProfile><PaymentProfileID>{L['payment_profile']}</PaymentProfileID></SellerPaymentProfile>"
+            f"<SellerReturnProfile><ReturnProfileID>181010173014</ReturnProfileID></SellerReturnProfile></SellerProfiles></Item>")
+    r = call("ReviseFixedPriceItem", body)
+    print("REV Ack", re.findall(r"<Ack>(.*?)</Ack>", r))
+    for m in re.finditer(r"<Errors>(.*?)</Errors>", r, re.S):
+        print("REVERR", re.findall(r"<SeverityCode>(.*?)<", m.group(1)), re.findall(r"<LongMessage>(.*?)<", m.group(1)))
 elif MODE == "intl":
     r = call("GeteBayDetails", "<DetailName>ShippingServiceDetails</DetailName>")
     for m in re.finditer(r"<ShippingServiceDetails>(.*?)</ShippingServiceDetails>", r, re.S):
