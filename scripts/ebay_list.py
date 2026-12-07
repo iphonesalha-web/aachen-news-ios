@@ -64,10 +64,16 @@ elif MODE.startswith("revise-intl:"):
         return (f"<InternationalShippingServiceOption><ShippingService>DE_SonstigerVersandInternational</ShippingService>"
                 f"<ShippingServiceCost currencyID=\"EUR\">{price}</ShippingServiceCost><ShippingServicePriority>{prio}</ShippingServicePriority>"
                 + "".join(f"<ShipToLocation>{c}</ShipToLocation>" for c in locs) + "</InternationalShippingServiceOption>")
+    def dhl_opt(prio, price, locs):
+        return (f"<InternationalShippingServiceOption><ShippingService>DE_DHLPaketInternational</ShippingService>"
+                f"<ShippingServiceCost currencyID=\"EUR\">{price}</ShippingServiceCost><ShippingServicePriority>{prio}</ShippingServicePriority>"
+                + "".join(f"<ShipToLocation>{c}</ShipToLocation>" for c in locs) + "</InternationalShippingServiceOption>")
+    dom2 = ("<ShippingServiceOptions><ShippingServicePriority>2</ShippingServicePriority><ShippingService>DHL_DE_PAKET_BIS_31_5</ShippingService>"
+            "<ShippingServiceCost currencyID=\"EUR\">19.00</ShippingServiceCost></ShippingServiceOptions>") if os.environ.get("DHL") else ""
     body = (f"<Item><ItemID>{MODE.split(':')[1]}</ItemID><ShippingDetails><ShippingType>Flat</ShippingType>"
             f"<ShippingServiceOptions><ShippingServicePriority>1</ShippingServicePriority><ShippingService>{L['shipping_service']}</ShippingService>"
-            f"<ShippingServiceCost currencyID=\"EUR\">{L['shipping_cost']}</ShippingServiceCost></ShippingServiceOptions>"
-            + opt(1, "30.00", eu) + opt(2, "70.00", ["GB", "CH"]) + "</ShippingDetails>"
+            f"<ShippingServiceCost currencyID=\"EUR\">{L['shipping_cost']}</ShippingServiceCost></ShippingServiceOptions>" + dom2
+            + opt(1, "30.00", eu) + opt(2, "70.00", ["GB", "CH"]) + (dhl_opt(3, "35.00", eu + ["GB", "CH"]) if os.environ.get("DHL") else "") + "</ShippingDetails>"
             + "".join(f"<ShipToLocations>{c}</ShipToLocations>" for c in eu + ["GB", "CH"])
             + f"<SellerProfiles><SellerPaymentProfile><PaymentProfileID>{L['payment_profile']}</PaymentProfileID></SellerPaymentProfile>"
             f"<SellerReturnProfile><ReturnProfileID>181010173014</ReturnProfileID></SellerReturnProfile></SellerProfiles></Item>")
