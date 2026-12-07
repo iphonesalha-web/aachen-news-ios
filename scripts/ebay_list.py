@@ -59,7 +59,7 @@ if MODE == "profiles":
         print("PROFILE", re.findall(r"<ProfileType>(.*?)<", b), re.findall(r"<ProfileID>(.*?)<", b), re.findall(r"<ProfileName>(.*?)<", b), re.findall(r"<ShortSummary>(.*?)<", b)[:1])
 elif MODE.startswith("revise-intl:"):
     L = LISTING
-    eu = "AT BE BG HR CY CZ DK EE FI FR GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
+    eu = ["EuropeanUnion"]   # eBay يقبل منطقة الاتحاد الأوروبي كاملة، لا رموز الدول الفردية
     def opt(prio, price, locs):
         return (f"<InternationalShippingServiceOption><ShippingService>DE_SonstigerVersandInternational</ShippingService>"
                 f"<ShippingServiceCost currencyID=\"EUR\">{price}</ShippingServiceCost><ShippingServicePriority>{prio}</ShippingServicePriority>"
