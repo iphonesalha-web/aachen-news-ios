@@ -81,6 +81,15 @@ elif MODE.startswith("revise-intl:"):
     print("REV Ack", re.findall(r"<Ack>(.*?)</Ack>", r))
     for m in re.finditer(r"<Errors>(.*?)</Errors>", r, re.S):
         print("REVERR", re.findall(r"<SeverityCode>(.*?)<", m.group(1)), re.findall(r"<LongMessage>(.*?)<", m.group(1)))
+elif MODE == "audit":
+    for iid in "198100229023 198507066732 198293427105 198293434967 198617836367 198338153384".split():
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel><IncludeItemSpecifics>true</IncludeItemSpecifics>")
+        f = lambda t, n=3: re.findall(r"<%s[^>]*>([^<]*)<" % t, r)[:n]
+        print("AU", iid, "Q", f("Quantity", 1), "COND", f("ConditionDisplayName", 1), "LOC", f("Location", 1), f("PostalCode", 1), "PIC", len(re.findall("<PictureURL>", r)))
+        print("AU  SHIP", f("ShippingService", 6), f("ShippingServiceCost", 6), "TO", f("ShipToLocations", 12), "RET", f("ReturnsAcceptedOption", 1), f("InternationalReturnsAcceptedOption", 1), "DISP", f("DispatchTimeMax", 1))
+        sp = re.findall(r"<Name>([^<]*)</Name><Value>([^<]*)</Value>", r)[:10]
+        print("AU  SPEC", sp)
+        print("AU  PROF", f("ShippingProfileName", 1), f("ReturnProfileName", 1), "WARN", [m[:90] for m in re.findall(r"<LongMessage>(.*?)<", r)[:2]])
 elif MODE == "mylist":
     r = call("GetMyeBaySelling", "<ActiveList><Include>true</Include><Pagination><EntriesPerPage>200</EntriesPerPage><PageNumber>1</PageNumber></Pagination></ActiveList>")
     print("ML Ack", re.findall(r"<Ack>(.*?)</Ack>", r), "total", re.findall(r"<TotalNumberOfEntries>(\d+)<", r))
