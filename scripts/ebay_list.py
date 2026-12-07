@@ -19,14 +19,9 @@ def call(name, body):
     return urllib.request.urlopen(urllib.request.Request("https://api.ebay.com/ws/api.dll", data=xml.encode(), headers=h), timeout=90).read().decode("utf8", "ignore")
 
 def upload(path):
-    b = uuid.uuid4().hex
-    xml = (f'<?xml version="1.0" encoding="utf-8"?><UploadSiteHostedPicturesRequest xmlns="urn:ebay:apis:eBLBaseComponents">'
-           f'<RequesterCredentials><eBayAuthToken>{TOK}</eBayAuthToken></RequesterCredentials><PictureSet>Supersize</PictureSet></UploadSiteHostedPicturesRequest>')
-    data = (f"--{b}\r\nContent-Disposition: form-data; name=\"XML Payload\"\r\nContent-Type: text/xml;charset=utf-8\r\n\r\n{xml}\r\n"
-            f"--{b}\r\nContent-Disposition: form-data; name=\"image\"; filename=\"p.jpg\"\r\nContent-Type: application/octet-stream\r\n"
-            f"Content-Transfer-Encoding: binary\r\n\r\n").encode() + open(path, "rb").read() + f"\r\n--{b}--\r\n".encode()
-    h = hdr("UploadSiteHostedPictures"); h["Content-Type"] = "multipart/form-data; boundary=" + b
-    r = urllib.request.urlopen(urllib.request.Request("https://api.ebay.com/ws/api.dll", data=data, headers=h), timeout=120).read().decode("utf8", "ignore")
+    """eBay يسحب الصورة من رابط عام (raw GitHub) ويستضيفها على EPS."""
+    url = "https://raw.githubusercontent.com/iphonesalha-web/aachen-news-ios/main/" + path
+    r = call("UploadSiteHostedPictures", f"<ExternalPictureURL>{esc(url)}</ExternalPictureURL><PictureSet>Supersize</PictureSet>")
     m = re.search(r"<FullURL>(.*?)</FullURL>", r)
     if not m:
         print("upload failed", re.findall(r"<(?:ShortMessage|LongMessage)>(.*?)<", r)[:3]); sys.exit(1)
