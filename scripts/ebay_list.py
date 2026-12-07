@@ -81,6 +81,51 @@ elif MODE.startswith("revise-intl:"):
     print("REV Ack", re.findall(r"<Ack>(.*?)</Ack>", r))
     for m in re.finditer(r"<Errors>(.*?)</Errors>", r, re.S):
         print("REVERR", re.findall(r"<SeverityCode>(.*?)<", m.group(1)), re.findall(r"<LongMessage>(.*?)<", m.group(1)))
+elif MODE == "fix-all":
+    # iid: (حقول تُحذف، حقول تُصحَّح، هل نطبّق الشحن الجديد)
+    PLAN = {
+        "198293427105": ({"Herstellergarantie"}, {"Produkttyp": "Hinterachsgetriebe"}, True),
+        "198507066732": ({"OE/OEM Referenznummer(n)"}, {}, True),
+        "198293434967": ({"OE/OEM Referenznummer(n)"}, {}, True),
+        "198338153384": (set(), {}, True),
+        "198617836367": ({"Produktart", "Gewicht"}, {}, False),
+        "198100229023": ({"Herstellergarantie", "Anzahl der Einheiten"}, {}, False),
+    }
+    L = LISTING
+    def opt(prio, svc, price, locs):
+        return (f"<InternationalShippingServiceOption><ShippingService>{svc}</ShippingService>"
+                f"<ShippingServiceCost currencyID=\"EUR\">{price}</ShippingServiceCost><ShippingServicePriority>{prio}</ShippingServicePriority>"
+                + "".join(f"<ShipToLocation>{c}</ShipToLocation>" for c in locs) + "</InternationalShippingServiceOption>")
+    for iid, (drop, fix, ship) in PLAN.items():
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel><IncludeItemSpecifics>true</IncludeItemSpecifics>")
+        blk = re.search(r"<ItemSpecifics>(.*?)</ItemSpecifics>", r, re.S)
+        nvs = []
+        for m in re.finditer(r"<NameValueList>(.*?)</NameValueList>", blk.group(1) if blk else "", re.S):
+            nm = re.search(r"<Name>(.*?)</Name>", m.group(1)).group(1)
+            vals = re.findall(r"<Value>(.*?)</Value>", m.group(1))
+            if nm in drop:
+                continue
+            if nm in fix:
+                vals = [fix[nm]]
+            nvs.append(f"<NameValueList><Name>{nm}</Name>" + "".join(f"<Value>{v}</Value>" for v in vals) + "</NameValueList>")
+        pay = re.findall(r"<PaymentProfileID>(\d+)<", r)[:1]; ret = re.findall(r"<ReturnProfileID>(\d+)<", r)[:1]
+        prof = ("<SellerProfiles>" + (f"<SellerPaymentProfile><PaymentProfileID>{pay[0]}</PaymentProfileID></SellerPaymentProfile>" if pay else "")
+                + (f"<SellerReturnProfile><ReturnProfileID>{ret[0]}</ReturnProfileID></SellerReturnProfile>" if ret else "") + "</SellerProfiles>")
+        body = f"<Item><ItemID>{iid}</ItemID><ItemSpecifics>{''.join(nvs)}</ItemSpecifics>"
+        if ship:
+            body += ("<ShippingDetails><ShippingType>Flat</ShippingType>"
+                     "<ShippingServiceOptions><ShippingServicePriority>1</ShippingServicePriority><ShippingService>DE_GLSPaket</ShippingService><ShippingServiceCost currencyID=\"EUR\">10.00</ShippingServiceCost></ShippingServiceOptions>"
+                     "<ShippingServiceOptions><ShippingServicePriority>2</ShippingServicePriority><ShippingService>DHL_DE_PAKET_BIS_31_5</ShippingService><ShippingServiceCost currencyID=\"EUR\">19.00</ShippingServiceCost></ShippingServiceOptions>"
+                     + opt(1, "DE_SonstigerVersandInternational", "30.00", ["EuropeanUnion"]) + opt(2, "DE_SonstigerVersandInternational", "70.00", ["GB", "CH"])
+                     + opt(3, "DE_DHLPaketInternational", "35.00", ["EuropeanUnion", "GB", "CH"]) + "</ShippingDetails>"
+                     "<ShipToLocations>EuropeanUnion</ShipToLocations><ShipToLocations>GB</ShipToLocations><ShipToLocations>CH</ShipToLocations>")
+        body += (prof if ship else "") + "</Item>"
+        rr = call("ReviseFixedPriceItem", body)
+        errs = [(m.group(1) and re.findall(r"<SeverityCode>(.*?)<", m.group(1)), re.findall(r"<LongMessage>(.*?)<", m.group(1))) for m in re.finditer(r"<Errors>(.*?)</Errors>", rr, re.S)]
+        print("FX", iid, "Ack", re.findall(r"<Ack>(.*?)</Ack>", rr), "specs", len(nvs), "ship", ship)
+        for sev, msg in errs:
+            if sev and sev[0] == "Error":
+                print("FXERR", iid, msg)
 elif MODE == "audit":
     for iid in "198100229023 198507066732 198293427105 198293434967 198617836367 198338153384".split():
         r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel><IncludeItemSpecifics>true</IncludeItemSpecifics>")
