@@ -19,13 +19,8 @@ def call(name, body):
     return urllib.request.urlopen(urllib.request.Request("https://api.ebay.com/ws/api.dll", data=xml.encode(), headers=h), timeout=90).read().decode("utf8", "ignore")
 
 def upload(path):
-    """eBay يسحب الصورة من رابط عام (raw GitHub) ويستضيفها على EPS."""
-    url = "https://raw.githubusercontent.com/iphonesalha-web/aachen-news-ios/main/" + path
-    r = call("UploadSiteHostedPictures", f"<ExternalPictureURL>{esc(url)}</ExternalPictureURL><PictureSet>Supersize</PictureSet>")
-    m = re.search(r"<FullURL>(.*?)</FullURL>", r)
-    if not m:
-        print("upload failed", re.findall(r"<(?:ShortMessage|LongMessage)>(.*?)<", r)[:3]); sys.exit(1)
-    return m.group(1).replace("&amp;", "&")
+    """UploadSiteHostedPictures أُلغي (30.09.2026): نمرّر رابط الصورة العام مباشرة."""
+    return "https://raw.githubusercontent.com/iphonesalha-web/aachen-news-ios/main/" + path
 
 def main():
     L = LISTING
