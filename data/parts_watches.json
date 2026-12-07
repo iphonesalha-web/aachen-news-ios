@@ -119,5 +119,20 @@
   "max_price": 299,
   "deals_only": false,
   "deals_too": true
+ },
+ {
+  "id": "1796677806230",
+  "name": "Lavazza Caffè",
+  "queries": [
+   "Lavazza Caffè"
+  ],
+  "must": [
+   "Lavazza",
+   "Caffè"
+  ],
+  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
+  "max_price": 14,
+  "deals_only": false,
+  "deals_too": true
  }
 ]
