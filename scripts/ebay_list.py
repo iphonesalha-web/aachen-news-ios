@@ -57,5 +57,9 @@ if MODE == "profiles":
     for m in re.finditer(r"<SupportedSellerProfile>(.*?)</SupportedSellerProfile>", r, re.S):
         b = m.group(1)
         print("PROFILE", re.findall(r"<ProfileType>(.*?)<", b), re.findall(r"<ProfileID>(.*?)<", b), re.findall(r"<ProfileName>(.*?)<", b), re.findall(r"<ShortSummary>(.*?)<", b)[:1])
+elif MODE.startswith("check:"):
+    r = call("GetItem", f"<ItemID>{MODE[6:]}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+    print("CK", re.findall(r"<Ack>(.*?)</Ack>", r), re.findall(r"<ListingStatus>(.*?)<", r), re.findall(r"<ViewItemURL>(.*?)<", r))
+    print("CKPIC", [u[:70] for u in re.findall(r"<(?:eBayPictureURL|PictureURL|ExternalPictureURL)>(.*?)<", r)])
 else:
     main()
