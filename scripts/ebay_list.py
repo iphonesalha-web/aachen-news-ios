@@ -57,6 +57,12 @@ if MODE == "profiles":
     for m in re.finditer(r"<SupportedSellerProfile>(.*?)</SupportedSellerProfile>", r, re.S):
         b = m.group(1)
         print("PROFILE", re.findall(r"<ProfileType>(.*?)<", b), re.findall(r"<ProfileID>(.*?)<", b), re.findall(r"<ProfileName>(.*?)<", b), re.findall(r"<ShortSummary>(.*?)<", b)[:1])
+elif MODE == "intl":
+    r = call("GeteBayDetails", "<DetailName>ShippingServiceDetails</DetailName>")
+    for m in re.finditer(r"<ShippingServiceDetails>(.*?)</ShippingServiceDetails>", r, re.S):
+        b = m.group(1)
+        if "<InternationalService>true" in b and re.search(r"GLS|DPD|DHL|Hermes", b):
+            print("INTL", re.findall(r"<ShippingService>(.*?)<", b), re.findall(r"<ValidForSellingFlow>(.*?)<", b), re.findall(r"<Description>(.*?)<", b))
 elif MODE.startswith("check:"):
     r = call("GetItem", f"<ItemID>{MODE[6:]}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
     print("CK", re.findall(r"<Ack>(.*?)</Ack>", r), re.findall(r"<ListingStatus>(.*?)<", r), re.findall(r"<ViewItemURL>(.*?)<", r))
