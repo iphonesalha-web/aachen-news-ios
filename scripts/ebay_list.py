@@ -185,9 +185,10 @@ elif MODE.startswith("fixdesc"):
     import html as _h
     apply = MODE.startswith("fixdesc!:")
     def clean(d):
-        G = r"(?:\s|&nbsp;|<[^>]+>)*"
-        d = re.sub(r"Bevor" + G + "Sie" + G + "[Kk]aufen" + G + "anrufen" + G + "unter" + G + "Tel:?" + G + r"\+49[\d \-]{8,}\d(?:" + G + r"(?=\+49)\+49[\d \-]{8,}\d)*", lambda m_: (print("   RM", repr(m_.group(0)[:400])), "")[1], d)
+        d = re.sub(r"Bevor\s+Sie\s+[Kk]aufen\s+anrufen\s+unter(?:&nbsp;|\s)*", "", d)
+        d = re.sub(r"\s*data-numbertocall=\"[^\"]*\"", "", d)
         d = re.sub(r"\+49[ \d\-]{8,}\d", "", d)
+        d = re.sub(r"\bTel:(?:&nbsp;|\s)*(?=(?:<[^>]*>|\s|&nbsp;)*Falls)", "", d)
         d = re.sub(r"Terminabsprache per Telefon oder E-?[Mm]ail", "Terminabsprache per eBay-Nachricht", d)
         d = re.sub(r"\+(?=\d{9,})", "", d)
         return d
@@ -201,7 +202,7 @@ elif MODE.startswith("fixdesc"):
             old = old[9:-3] if old.endswith("]]>") else old
         new = clean(old)
         diffs = [(a, b) for a, b in zip(re.split(r"(?<=[.!?>])\s", old), re.split(r"(?<=[.!?>])\s", new)) if a != b]
-        print("FD", iid, "changed", old != new, "len", len(old), "->", len(new))
+        print("FD", iid, "changed", old != new, "len", len(old), "->", len(new), "tags", len(re.findall(r"<", old)), "->", len(re.findall(r"<", new)), "phone_left", len(re.findall(r"\+49\d|\+49 ?\d", new)))
         for a, b in diffs[:4]:
             print("   -", re.sub(r"<[^>]+>", " ", a)[:180]); print("   +", re.sub(r"<[^>]+>", " ", b)[:180])
         if apply and old != new:
