@@ -185,7 +185,8 @@ elif MODE.startswith("fixdesc"):
     import html as _h
     apply = MODE.startswith("fixdesc!:")
     def clean(d):
-        d = re.sub(r"Bevor Sie [Kk]aufen anrufen unter Tel:?\s*(?:\+49[\d \-]{8,}\d\s*)+", "", d)
+        G = r"(?:\s|&nbsp;|<[^>]+>)*"
+        d = re.sub(r"Bevor" + G + "Sie" + G + "[Kk]aufen" + G + "anrufen" + G + "unter" + G + "Tel:?" + G + r"(?:\+49[\d \-]{8,}\d" + G + ")+", "", d)
         d = re.sub(r"\+49[ \d\-]{8,}\d", "", d)
         d = re.sub(r"Terminabsprache per Telefon oder E-?[Mm]ail", "Terminabsprache per eBay-Nachricht", d)
         d = re.sub(r"\+(?=\d{9,})", "", d)
