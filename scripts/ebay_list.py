@@ -186,7 +186,7 @@ elif MODE.startswith("fixdesc"):
     apply = MODE.startswith("fixdesc!:")
     def clean(d):
         G = r"(?:\s|&nbsp;|<[^>]+>)*"
-        d = re.sub(r"Bevor" + G + "Sie" + G + "[Kk]aufen" + G + "anrufen" + G + "unter" + G + "Tel:?" + G + r"(?:\+49[\d \-]{8,}\d" + G + ")+", "", d)
+        d = re.sub(r"Bevor" + G + "Sie" + G + "[Kk]aufen" + G + "anrufen" + G + "unter" + G + "Tel:?" + G + r"\+49[\d \-]{8,}\d(?:" + G + r"(?=\+49)\+49[\d \-]{8,}\d)*", lambda m_: (print("   RM", repr(m_.group(0)[:400])), "")[1], d)
         d = re.sub(r"\+49[ \d\-]{8,}\d", "", d)
         d = re.sub(r"Terminabsprache per Telefon oder E-?[Mm]ail", "Terminabsprache per eBay-Nachricht", d)
         d = re.sub(r"\+(?=\d{9,})", "", d)
