@@ -1,0 +1,26 @@
+name: ebay-backup
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: "own (akaarr) oder bmw (bmw-specialist)"
+        default: bmw
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          TOKEN_OWN: ${{ secrets.EBAY_USER_TOKEN }}
+          TOKEN_BMW: ${{ secrets.EBAY_USER_TOKEN_BMW }}
+          ACCOUNT: ${{ inputs.account }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+        run: python3 scripts/ebay_backup.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ebay-backup-${{ inputs.account }}-${{ github.run_id }}
+          path: backup/
+          retention-days: 90
