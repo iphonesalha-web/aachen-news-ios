@@ -181,5 +181,31 @@ elif MODE.startswith("scan:"):
         print("   TXT", txt[:700])
         print("   SPEC", re.findall(r"<Name>(.*?)</Name><Value>(.*?)</Value>", r)[:20])
         print("   SKU", re.findall(r"<SKU>(.*?)<", r), "CUSTOMLABEL")
+elif MODE.startswith("fixdesc"):
+    import html as _h
+    apply = MODE.startswith("fixdesc!:")
+    def clean(d):
+        d = re.sub(r"Bevor Sie [Kk]aufen anrufen unter Tel:?\s*(?:\+49[\d \-]{8,}\d\s*)+", "", d)
+        d = re.sub(r"\+49[ \d\-]{8,}\d", "", d)
+        d = re.sub(r"Terminabsprache per Telefon oder E-?[Mm]ail", "Terminabsprache per eBay-Nachricht", d)
+        d = re.sub(r"\+(?=\d{9,})", "", d)
+        return d
+    for iid in MODE.split(":", 1)[1].split(","):
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        m = re.search(r"<Description>(.*?)</Description>", r, re.S)
+        if not m:
+            print("FD", iid, "NO DESCRIPTION", re.findall(r"<ShortMessage>(.*?)<", r)); continue
+        old = _h.unescape(m.group(1))
+        if old.startswith("<![CDATA["):
+            old = old[9:-3] if old.endswith("]]>") else old
+        new = clean(old)
+        diffs = [(a, b) for a, b in zip(re.split(r"(?<=[.!?>])\s", old), re.split(r"(?<=[.!?>])\s", new)) if a != b]
+        print("FD", iid, "changed", old != new, "len", len(old), "->", len(new))
+        for a, b in diffs[:4]:
+            print("   -", re.sub(r"<[^>]+>", " ", a)[:180]); print("   +", re.sub(r"<[^>]+>", " ", b)[:180])
+        if apply and old != new:
+            assert "]]>" not in new
+            rr = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{new}]]></Description></Item>")
+            print("FDREV", iid, re.findall(r"<Ack>(.*?)</Ack>", rr), [x[:200] for x in re.findall(r"<LongMessage>(.*?)</LongMessage>", rr)][:3])
 else:
     main()
