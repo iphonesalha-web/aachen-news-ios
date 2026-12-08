@@ -20,6 +20,13 @@ for f in sorted(glob.glob("backup/page_*.xml.gz")):
             m = [mm.group(0)[:40] for mm in rx.finditer(txt + " " + title)]
             if name == "WORD":  # تجاهل عبارة الترجمة الآلية الخاصة بـ eBay
                 m = [w for w in m if not re.search(r"contacto|contact", w, re.I)]
+            if name == "PLUS_NUM":
+                for w in m:
+                    k = "PHONE_SPACED" if " " in w.strip() else "PLUS_PARTNO"
+                    found.setdefault(k, []).append(w); 
+                for k in list(found):
+                    if k in ("PHONE_SPACED", "PLUS_PARTNO"): cnt[k] += 1
+                continue
             if m:
                 found[name] = m[:3]; cnt[name] += 1
         if found:
