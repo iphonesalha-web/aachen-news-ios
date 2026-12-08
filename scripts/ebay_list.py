@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """نشر/فحص إعلان eBay عبر Trading API (حساب akaarr). الوضع الافتراضي: verify فقط (لا ينشر)."""
 import os, re, sys, json, glob, urllib.request, uuid
-TOK, APP, CERT = os.environ["EBAY_USER_TOKEN"], os.environ["EBAY_CLIENT_ID"], os.environ["EBAY_CLIENT_SECRET"]
+ACCOUNT = os.environ.get("ACCOUNT", "own")
+TOK = os.environ.get("TOKEN_BMW", "") if ACCOUNT == "bmw" else os.environ.get("TOKEN_OWN", os.environ.get("EBAY_USER_TOKEN", ""))
+if not TOK:
+    raise SystemExit("ABORT: kein Token für Konto " + ACCOUNT + " (Secret fehlt oder leer)")
+APP, CERT = os.environ["EBAY_CLIENT_ID"], os.environ["EBAY_CLIENT_SECRET"]
+print("ACCOUNT", ACCOUNT)
 MODE = os.environ.get("MODE", "verify")
 LISTING = json.load(open("data/ebay_listing.json", encoding="utf8"))
 

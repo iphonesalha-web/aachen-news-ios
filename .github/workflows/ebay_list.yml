@@ -17,7 +17,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - env:
-          EBAY_USER_TOKEN: ${{ inputs.account == 'bmw' && secrets.EBAY_USER_TOKEN_BMW || secrets.EBAY_USER_TOKEN }}
+          TOKEN_OWN: ${{ secrets.EBAY_USER_TOKEN }}
+          TOKEN_BMW: ${{ secrets.EBAY_USER_TOKEN_BMW }}
+          ACCOUNT: ${{ inputs.account }}
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           MODE: ${{ inputs.mode }}
