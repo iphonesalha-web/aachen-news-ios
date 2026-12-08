@@ -142,6 +142,16 @@ function renderParts() {
       a.className = "src"; a.target = "_blank"; a.href = m.url;
       a.textContent = `${m.price} € — ${m.title} (${m.src})` + (m.date ? ` · 📅 ${m.date}` : "");
       p.appendChild(a);
+      const dm = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?/.exec(m.date || "");
+      if (dm) {
+        const t = new Date(+dm[1], +dm[2] - 1, +dm[3], +(dm[4] || 0), +(dm[5] || 0)).getTime();
+        if (Date.now() - t < 24 * 3600 * 1000 && t - Date.now() < 3600 * 1000) {
+          const b = document.createElement("span");
+          b.textContent = "جديد";
+          b.style.cssText = "background:#e53935;color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;margin-inline-start:6px";
+          p.appendChild(b);
+        }
+      }
       box.appendChild(p);
     });
     c.querySelector(".del").onclick = async (ev) => {
