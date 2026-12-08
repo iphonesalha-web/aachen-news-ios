@@ -31,6 +31,9 @@ for f in sorted(glob.glob("backup/page_*.xml.gz")):
                 found[name] = m[:3]; cnt[name] += 1
         if found:
             rows.append([g("ItemID"), title[:70], ";".join(f"{k}={'|'.join(v)}" for k, v in found.items())])
+pn = [r[0] for r in rows if "PLUS_PARTNO" in r[2] and "PHONE_SPACED" not in r[2]]
+ph = [r[0] for r in rows if "PHONE_SPACED" in r[2]]
+print("PN_IDS", ",".join(pn)); print("PH_IDS", ",".join(ph))
 print("SCANNED", n, "FLAGGED", len(rows), dict(cnt))
 for r in rows[:25]:
     print("FL", r[0], "|", r[1], "|", r[2])
