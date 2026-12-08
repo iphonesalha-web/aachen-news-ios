@@ -165,5 +165,21 @@ elif MODE.startswith("check:"):
     print("CKTO", re.findall(r"<ShipToLocations>(.*?)<", r))
     print("CKRET", re.findall(r"<ReturnsAcceptedOption>(.*?)<", r), re.findall(r"<InternationalReturnsAcceptedOption>(.*?)<", r))
     print("CKPIC", [u[:70] for u in re.findall(r"<(?:eBayPictureURL|PictureURL|ExternalPictureURL)>(.*?)<", r)])
+elif MODE.startswith("scan:"):
+    import html as _h
+    for iid in MODE[5:].split(","):
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        title = (re.search(r"<Title>(.*?)</Title>", r, re.S) or [0, ""])[1]
+        d = (re.search(r"<Description>(.*?)</Description>", r, re.S) or [0, ""])[1]
+        d = _h.unescape(d)
+        txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", d))
+        pat = r"(https?://\S+|www\.\S+|\S+@\S+\.\S+|\+?\d[\d /().-]{7,}\d|whats\s*app|telegram|facebook|instagram|\bkontakt\w*|\btel\b|\btelefon\w*|\bmobil\w*|\bhandy\b|\bemail\b|e-mail|\bcontact\w*|\bllam\w+|\bappel\w*)"
+        hits = [(m.group(0), txt[max(0, m.start() - 50):m.end() + 50]) for m in re.finditer(pat, txt, re.I)]
+        print("SC", iid, "|", title, "| desclen", len(d), "| hits", len(hits))
+        for h, ctx in hits[:12]:
+            print("   HIT", repr(h[:60]), "<<", ctx)
+        print("   TXT", txt[:700])
+        print("   SPEC", re.findall(r"<Name>(.*?)</Name><Value>(.*?)</Value>", r)[:20])
+        print("   SKU", re.findall(r"<SKU>(.*?)<", r), "CUSTOMLABEL")
 else:
     main()
