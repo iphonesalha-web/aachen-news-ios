@@ -191,6 +191,7 @@ elif MODE.startswith("fixdesc"):
         d = re.sub(r"\bTel:(?:&nbsp;|\s)*(?=(?:<[^>]*>|\s|&nbsp;)*Falls)", "", d)
         d = re.sub(r"(?:\b(?:Tel|Telefon|Anrufen|anrufen|phone|chiama|llama|llame|appelez|Handy|Mobil)\.?\s*:?\s*)?0171[\s/.-]?27[\s.-]?11[\s.-]?696", "", d)
         d = re.sub(r"Terminabsprache per Telefon oder E-?[Mm]ail", "Terminabsprache per eBay-Nachricht", d)
+        d = re.sub(r"Wir\s+akzeptieren\s+Überweisung,\s*PayPal\s+oder\s+Barzahlung\s+bei\s+Abholung", "Die Zahlung erfolgt über die eBay-Zahlungsabwicklung (bei Abholung auch Barzahlung)", d)
         d = re.sub(r"\+(?=\d{9,})", "", d)
         return d
     for iid in MODE.split(":", 1)[1].split(","):

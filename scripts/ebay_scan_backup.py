@@ -16,7 +16,7 @@ RULES = {
 }
 IGNORE = re.compile(r"ebay\.|ebayimg|ebaystatic|ebay-kleinanzeigen|\.jpg|\.png|\.gif|\.css|\.js\b|\.woff", re.I)
 rows, n, cnt, ex, site_cnt = [], 0, collections.Counter(), collections.defaultdict(list), collections.Counter()
-ids = collections.defaultdict(list)
+ids = collections.defaultdict(list); ids_de = collections.defaultdict(list)
 for f in sorted(glob.glob("backup/page_*.xml.gz")):
     x = gzip.open(f, "rt", encoding="utf8").read()
     for it in re.findall(r"<Item>(.*?)</Item>", x, re.S):
@@ -40,6 +40,7 @@ for f in sorted(glob.glob("backup/page_*.xml.gz")):
             iid = g("ItemID"); site_cnt[site] += 1
             for k, v in found.items():
                 cnt[k] += 1; ids[k].append(iid)
+                if site in ('Germany', 'Austria', 'Switzerland'): ids_de[k].append(iid)
                 if len(ex[k]) < 6: ex[k].append((iid, site, v[0][0], v[0][1]))
             rows.append([iid, site, title[:70], ";".join(f"{k}={'|'.join(a for a, _ in v[:2])}" for k, v in found.items())])
 print("SCANNED", n, "FLAGGED", len(rows), "BY_SITE", dict(site_cnt))
@@ -51,3 +52,6 @@ with open("scan/flagged.csv", "w", newline="", encoding="utf8") as c:
     w = csv.writer(c); w.writerow(["ItemID", "Site", "Title", "Hits"]); w.writerows(rows)
 for k in ("PHONE_INTL:D", "PHONE_CTX:D", "PHONE_0:D", "EMAIL:D", "URL:D", "SOCIAL:D", "PAYMENT:D", "ADDRESS:D", "OFF_EBAY:D"):
     print("IDS", k, ",".join(ids[k][:400]))
+
+print("IDSDE PAYMENT:D", ",".join(ids_de["PAYMENT:D"]))
+print("COUNT_DE_PAYMENT", len(ids_de["PAYMENT:D"]))
