@@ -218,8 +218,7 @@ elif MODE.startswith("sample:"):
     g = lambda t: (re.search(rf"<{t}>(.*?)</{t}>", r, re.S) or [0, ""])[1]
     print("SM TITLE", _h.unescape(g("Title")))
     print("SM COND", g("ConditionDisplayName"), "| price", g("CurrentPrice"), "| qty", g("Quantity"), "| cat", g("CategoryName"))
-    print("SM SPECS", [(a, _h.unescape(b)) for a, b in re.findall(r"<NameValueList><Name>(.*?)</Name>(?:<Value>(.*?)</Value>)+", r)][:25])
-    print("SM SPECS2", re.findall(r"<Name>(.*?)</Name>\s*<Value>(.*?)</Value>", r)[:30])
+    print("SM SPECS", [(_h.unescape(x), _h.unescape(y)) for x, y in re.findall(r"<NameValueList><Name>([^<]{1,60})</Name><Value>([^<]{1,80})</Value>", r)][:25])
     print("SM SHIP", re.findall(r"<ShippingService>(.*?)<", r), re.findall(r"<ShippingServiceCost[^>]*>(.*?)<", r))
     d = _h.unescape(g("Description"))
     d = re.sub(r"(?is)<(style|script).*?</\1>", " ", d)
