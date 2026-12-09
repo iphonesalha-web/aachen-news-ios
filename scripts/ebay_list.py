@@ -236,12 +236,26 @@ elif MODE.startswith("shipswap"):
     INTL = {"DE_DHLPaketInternational": "DE_PaketInternational", "DE_DeutschePostBriefInternational": None}
     def tag(b, t): 
         m_ = re.search(rf"<{t}[^>]*>(.*?)</{t}>", b, re.S); return m_.group(1) if m_ else ""
-    for iid in MODE.split(":", 1)[1].split(","):
+    _arg = MODE.split(":", 1)[1]
+    if _arg.startswith("file:"):
+        _, _path, _st, _cnt = _arg.split(":")
+        _ids = [l.strip() for l in open(_path) if l.strip()][int(_st):int(_st) + int(_cnt)]
+    else:
+        _ids = _arg.split(",")
+    for iid in _ids:
         r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
         sd = (re.search(r"<ShippingDetails>(.*?)</ShippingDetails>", r, re.S) or [0, ""])[1]
         dom = re.findall(r"<ShippingServiceOptions>(.*?)</ShippingServiceOptions>", sd, re.S)
         intl = re.findall(r"<InternationalShippingServiceOption>(.*?)</InternationalShippingServiceOption>", sd, re.S)
         excl = re.findall(r"<ExcludeShipToLocation>(.*?)</ExcludeShipToLocation>", sd)
+        def _f(x):
+            try: return float(x)
+            except Exception: return 9999.0
+        d_costs = [_f(tag(b, "ShippingServiceCost")) for b in dom]
+        i_costs = [_f(tag(b, "ShippingServiceCost")) for b in intl]
+        d_svcs = [tag(b, "ShippingService") for b in dom]
+        if not dom or any(sv not in DOM for sv in d_svcs) or max(d_costs) > 12 or (i_costs and max(i_costs) > 40) or "<Site>Germany</Site>" not in r:
+            print("SW", iid, "SKIP (not standard shipping)", d_svcs, d_costs, i_costs); continue
         out, changed = "<ShippingType>Flat</ShippingType>", False
         for i, b in enumerate(dom, 1):
             svc = tag(b, "ShippingService"); new_svc = DOM.get(svc, svc); changed |= new_svc != svc

@@ -55,3 +55,24 @@ for k in ("PHONE_INTL:D", "PHONE_CTX:D", "PHONE_0:D", "EMAIL:D", "URL:D", "SOCIA
 
 print("IDSDE PAYMENT:D", ",".join(ids_de["PAYMENT:D"]))
 print("COUNT_DE_PAYMENT", len(ids_de["PAYMENT:D"]))
+
+# ---- إحصاء الشحن لعروض موقع ألمانيا ----
+import json
+stat, elig = collections.Counter(), []
+for f in sorted(glob.glob("backup/page_*.xml.gz")):
+    x = gzip.open(f, "rt", encoding="utf8").read()
+    for it in re.findall(r"<Item>(.*?)</Item>", x, re.S):
+        if "<Site>Germany</Site>" not in it: continue
+        sd = (re.search(r"<ShippingDetails>(.*?)</ShippingDetails>", it, re.S) or [0, ""])[1]
+        dom = re.findall(r"<ShippingServiceOptions>(.*?)</ShippingServiceOptions>", sd, re.S)
+        intl = re.findall(r"<InternationalShippingServiceOption>(.*?)</InternationalShippingServiceOption>", sd, re.S)
+        t = lambda b, k: (re.search(rf"<{k}[^>]*>(.*?)</{k}>", b, re.S) or [0, ""])[1]
+        dk = tuple((t(b, "ShippingService"), t(b, "ShippingServiceCost")) for b in dom)
+        ik = tuple((t(b, "ShippingService"), t(b, "ShippingServiceCost")) for b in intl)
+        stat[(dk, ik)] += 1
+        ok = dom and all(sv in ("DE_DHLPaket", "DHL_DE_PAKET_BIS_31_5", "DE_DHLPaket2", "DE_DHLPaketBis31_5") and float(c or 9999) <= 12 for sv, c in dk) and all(float(c or 9999) <= 40 for _, c in ik)
+        if ok: elig.append(re.search(r"<ItemID>(\d+)</ItemID>", it).group(1))
+print("DE_SITE_ITEMS", sum(stat.values()), "ELIGIBLE", len(elig))
+for k, c in stat.most_common(12): print("SHIPSTAT", c, k)
+os.makedirs("scan", exist_ok=True)
+open("scan/ship_ids.txt", "w").write("\n".join(elig))
