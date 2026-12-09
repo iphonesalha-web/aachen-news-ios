@@ -1,0 +1,28 @@
+name: ebay-orders-sync
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = nur zählen, nichts schreiben"
+        default: "0"
+      days:
+        description: "Tage zurück (max 30)"
+        default: "14"
+  schedule:
+    - cron: "23 * * * *"
+concurrency: ebay-orders-sync
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q firebase-admin
+      - env:
+          TOKEN_BMW: ${{ secrets.EBAY_USER_TOKEN_BMW }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          DRY: ${{ inputs.dry == '1' && '1' || '' }}
+          DAYS: ${{ inputs.days || '14' }}
+        run: python3 scripts/ebay_orders_sync.py
