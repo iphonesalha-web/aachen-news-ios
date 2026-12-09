@@ -62,6 +62,16 @@ if MODE == "profiles":
     for m in re.finditer(r"<SupportedSellerProfile>(.*?)</SupportedSellerProfile>", r, re.S):
         b = m.group(1)
         print("PROFILE", re.findall(r"<ProfileType>(.*?)<", b), re.findall(r"<ProfileID>(.*?)<", b), re.findall(r"<ProfileName>(.*?)<", b), re.findall(r"<ShortSummary>(.*?)<", b)[:1])
+elif MODE.startswith("suggest:"):
+    r = call("GetSuggestedCategories", f"<Query>{esc(MODE[8:])}</Query>")
+    for m in re.finditer(r"<SuggestedCategory>(.*?)</SuggestedCategory>", r, re.S):
+        b = m.group(1)
+        print("CAT", re.findall(r"<CategoryID>(.*?)<", b)[:1], re.findall(r"<CategoryName>(.*?)<", b), re.findall(r"<PercentItemFound>(.*?)<", b))
+elif MODE.startswith("catspec:"):
+    r = call("GetCategorySpecifics", f"<CategoryID>{MODE[8:]}</CategoryID>")
+    for m in re.finditer(r"<NameRecommendation>(.*?)</NameRecommendation>", r, re.S):
+        b = m.group(1)
+        print("SPEC", re.findall(r"<Name>(.*?)</Name>", b)[:1], "REQ" if "Required" in b else "")
 elif MODE.startswith("revise-intl:"):
     L = LISTING
     eu = ["EuropeanUnion"]   # eBay يقبل منطقة الاتحاد الأوروبي كاملة، لا رموز الدول الفردية
