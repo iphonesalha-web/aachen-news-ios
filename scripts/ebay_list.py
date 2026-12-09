@@ -211,5 +211,19 @@ elif MODE.startswith("fixdesc"):
             assert "]]>" not in new
             rr = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{new}]]></Description></Item>")
             print("FDREV", iid, re.findall(r"<Ack>(.*?)</Ack>", rr), [x[:200] for x in re.findall(r"<LongMessage>(.*?)</LongMessage>", rr)][:3])
+elif MODE.startswith("sample:"):
+    import html as _h
+    iid = MODE[7:]
+    r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel><IncludeItemSpecifics>true</IncludeItemSpecifics>")
+    g = lambda t: (re.search(rf"<{t}>(.*?)</{t}>", r, re.S) or [0, ""])[1]
+    print("SM TITLE", _h.unescape(g("Title")))
+    print("SM COND", g("ConditionDisplayName"), "| price", g("CurrentPrice"), "| qty", g("Quantity"), "| cat", g("CategoryName"))
+    print("SM SPECS", [(a, _h.unescape(b)) for a, b in re.findall(r"<NameValueList><Name>(.*?)</Name>(?:<Value>(.*?)</Value>)+", r)][:25])
+    print("SM SPECS2", re.findall(r"<Name>(.*?)</Name>\s*<Value>(.*?)</Value>", r)[:30])
+    print("SM SHIP", re.findall(r"<ShippingService>(.*?)<", r), re.findall(r"<ShippingServiceCost[^>]*>(.*?)<", r))
+    d = _h.unescape(g("Description"))
+    d = re.sub(r"(?is)<(style|script).*?</\1>", " ", d)
+    txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", d))
+    print("SM DESC", txt[:3500])
 else:
     main()
