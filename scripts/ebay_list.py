@@ -228,7 +228,7 @@ elif MODE == "shipsvc":
     r = call("GeteBayDetails", "<DetailName>ShippingServiceDetails</DetailName>")
     for blk in re.findall(r"<ShippingServiceDetails>(.*?)</ShippingServiceDetails>", r, re.S):
         g = lambda t: (re.search(rf"<{t}>(.*?)</{t}>", blk, re.S) or [0, ""])[1]
-        if re.search(r"GLS|UPS", g("ShippingService") + g("Description"), re.I):
+        if g("InternationalService") == "true" or re.search(r"GLS|UPS", g("ShippingService") + g("Description"), re.I):
             print("SV", g("ShippingService"), "|", g("Description"), "| intl", g("InternationalService"), "| valid", g("ValidForSellingFlow"), "| carrier", g("ShippingCarrier"), "| cat", g("ShippingCategory"))
 elif MODE.startswith("shipswap"):
     apply = MODE.startswith("shipswap!:")
