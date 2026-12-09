@@ -82,6 +82,42 @@ elif MODE.startswith("taxo:"):
     d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.ebay.com/commerce/taxonomy/v1/category_tree/77/get_category_suggestions?q={q}", headers={"Authorization": "Bearer " + at}), timeout=60))
     for x in d.get("categorySuggestions", [])[:6]:
         print("TAXO", x["category"]["categoryId"], x["category"]["categoryName"], "|", " > ".join(a["categoryName"] for a in x.get("categoryTreeNodeAncestors", [])))
+elif MODE.startswith("newkl"):
+    pubn = MODE.startswith("newkl!")
+    pics = ["https://img.kleinanzeigen.de/api/v1/prod-ads/images/71/71b20d87-78fd-4577-a942-80ada6b92879?rule=$_59.AUTO",
+            "https://img.kleinanzeigen.de/api/v1/prod-ads/images/61/613a6af7-7020-454f-868f-17dc34a864ba?rule=$_59.AUTO",
+            "https://img.kleinanzeigen.de/api/v1/prod-ads/images/b6/b654b6bd-c236-4b16-9704-528565d0fd41?rule=$_59.AUTO",
+            "https://img.kleinanzeigen.de/api/v1/prod-ads/images/7b/7bcdb813-dadc-4790-aa20-a3ff4f7fa8cf?rule=$_59.AUTO"]
+    title = "BMW E60 E61 LCI M5 S85 Gelenkwelle Kardanwelle Schaltgetriebe 2282720"
+    desc = ("<div style=\"font-family:Arial,sans-serif;font-size:15px;line-height:1.5\"><h2>BMW M5 E60 / E61 LCI (S85) – Gelenkwelle / Kardanwelle</h2>"
+            "<h3>Beschreibung</h3><ul><li>Gelenkwelle (Kardanwelle) für BMW 5er E60 / E61 LCI M5 mit S85-Motor</li>"
+            "<li>Für Fahrzeuge mit Schaltgetriebe (manuell)</li><li>Teilenummer: 2282720</li>"
+            "<li>Gebrauchter Zustand, auf Funktion geprüft, Gebrauchsspuren vorhanden</li><li>Verkauf wie abgebildet</li></ul>"
+            "<h3>Versand</h3><p>Innerhalb Deutschlands per GLS. Abholung nach Terminabsprache per eBay-Nachricht möglich.</p>"
+            "<h3>Hinweis</h3><p>Bitte prüfen Sie vor dem Kauf anhand der Teilenummer, ob die Welle zu Ihrem Fahrzeug passt. Bei Fragen schreiben Sie uns gern über eBay.</p></div>")
+    specs = {"Marke": "BMW", "Herstellernummer": "2282720", "Herstellergarantie": "Nein"}
+    sp = "".join(f"<NameValueList><Name>{esc(k)}</Name><Value>{esc(v)}</Value></NameValueList>" for k, v in specs.items())
+    item = (f"<Item><Title>{esc(title)}</Title><Description><![CDATA[{desc}]]></Description>"
+            "<PrimaryCategory><CategoryID>262251</CategoryID></PrimaryCategory><StartPrice currencyID=\"EUR\">899.00</StartPrice><ConditionID>3000</ConditionID>"
+            "<Country>DE</Country><Currency>EUR</Currency><Location>Alsdorf</Location><PostalCode>52477</PostalCode><DispatchTimeMax>3</DispatchTimeMax>"
+            "<ListingDuration>GTC</ListingDuration><ListingType>FixedPriceItem</ListingType><Quantity>1</Quantity>"
+            f"<ItemSpecifics>{sp}</ItemSpecifics><PictureDetails>{''.join('<PictureURL>'+esc(u)+'</PictureURL>' for u in pics)}</PictureDetails>"
+            "<SellerProfiles><SellerPaymentProfile><PaymentProfileID>185092124025</PaymentProfileID></SellerPaymentProfile>"
+            "<SellerReturnProfile><ReturnProfileID>125263304025</ReturnProfileID></SellerReturnProfile>"
+            "<SellerShippingProfile><ShippingProfileID>261762229025</ShippingProfileID></SellerShippingProfile></SellerProfiles></Item>")
+    r = call("AddFixedPriceItem" if pubn else "VerifyAddFixedPriceItem", item)
+    print("KL Ack", re.findall(r"<Ack>(.*?)</Ack>", r))
+    for m in re.finditer(r"<Errors>(.*?)</Errors>", r, re.S):
+        b = m.group(1)
+        print("KL ERR", re.findall(r"<SeverityCode>(.*?)<", b), re.findall(r"<LongMessage>(.*?)<", b))
+    print("KL FEES", [f for f in re.findall(r"<Name>(.*?)</Name><Fee currencyID=\"EUR\">([\d.]+)</Fee>", r) if float(f[1]) > 0])
+    iid = re.findall(r"<ItemID>(\d+)</ItemID>", r)
+    print("KL ITEMID", iid)
+    if pubn and iid:
+        body = (f"<Item><ItemID>{iid[0]}</ItemID><ShippingDetails><ShippingType>Flat</ShippingType><ShippingServiceOptions><ShippingServicePriority>1</ShippingServicePriority>"
+                "<ShippingService>DE_GLSPaket</ShippingService><ShippingServiceCost currencyID=\"EUR\">25.00</ShippingServiceCost></ShippingServiceOptions></ShippingDetails></Item>")
+        r2 = call("ReviseFixedPriceItem", body)
+        print("KL REV", re.findall(r"<Ack>(.*?)</Ack>", r2), re.findall(r"<LongMessage>(.*?)<", r2)[:2])
 elif MODE.startswith("revise-intl:"):
     L = LISTING
     eu = ["EuropeanUnion"]   # eBay يقبل منطقة الاتحاد الأوروبي كاملة، لا رموز الدول الفردية
