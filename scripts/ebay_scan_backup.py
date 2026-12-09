@@ -70,9 +70,12 @@ for f in sorted(glob.glob("backup/page_*.xml.gz")):
         dk = tuple((t(b, "ShippingService"), t(b, "ShippingServiceCost")) for b in dom)
         ik = tuple((t(b, "ShippingService"), t(b, "ShippingServiceCost")) for b in intl)
         stat[(dk, ik)] += 1
-        ok = dom and all(sv in ("DE_DHLPaket", "DHL_DE_PAKET_BIS_31_5", "DE_DHLPaket2", "DE_DHLPaketBis31_5") and float(c or 9999) <= 12 for sv, c in dk) and all(float(c or 9999) <= 40 for _, c in ik)
+        real = [(sv, c) for sv, c in dk if sv != "DE_Pickup"]
+        ok = real and all(sv in ("DE_DHLPaket", "DHL_DE_PAKET_BIS_31_5", "DE_DHLPaket2", "DE_DHLPaketBis31_5") and float(c or 9999) <= 20 for sv, c in real) and all(sv in ("DE_DHLPaketInternational", "DE_HermesPaketInternational", "DE_DHLPackchenInternational") and float(c or 9999) <= 60 for sv, c in ik)
         if ok: elig.append(re.search(r"<ItemID>(\d+)</ItemID>", it).group(1))
 print("DE_SITE_ITEMS", sum(stat.values()), "ELIGIBLE", len(elig))
 for k, c in stat.most_common(12): print("SHIPSTAT", c, k)
 os.makedirs("scan", exist_ok=True)
 open("scan/ship_ids.txt", "w").write("\n".join(elig))
+
+for i in range(0, len(elig), 400): print("SHIPIDS", ",".join(elig[i:i + 400]))

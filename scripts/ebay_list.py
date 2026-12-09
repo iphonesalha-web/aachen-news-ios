@@ -233,7 +233,7 @@ elif MODE == "shipsvc":
 elif MODE.startswith("shipswap"):
     apply = MODE.startswith("shipswap!:")
     DOM = {"DE_DHLPaket": "DE_GLSPaket", "DHL_DE_PAKET_BIS_31_5": "DE_GLSPaket", "DE_DHLPaket2": "DE_GLSPaket", "DE_DHLPaketBis31_5": "DE_GLSPaket"}
-    INTL = {"DE_DHLPaketInternational": "DE_PaketInternational", "DE_DeutschePostBriefInternational": None}
+    INTL = {"DE_DHLPaketInternational": "DE_PaketInternational", "DE_HermesPaketInternational": "DE_PaketInternational", "DE_DHLPackchenInternational": "DE_PaketInternational"}
     def tag(b, t): 
         m_ = re.search(rf"<{t}[^>]*>(.*?)</{t}>", b, re.S); return m_.group(1) if m_ else ""
     _arg = MODE.split(":", 1)[1]
@@ -251,11 +251,14 @@ elif MODE.startswith("shipswap"):
         def _f(x):
             try: return float(x)
             except Exception: return 9999.0
-        d_costs = [_f(tag(b, "ShippingServiceCost")) for b in dom]
+        real = [b for b in dom if tag(b, "ShippingService") != "DE_Pickup"]
+        d_costs = [_f(tag(b, "ShippingServiceCost")) for b in real]
         i_costs = [_f(tag(b, "ShippingServiceCost")) for b in intl]
-        d_svcs = [tag(b, "ShippingService") for b in dom]
-        if not dom or any(sv not in DOM for sv in d_svcs) or max(d_costs) > 12 or (i_costs and max(i_costs) > 40) or "<Site>Germany</Site>" not in r:
-            print("SW", iid, "SKIP (not standard shipping)", d_svcs, d_costs, i_costs); continue
+        d_svcs = [tag(b, "ShippingService") for b in real]
+        i_svcs = [tag(b, "ShippingService") for b in intl]
+        if (not real or any(sv not in DOM for sv in d_svcs) or max(d_costs) > 20 or any(sv not in INTL for sv in i_svcs)
+                or (i_costs and max(i_costs) > 60) or "<Site>Germany</Site>" not in r):
+            print("SW", iid, "SKIP (not standard shipping)", d_svcs, d_costs, i_svcs, i_costs); continue
         out, changed = "<ShippingType>Flat</ShippingType>", False
         for i, b in enumerate(dom, 1):
             svc = tag(b, "ShippingService"); new_svc = DOM.get(svc, svc); changed |= new_svc != svc
