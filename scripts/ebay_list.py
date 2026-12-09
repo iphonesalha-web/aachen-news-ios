@@ -230,5 +230,37 @@ elif MODE == "shipsvc":
         g = lambda t: (re.search(rf"<{t}>(.*?)</{t}>", blk, re.S) or [0, ""])[1]
         if re.search(r"GLS|UPS", g("ShippingService") + g("Description"), re.I):
             print("SV", g("ShippingService"), "|", g("Description"), "| intl", g("InternationalService"), "| valid", g("ValidForSellingFlow"), "| carrier", g("ShippingCarrier"), "| cat", g("ShippingCategory"))
+elif MODE.startswith("shipswap"):
+    apply = MODE.startswith("shipswap!:")
+    DOM = {"DE_DHLPaket": "DE_GLSPaket", "DHL_DE_PAKET_BIS_31_5": "DE_GLSPaket", "DE_DHLPaket2": "DE_GLSPaket", "DE_DHLPaketBis31_5": "DE_GLSPaket"}
+    INTL = {"DE_DHLPaketInternational": "DE_UPSStandard", "DE_DeutschePostBriefInternational": None}
+    def tag(b, t): 
+        m_ = re.search(rf"<{t}[^>]*>(.*?)</{t}>", b, re.S); return m_.group(1) if m_ else ""
+    for iid in MODE.split(":", 1)[1].split(","):
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        sd = (re.search(r"<ShippingDetails>(.*?)</ShippingDetails>", r, re.S) or [0, ""])[1]
+        dom = re.findall(r"<ShippingServiceOptions>(.*?)</ShippingServiceOptions>", sd, re.S)
+        intl = re.findall(r"<InternationalShippingServiceOption>(.*?)</InternationalShippingServiceOption>", sd, re.S)
+        excl = re.findall(r"<ExcludeShipToLocation>(.*?)</ExcludeShipToLocation>", sd)
+        out, changed = "<ShippingType>Flat</ShippingType>", False
+        for i, b in enumerate(dom, 1):
+            svc = tag(b, "ShippingService"); new_svc = DOM.get(svc, svc); changed |= new_svc != svc
+            out += f"<ShippingServiceOptions><ShippingServicePriority>{i}</ShippingServicePriority><ShippingService>{new_svc}</ShippingService>"
+            if tag(b, "ShippingServiceCost"): out += f'<ShippingServiceCost currencyID="EUR">{tag(b, "ShippingServiceCost")}</ShippingServiceCost>'
+            if tag(b, "ShippingServiceAdditionalCost"): out += f'<ShippingServiceAdditionalCost currencyID="EUR">{tag(b, "ShippingServiceAdditionalCost")}</ShippingServiceAdditionalCost>'
+            if tag(b, "FreeShipping") == "true": out += "<FreeShipping>true</FreeShipping>"
+            out += "</ShippingServiceOptions>"
+        for i, b in enumerate(intl, 1):
+            svc = tag(b, "ShippingService"); new_svc = INTL.get(svc, svc) or svc; changed |= new_svc != svc
+            out += f"<InternationalShippingServiceOption><ShippingServicePriority>{i}</ShippingServicePriority><ShippingService>{new_svc}</ShippingService>"
+            if tag(b, "ShippingServiceCost"): out += f'<ShippingServiceCost currencyID="EUR">{tag(b, "ShippingServiceCost")}</ShippingServiceCost>'
+            if tag(b, "ShippingServiceAdditionalCost"): out += f'<ShippingServiceAdditionalCost currencyID="EUR">{tag(b, "ShippingServiceAdditionalCost")}</ShippingServiceAdditionalCost>'
+            out += "".join(f"<ShipToLocation>{l}</ShipToLocation>" for l in re.findall(r"<ShipToLocation>(.*?)</ShipToLocation>", b)) + "</InternationalShippingServiceOption>"
+        out += "".join(f"<ExcludeShipToLocation>{l}</ExcludeShipToLocation>" for l in excl)
+        print("SW", iid, "changed", changed, "| old", re.findall(r"<ShippingService>(.*?)<", sd), re.findall(r"<ShippingServiceCost[^>]*>(.*?)<", sd), "| excl", len(excl))
+        print("   NEW", out[:700])
+        if apply and changed:
+            rr = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><ShippingDetails>{out}</ShippingDetails></Item>")
+            print("SWREV", iid, re.findall(r"<Ack>(.*?)</Ack>", rr), [x[:220] for x in re.findall(r"<LongMessage>(.*?)</LongMessage>", rr)][:3])
 else:
     main()
