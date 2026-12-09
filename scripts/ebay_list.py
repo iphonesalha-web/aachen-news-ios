@@ -189,6 +189,7 @@ elif MODE.startswith("fixdesc"):
         d = re.sub(r"\s*data-numbertocall=\"[^\"]*\"", "", d)
         d = re.sub(r"\+49[ \d\-]{8,}\d", "", d)
         d = re.sub(r"\bTel:(?:&nbsp;|\s)*(?=(?:<[^>]*>|\s|&nbsp;)*Falls)", "", d)
+        d = re.sub(r"(?:\b(?:Tel|Telefon|Anrufen|anrufen|phone|chiama|llama|llame|appelez|Handy|Mobil)\.?\s*:?\s*)?0171[\s/.-]?27[\s.-]?11[\s.-]?696", "", d)
         d = re.sub(r"Terminabsprache per Telefon oder E-?[Mm]ail", "Terminabsprache per eBay-Nachricht", d)
         d = re.sub(r"\+(?=\d{9,})", "", d)
         return d
