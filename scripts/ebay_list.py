@@ -95,7 +95,7 @@ elif MODE.startswith("newkl"):
             "<li>Gebrauchter Zustand, auf Funktion geprüft, Gebrauchsspuren vorhanden</li><li>Verkauf wie abgebildet</li></ul>"
             "<h3>Versand</h3><p>Innerhalb Deutschlands per GLS. Abholung nach Terminabsprache per eBay-Nachricht möglich.</p>"
             "<h3>Hinweis</h3><p>Bitte prüfen Sie vor dem Kauf anhand der Teilenummer, ob die Welle zu Ihrem Fahrzeug passt. Bei Fragen schreiben Sie uns gern über eBay.</p></div>")
-    specs = {"Marke": "BMW", "Herstellernummer": "2282720", "Herstellergarantie": "Nein"}
+    specs = {"Marke": "BMW", "Hersteller": "BMW", "Herstellernummer": "2282720"}
     sp = "".join(f"<NameValueList><Name>{esc(k)}</Name><Value>{esc(v)}</Value></NameValueList>" for k, v in specs.items())
     item = (f"<Item><Title>{esc(title)}</Title><Description><![CDATA[{desc}]]></Description>"
             "<PrimaryCategory><CategoryID>262251</CategoryID></PrimaryCategory><StartPrice currencyID=\"EUR\">899.00</StartPrice><ConditionID>3000</ConditionID>"
