@@ -72,6 +72,16 @@ elif MODE.startswith("catspec:"):
     for m in re.finditer(r"<NameRecommendation>(.*?)</NameRecommendation>", r, re.S):
         b = m.group(1)
         print("SPEC", re.findall(r"<Name>(.*?)</Name>", b)[:1], "REQ" if "Required" in b else "")
+elif MODE.startswith("taxo:"):
+    import base64, urllib.parse
+    cred = base64.b64encode(f"{APP}:{CERT}".encode()).decode()
+    rq = urllib.request.Request("https://api.ebay.com/identity/v1/oauth2/token", data=b"grant_type=client_credentials&scope=https%3A%2F%2Fapi.ebay.com%2Foauth%2Fapi_scope",
+        headers={"Authorization": "Basic " + cred, "Content-Type": "application/x-www-form-urlencoded"})
+    at = json.load(urllib.request.urlopen(rq, timeout=60))["access_token"]
+    q = urllib.parse.quote(MODE[5:])
+    d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.ebay.com/commerce/taxonomy/v1/category_tree/77/get_category_suggestions?q={q}", headers={"Authorization": "Bearer " + at}), timeout=60))
+    for x in d.get("categorySuggestions", [])[:6]:
+        print("TAXO", x["category"]["categoryId"], x["category"]["categoryName"], "|", " > ".join(a["categoryName"] for a in x.get("categoryTreeNodeAncestors", [])))
 elif MODE.startswith("revise-intl:"):
     L = LISTING
     eu = ["EuropeanUnion"]   # eBay يقبل منطقة الاتحاد الأوروبي كاملة، لا رموز الدول الفردية
