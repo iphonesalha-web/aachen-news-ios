@@ -233,7 +233,7 @@ elif MODE == "shipsvc":
 elif MODE.startswith("shipswap"):
     apply = MODE.startswith("shipswap!:")
     DOM = {"DE_DHLPaket": "DE_GLSPaket", "DHL_DE_PAKET_BIS_31_5": "DE_GLSPaket", "DE_DHLPaket2": "DE_GLSPaket", "DE_DHLPaketBis31_5": "DE_GLSPaket"}
-    INTL = {"DE_DHLPaketInternational": "DE_UPSStandard", "DE_DeutschePostBriefInternational": None}
+    INTL = {"DE_DHLPaketInternational": "DE_PaketInternational", "DE_DeutschePostBriefInternational": None}
     def tag(b, t): 
         m_ = re.search(rf"<{t}[^>]*>(.*?)</{t}>", b, re.S); return m_.group(1) if m_ else ""
     for iid in MODE.split(":", 1)[1].split(","):
