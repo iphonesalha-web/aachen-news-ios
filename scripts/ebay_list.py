@@ -224,5 +224,11 @@ elif MODE.startswith("sample:"):
     d = re.sub(r"(?is)<(style|script).*?</\1>", " ", d)
     txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", d))
     print("SM DESC", txt[:3500])
+elif MODE == "shipsvc":
+    r = call("GeteBayDetails", "<DetailName>ShippingServiceDetails</DetailName>")
+    for blk in re.findall(r"<ShippingServiceDetails>(.*?)</ShippingServiceDetails>", r, re.S):
+        g = lambda t: (re.search(rf"<{t}>(.*?)</{t}>", blk, re.S) or [0, ""])[1]
+        if re.search(r"GLS|UPS", g("ShippingService") + g("Description"), re.I):
+            print("SV", g("ShippingService"), "|", g("Description"), "| intl", g("InternationalService"), "| valid", g("ValidForSellingFlow"), "| carrier", g("ShippingCarrier"), "| cat", g("ShippingCategory"))
 else:
     main()
