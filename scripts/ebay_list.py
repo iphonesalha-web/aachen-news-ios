@@ -248,6 +248,9 @@ elif MODE.startswith("catpeek:"):
     d = html.unescape(re.search(r"<Description>(.*?)</Description>", r, re.S).group(1))
     i = re.search(r"Visualizza prodotto|View product|Voir le produit|Ver producto", d)
     print("CP len", len(d), "firstcat at", i.start() if i else None)
+    import collections as _c
+    print("CP HOSTS", dict(_c.Counter(re.findall(r"href=\"https?://([^/\"]+)", d)).most_common(6)), "IMGHOSTS", dict(_c.Counter(re.findall(r"src=\"https?://([^/\"]+)", d)).most_common(4)))
+    print("CP nrec", len(re.findall("wi-recommendation-link", d)), "container-start", (re.search("wi-recommendations-container", d) or [0]).start() if re.search("wi-recommendations-container", d) else None)
     if i:
         seg = d[max(0, i.start() - 1500):i.start() + 600]
         print("CP", re.sub(r"\s+", " ", re.sub(r"(href|src)=\"[^\"]*\"", r"\1=\"…\"", seg))[:2100])
