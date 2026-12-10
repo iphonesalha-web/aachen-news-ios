@@ -10,8 +10,9 @@ print("ACCOUNT", ACCOUNT)
 MODE = os.environ.get("MODE", "verify")
 LISTING = json.load(open("data/ebay_listing.json", encoding="utf8"))
 
+SITE_OVR = ["77"]
 def hdr(call):
-    return {"X-EBAY-API-COMPATIBILITY-LEVEL": "1193", "X-EBAY-API-CALL-NAME": call, "X-EBAY-API-SITEID": "77",
+    return {"X-EBAY-API-COMPATIBILITY-LEVEL": "1193", "X-EBAY-API-CALL-NAME": call, "X-EBAY-API-SITEID": SITE_OVR[0],
             "X-EBAY-API-APP-NAME": APP, "X-EBAY-API-DEV-NAME": "dev", "X-EBAY-API-CERT-NAME": CERT}
 
 def esc(s):
@@ -32,6 +33,14 @@ def joinnums(t):
         g = m.group(0); parts = g.split(); d = "".join(parts)
         return d if len(parts) >= 2 and len(d) <= 11 and not all(len(x) >= 7 for x in parts) else g
     return re.sub(r"(?<![\w.,/-])\d{1,8}(?: \d{1,8}){1,4}(?![\w])", f, t)
+
+def getitem(iid):
+    for sid in ("77", "186", "101", "71", "3", "205", "23", "16", "193", "146"):
+        SITE_OVR[0] = sid
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        if "<Description>" in r: return r
+    SITE_OVR[0] = "77"
+    return r
 
 def main():
     L = LISTING
@@ -229,7 +238,7 @@ elif MODE.startswith("fixphone"):
              (r"(?i)telefono\s+o\s+e-?mail", "messaggio eBay"), (r"(?i)t[eé]l[eé]phone\s+ou\s+(?:e-?mail|courriel)", "message eBay")]
     ch = 0
     for iid in ids_:
-        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        r = getitem(iid)
         dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
         if not dm: continue
         d = html.unescape(dm.group(1)); segs = re.split(r"(<[^>]+>)", d); out = []
@@ -252,7 +261,7 @@ elif MODE.startswith("fixphone"):
             print("FPREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:80] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:1]])
     print("FPSUM changed", ch)
 elif MODE.startswith("textpeek:"):
-    r = call("GetItem", f"<ItemID>{MODE[9:]}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+    r = getitem(MODE[9:])
     d = html.unescape(re.search(r"<Description>(.*?)</Description>", r, re.S).group(1))
     d = re.sub(r"(?is)<(style|script|svg).*?</\\1>", " ", d)
     k = d.find("wi-recommendations-container"); pre = d[:k] if k > 0 else d
@@ -275,7 +284,7 @@ elif MODE.startswith("joinall"):
     _, fp, st, cn = MODE.split(":", 1)[1].split(":"); ids_ = open(fp).read().split()[int(st):int(st) + int(cn)]
     ch = 0
     for iid in ids_:
-        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        r = getitem(iid)
         dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
         if not dm: continue
         d = html.unescape(dm.group(1)); segs = re.split(r"(?is)(<style.*?</style>|<script.*?</script>|<[^>]+>)", d)
