@@ -159,7 +159,6 @@ elif MODE.startswith("newdesc"):
         t = re.sub(r"<[^>]+>", " ", t); t = html.unescape(t).replace("\xa0", " "); t = re.sub(r"\s+", " ", t).strip()
         cut = re.search(r"Falls es Probleme|Normal \d+ \d+ false|MicrosoftInternetExplorer|Bitte pr[üu]fen Sie anhand", t)
         head = t[:cut.start()] if cut else t
-        if not cut: print("ND", iid, "SKIP no-tail-marker"); sk += 1; continue
         low = head
         for tok in sorted(set(re.findall(r"[\w\-/&.,()!+äöüÄÖÜß]+", title)), key=len, reverse=True): low = low.replace(tok, " ")
         low = re.sub(r"Original Ersatzteil|Allgemeiner Zustand\s*:|gebrauchter Zustand auf Funktion geprüft\.?|Gebrauchsspuren sind vorhanden!?|Lieferumfang\s*:|Geliefert wird wie abgebildet verkauft\s*\.?", " ", low)
