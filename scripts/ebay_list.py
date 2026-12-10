@@ -213,6 +213,11 @@ elif MODE.startswith("joinnum"):
             r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID>{tx}<Description><![CDATA[{nd}]]></Description></Item>")
             print("JNREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
     print("JNSUM changed", ch)
+elif MODE.startswith("viol:"):
+    for iid in MODE[5:].split(","):
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        pv = re.search(r"<ItemPolicyViolation>(.*?)</ItemPolicyViolation>", r, re.S)
+        print("VI", iid, "status", re.findall(r"<ListingStatus>(.*?)<", r), "viol", (re.sub(r"<[^>]+>", " ", pv.group(1))[:200] if pv else None), "hidden-ish tags", re.findall(r"<(?:Hidden|HideFromSearch|ReasonHideFromSearch)[^>]*>(.*?)<", r))
 elif MODE.startswith("revise-intl:"):
     L = LISTING
     eu = ["EuropeanUnion"]   # eBay يقبل منطقة الاتحاد الأوروبي كاملة، لا رموز الدول الفردية
