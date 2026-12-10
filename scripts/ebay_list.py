@@ -218,6 +218,39 @@ elif MODE.startswith("viol:"):
         r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
         pv = re.search(r"<ItemPolicyViolation>(.*?)</ItemPolicyViolation>", r, re.S)
         print("VI", iid, "status", re.findall(r"<ListingStatus>(.*?)<", r), "viol", (re.sub(r"<[^>]+>", " ", pv.group(1))[:200] if pv else None), "hidden-ish tags", re.findall(r"<(?:Hidden|HideFromSearch|ReasonHideFromSearch)[^>]*>(.*?)<", r))
+elif MODE.startswith("fixphone"):
+    apply = MODE.startswith("fixphone!:")
+    _a = MODE.split(":", 1)[1]
+    _, fp, st, cn = _a.split(":"); ids_ = open(fp).read().split()[int(st):int(st) + int(cn)]
+    RULES = [(r"(?i)per\s+Telefon\s+oder\s+E-?Mail", "per eBay-Nachricht"), (r"(?i)Telefon\s+oder\s+E-?Mail", "eBay-Nachricht"),
+             (r"(?i)por\s+tel[eé]fono\s+o\s+(?:por\s+)?correo(?:\s+electr[oó]nico)?", "por mensaje de eBay"), (r"(?i)tel[eé]fono\s+o\s+correo(?:\s+electr[oó]nico)?", "mensaje de eBay"),
+             (r"(?i)by\s+(?:phone|telephone)\s+or\s+e-?mail", "via eBay message"), (r"(?i)(?:phone|telephone)\s+or\s+e-?mail", "eBay message"),
+             (r"(?i)telefono\s+o\s+e-?mail", "messaggio eBay"), (r"(?i)t[eé]l[eé]phone\s+ou\s+(?:e-?mail|courriel)", "message eBay")]
+    ch = 0
+    for iid in ids_:
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
+        if not dm: continue
+        d = html.unescape(dm.group(1)); segs = re.split(r"(<[^>]+>)", d); out = []
+        for x in segs:
+            if not x.startswith("<"):
+                for rx, rep in RULES: x = re.sub(rx, rep, x)
+            out.append(x)
+        nd = "".join(out)
+        if nd == d: continue
+        ch += 1; print("FP", iid, "changed")
+        if apply:
+            r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
+            print("FPREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:80] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:1]])
+    print("FPSUM changed", ch)
+elif MODE.startswith("catpeek:"):
+    r = call("GetItem", f"<ItemID>{MODE[8:]}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+    d = html.unescape(re.search(r"<Description>(.*?)</Description>", r, re.S).group(1))
+    i = re.search(r"Visualizza prodotto|View product|Voir le produit|Ver producto", d)
+    print("CP len", len(d), "firstcat at", i.start() if i else None)
+    if i:
+        seg = d[max(0, i.start() - 1500):i.start() + 600]
+        print("CP", re.sub(r"\s+", " ", re.sub(r"(href|src)=\"[^\"]*\"", r"\1=\"…\"", seg))[:2100])
 elif MODE.startswith("revise-intl:"):
     L = LISTING
     eu = ["EuropeanUnion"]   # eBay يقبل منطقة الاتحاد الأوروبي كاملة، لا رموز الدول الفردية
