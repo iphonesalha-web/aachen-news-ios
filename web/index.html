@@ -134,7 +134,7 @@ function renderParts() {
       if (idx >= 5) { p.className = "more"; p.style.display = "none"; }
       const a = document.createElement("a");
       a.className = "src"; a.target = "_blank"; a.href = m.url;
-      a.textContent = `${m.price} € — ${m.title} (${m.src})` + (m.date ? ` · 📅 ${m.date}` : "");
+      a.textContent = `${m.price == null ? "السعر غير مذكور" : m.price + " €"} — ${m.title} (${m.src})` + (m.date ? ` · 📅 ${m.date}` : "");
       p.appendChild(a);
       const dm = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?/.exec(m.date || "");
       if (dm) {

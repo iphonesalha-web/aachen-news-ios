@@ -333,7 +333,7 @@ def main():
             "deals": bool(w.get("deals_only")),
             "both": bool(w.get("deals_too")),
             "deal_count": len([m for m in matches if m["id"].startswith("dl")]),
-            "cheapest": [{"title": m["title"], "price": m["price"], "url": m["url"], "src": m["src"], "date": m.get("date", "")} for m in priced[:30]],
+            "cheapest": [{"title": m["title"], "price": m["price"], "url": m["url"], "src": m["src"], "date": m.get("date", "")} for m in (priced + [m for m in matches if m['price'] is None])[:30]],
         })
     now = time.time()
     state = {k: v for k, v in state.items() if now - v < 60 * 86400}
