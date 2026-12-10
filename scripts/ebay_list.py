@@ -270,6 +270,27 @@ elif MODE.startswith("catpeek:"):
     if i:
         seg = d[max(0, i.start() - 1500):i.start() + 600]
         print("CP", re.sub(r"\s+", " ", re.sub(r"(href|src)=\"[^\"]*\"", r"\1=\"…\"", seg))[:2100])
+elif MODE.startswith("joinall"):
+    apply = MODE.startswith("joinall!:")
+    _, fp, st, cn = MODE.split(":", 1)[1].split(":"); ids_ = open(fp).read().split()[int(st):int(st) + int(cn)]
+    ch = 0
+    for iid in ids_:
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
+        if not dm: continue
+        d = html.unescape(dm.group(1)); segs = re.split(r"(?is)(<style.*?</style>|<script.*?</script>|<[^>]+>)", d)
+        out = []
+        for x in segs:
+            if x.startswith("<"): out.append(x); continue
+            x = re.sub(r"\b((?:19|20)\d{2})\s+[-–]\s+((?:19|20)\d{2})\b", r"\1-\2", x)
+            out.append(joinnums(x))
+        nd = "".join(out)
+        if nd == d: continue
+        ch += 1; print("JA", iid, "changed")
+        if apply:
+            r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
+            print("JAREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:90] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:2]])
+    print("JASUM changed", ch)
 elif MODE.startswith("revise-intl:"):
     L = LISTING
     eu = ["EuropeanUnion"]   # eBay يقبل منطقة الاتحاد الأوروبي كاملة، لا رموز الدول الفردية
