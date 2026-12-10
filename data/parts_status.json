@@ -1,23 +1,16 @@
 {
- "updated": "2026-12-10T19:09:03Z",
+ "updated": "2026-12-10T20:09:21Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
    "id": "0",
    "name": "BMW X1 E84 — Hinterachsträger",
    "max_price": 250,
-   "count": 3,
+   "count": 2,
    "deals": false,
    "both": false,
    "deal_count": 0,
    "cheapest": [
-    {
-     "title": "BMW X1 E84 2014 Achsträger Hinterachse 6782158 Diesel 135kW BMP19374",
-     "price": 197.99,
-     "url": "https://www.ebay.de/itm/307328619912?_skw=bmw+x1+e84+hinterachstr%C3%A4ger&hash=item478e369588:g:swoAAeSwRSRrGuza",
-     "src": "eBay",
-     "date": "2026-12-10 19:18"
-    },
     {
      "title": "BMW X1 E84 sDrive18d Hinterachsträger Achsträger mit Stabilisator",
      "price": 200.0,
@@ -107,7 +100,7 @@
    "id": "1796587731592",
    "name": "6782158",
    "max_price": 299,
-   "count": 5,
+   "count": 4,
    "deals": false,
    "both": true,
    "deal_count": 0,
@@ -139,13 +132,6 @@
      "url": "https://www.ebay.de/itm/317988602889?_skw=6782158&hash=item4a09990409:g:Cf8AAeSwd59prFHf",
      "src": "eBay",
      "date": "2026-03-12 03:14"
-    },
-    {
-     "title": "BMW X1 E84 2014 Achsträger Hinterachse 6782158 Diesel 135kW BMP19374",
-     "price": 197.99,
-     "url": "https://www.ebay.de/itm/307328619912?_skw=6782158&hash=item478e369588:g:swoAAeSwRSRrGuza",
-     "src": "eBay",
-     "date": "2026-12-10 19:18"
     }
    ]
   },
