@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T16:09:31Z",
+ "updated": "2026-12-10T17:10:37Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
@@ -149,7 +149,7 @@
    "id": "1796677806230",
    "name": "Lavazza Caffè",
    "max_price": 14,
-   "count": 20,
+   "count": 19,
    "deals": false,
    "both": true,
    "deal_count": 0,
@@ -209,13 +209,6 @@
      "url": "https://www.ebay.de/itm/235995045344?_skw=Lavazza+Caff%C3%A8&hash=item36f2669de0:g:WskAAeSwtW1nzAP9",
      "src": "eBay",
      "date": "2025-03-08 09:48"
-    },
-    {
-     "title": "Tazzina Caffè Vintage Lavazza Arcopal Bar Espresso Kaffee",
-     "price": 6.5,
-     "url": "https://www.ebay.de/itm/235437333019?_skw=Lavazza+Caff%C3%A8&hash=item36d1289a1b:g:pIgAAOSwEwZl0h98",
-     "src": "eBay",
-     "date": "2024-02-18 16:19"
     },
     {
      "title": "Lavazza Caffè Crema Classico Kaffeebohnen 1000g",
@@ -293,6 +286,24 @@
      "url": "https://www.kleinanzeigen.de/s-anzeige/macchina-da-caff-lavazza-espresso-point-ecl-101-con-cento-capsul/3557313649-176-27977",
      "src": "Kleinanzeigen",
      "date": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "id": "1796922635270",
+   "name": "26117855000",
+   "max_price": 700,
+   "count": 1,
+   "deals": false,
+   "both": true,
+   "deal_count": 0,
+   "cheapest": [
+    {
+     "title": "BMW M3 F80 M4 F82 CFK Kardanwelle 8600530 7855000 26117855000 TOP",
+     "price": 899.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-m3-f80-m4-f82-cfk-kardanwelle-8600530-7855000-26117855000-top/3565059261-223-1965",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-08"
     }
    ]
   }
