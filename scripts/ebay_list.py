@@ -140,6 +140,49 @@ elif MODE.startswith("retitle"):
             print("RTREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:90] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:1]])
         ok += 1
     print("RTSUM ok", ok, "review", bad, "skip", skip)
+elif MODE.startswith("newdesc"):
+    apply = MODE.startswith("newdesc!:")
+    _a = MODE.split(":", 1)[1]
+    if _a.startswith("file:"):
+        _, fp, st, cn = _a.split(":"); ids_ = open(fp).read().split()[int(st):int(st) + int(cn)]
+    else: ids_ = _a.split(",")
+    ok = sk = 0
+    for iid in ids_:
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        site = (re.search(r"<Site>(.*?)</Site>", r) or [0, ""])[1]
+        title = html.unescape(re.search(r"<Title>(.*?)</Title>", r, re.S).group(1)).strip()
+        dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
+        d = html.unescape(dm.group(1)) if dm else ""
+        if site != "Germany": print("ND", iid, "SKIP site", site); sk += 1; continue
+        if "Hinweis zum Teil" in d and "Teilenummer:" in d and "GLS" in d: print("ND", iid, "SKIP already"); sk += 1; continue
+        t = re.sub(r"(?is)<(style|script).*?</\\1>", " ", d); t = re.sub(r"<!--.*?-->", " ", t, flags=re.S)
+        t = re.sub(r"<[^>]+>", " ", t); t = html.unescape(t).replace("\xa0", " "); t = re.sub(r"\s+", " ", t).strip()
+        cut = re.search(r"Falls es Probleme|Normal \d+ \d+ false|MicrosoftInternetExplorer|Bitte pr[üu]fen Sie anhand", t)
+        head = t[:cut.start()] if cut else t
+        if not cut: print("ND", iid, "SKIP no-tail-marker"); sk += 1; continue
+        low = head
+        for tok in sorted(set(re.findall(r"[\w\-/&.,()!+äöüÄÖÜß]+", title)), key=len, reverse=True): low = low.replace(tok, " ")
+        low = re.sub(r"Original Ersatzteil|Allgemeiner Zustand\s*:|gebrauchter Zustand auf Funktion geprüft\.?|Gebrauchsspuren sind vorhanden!?|Lieferumfang\s*:|Geliefert wird wie abgebildet verkauft\s*\.?", " ", low)
+        low = re.sub(r"[\s.,;:!&\-]+", " ", low).strip()
+        if len(low) > 150: print("ND", iid, "SKIP custom", len(low), low[:80]); sk += 1; continue
+        parts = sorted(set(re.findall(r"\b\d{6,12}(?:-\d{1,3})?\b", title)), key=title.find)
+        models = [m for m in dict.fromkeys(re.findall(r"\b(?:[EFGUI]\d{2}|X\d|Z\d|R\d{2}|MINI)\b", title))]
+        zust = "gebraucht, auf Funktion geprüft, Gebrauchsspuren vorhanden" if "Funktion geprüft" in head else "gebraucht"
+        li = [f"<li>Artikel: {esc(title)}</li>"]
+        if models: li.append(f"<li>Passend für: BMW {esc(' '.join(models))}</li>")
+        if parts: li.append(f"<li>Teilenummer: {esc(', '.join(parts))}</li>")
+        li.append(f"<li>Zustand: {zust}</li>")
+        li.append("<li>Lieferumfang: wie abgebildet</li>")
+        if low: li.append(f"<li>Weitere Angaben: {esc(low)}</li>")
+        new = ("<div style=\"font-family:Arial,sans-serif;font-size:15px;line-height:1.5\"><h2>" + esc(title) + "</h2><h3>Artikel</h3><ul>" + "".join(li) + "</ul>"
+               "<h3>Versand</h3><p>Innerhalb Deutschlands per GLS, ins Ausland per UPS. Abholung nach Terminabsprache per eBay-Nachricht in 52477 Alsdorf möglich.</p>"
+               "<h3>Hinweis zum Teil</h3><p>Bitte prüfen Sie anhand der Teilenummer, ob das Teil zu Ihrem Fahrzeug passt. Bei Fragen senden Sie uns die Fahrgestellnummer per eBay-Nachricht, wir prüfen das gern für Sie.</p></div>")
+        print("ND", iid, "OK", title[:50], "| parts", parts, "| models", len(models), "| extra", low[:60])
+        if apply:
+            r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{new}]]></Description></Item>")
+            print("NDREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:80] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:1]])
+        ok += 1
+    print("NDSUM ok", ok, "skip", sk)
 elif MODE.startswith("revise-intl:"):
     L = LISTING
     eu = ["EuropeanUnion"]   # eBay يقبل منطقة الاتحاد الأوروبي كاملة، لا رموز الدول الفردية
