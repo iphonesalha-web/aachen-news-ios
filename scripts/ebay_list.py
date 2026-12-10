@@ -262,6 +262,7 @@ elif MODE.startswith("fixphone"):
     print("FPSUM changed", ch)
 elif MODE.startswith("textpeek:"):
     r = getitem(MODE[9:])
+    if "<Description>" not in r: print("TP ERR", re.findall(r"<Ack>(.*?)<", r), re.findall(r"<LongMessage>(.*?)<", r)[:2], len(r)); raise SystemExit
     d = html.unescape(re.search(r"<Description>(.*?)</Description>", r, re.S).group(1))
     d = re.sub(r"(?is)<(style|script|svg).*?</\\1>", " ", d)
     k = d.find("wi-recommendations-container"); pre = d[:k] if k > 0 else d
