@@ -205,10 +205,12 @@ elif MODE.startswith("joinnum"):
         if "Hinweis zum Teil" not in d: continue
         parts_ = re.split(r"(<[^>]+>)", d)
         nd = "".join(x if x.startswith("<") else joinnums(x) for x in parts_)
-        if nd == d: continue
-        ch += 1; print("JN", iid, "changed")
+        tt = html.unescape(re.search(r"<Title>(.*?)</Title>", r, re.S).group(1)); nt = joinnums(tt) if not _a.startswith("file:") else tt
+        if nd == d and nt == tt: continue
+        ch += 1; print("JN", iid, "changed", tt != nt)
         if apply:
-            r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
+            tx = f"<Title>{esc(nt)}</Title>" if nt != tt else ""
+            r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID>{tx}<Description><![CDATA[{nd}]]></Description></Item>")
             print("JNREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
     print("JNSUM changed", ch)
 elif MODE.startswith("revise-intl:"):
