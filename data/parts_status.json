@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T01:10:27Z",
+ "updated": "2026-12-10T02:09:00Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
@@ -31,7 +31,7 @@
    "id": "1796504985089",
    "name": "Lavazza Crema e Aroma 1kg",
    "max_price": 14,
-   "count": 3,
+   "count": 4,
    "deals": false,
    "both": true,
    "deal_count": 0,
@@ -56,6 +56,13 @@
      "url": "https://www.kleinanzeigen.de/s-anzeige/-lavazza-crema-e-aroma-2-x-1-kg-kaffeebohnen-/3576382085-248-3074",
      "src": "Kleinanzeigen",
      "date": "2026-11-19"
+    },
+    {
+     "title": "3x 1kg Lavazza Cafe Crema Classic e Aroma NEU ungeöffnet",
+     "price": 30.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/3x-1kg-lavazza-cafe-crema-classic-e-aroma-neu-ungeoeffnet/3557896439-248-16779",
+     "src": "Kleinanzeigen",
+     "date": "2026-10-31"
     }
    ]
   },
