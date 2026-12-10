@@ -38,6 +38,7 @@ def getitem(iid):
     for sid in ("77", "186", "101", "71", "3", "205", "23", "16", "193", "146"):
         SITE_OVR[0] = sid
         r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        if "exceeded usage limit" in r: print("LIMIT eBay API daily limit reached - stopping"); raise SystemExit(0)
         if "<Description>" in r: return r
     SITE_OVR[0] = "77"
     return r
@@ -164,6 +165,7 @@ elif MODE.startswith("newdesc"):
     ok = sk = 0
     for iid in ids_:
         r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        if "exceeded usage limit" in r: print("LIMIT eBay API daily limit reached at", iid); break
         site = (re.search(r"<Site>(.*?)</Site>", r) or [0, ""])[1]
         title = html.unescape(re.search(r"<Title>(.*?)</Title>", r, re.S).group(1)).strip()
         dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
