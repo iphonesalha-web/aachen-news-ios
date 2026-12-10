@@ -121,16 +121,17 @@ elif MODE.startswith("newkl"):
 elif MODE.startswith("retitle"):
     apply = MODE.startswith("retitle!:")
     ids_ = open("data/pyro_ids.txt").read().split()
-    SAFE = re.compile(r"steuer|sensor|control|unit[àa]?\b|unità|unité|unidad|gateway|armaturenbrett|dashboard|cockpit|tableau|salpicadero|schleif|wickel|clock\s*spring|\bicm\b|abitacolo|habitacle|cabina", re.I)
-    RISKY = re.compile(r"fahrer|beifahrer|lenkrad|knie|seiten|vorhang|kopf|gurt|tenditore|pretens|prétens|steering|driver|passenger|curtain|knee|side|module?\b|modulo|módulo|gasgenerator|generatore\s+(?:di|per)\s+air", re.I)
+    SAFE = re.compile(r"steuer|sensor|control unit|controlador|centralina|unità|unité|unidad|gateway|armaturenbrett|dashboard|cockpit|tableau|salpicadero|schleif|slip ring|wickel|coil spring|clock\s*spring|anillo|\bicm\b|abitacolo|habitacle|cabina", re.I)
+    RISKY = re.compile(r"fahrer|beifahrer|lenkrad|knie|seiten|vorhang|kopf|gurt|tenditore|pretens|prétens|steering|driver|passenger|curtain|knee|gasgenerator|gas\s*generator", re.I)
     ok = skip = bad = 0
     for iid in ids_:
         r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
         t = html.unescape(re.search(r"<Title>(.*?)</Title>", r, re.S).group(1))
         if not re.search(r"air\s*bag", t, re.I): print("RT", iid, "SKIP no-airbag-in-title"); skip += 1; continue
         if RISKY.search(t) or not SAFE.search(t): print("RT", iid, "REVIEW", t[:80]); bad += 1; continue
-        n = re.sub(r"(?i)\b(?:de|d'|di|of|for|per|pour|para)?\s*air\s*bag(?=\w)", "", t)
-        n = re.sub(r"(?i)\s*\b(?:de|di|of|d')?\s*air\s*bag\b", "", n)
+        n = re.sub(r"(?i)\s*\b(?:de|di|of|d')\s*air\s*bag\b", "", t)
+        n = re.sub(r"(?i)air\s*bag(\w)", lambda m_: m_.group(1).upper(), n)
+        n = re.sub(r"(?i)'?\bair\s*bag\b", "", n)
         n = re.sub(r"\s+", " ", n).strip()
         if n.lower() == t.lower() or len(n) < 15: print("RT", iid, "REVIEW2", t[:80]); bad += 1; continue
         print("RT", iid, "|", t[:80], "->", n[:80])
