@@ -225,6 +225,7 @@ elif MODE.startswith("fixphone"):
     RULES = [(r"(?i)per\s+Telefon\s+oder\s+E-?Mail", "per eBay-Nachricht"), (r"(?i)Telefon\s+oder\s+E-?Mail", "eBay-Nachricht"),
              (r"(?i)por\s+tel[eé]fono\s+o\s+(?:por\s+)?correo(?:\s+electr[oó]nico)?", "por mensaje de eBay"), (r"(?i)tel[eé]fono\s+o\s+correo(?:\s+electr[oó]nico)?", "mensaje de eBay"),
              (r"(?i)by\s+(?:phone|telephone)\s+or\s+e-?mail", "via eBay message"), (r"(?i)(?:phone|telephone)\s+or\s+e-?mail", "eBay message"),
+             (r"(?i)(?:A\s+PROPOSITO|A\s+PROP[OÓ]SITO|ÜBRIGENS|BY\s+THE\s+WAY|POR\s+CIERTO|AU\s+FAIT|D['’]AILLEURS|BTW)\s*:\s*[^!<]{0,200}?(?:BMW|Honda)[^!<]{0,120}!+", ""),
              (r"(?i)telefono\s+o\s+e-?mail", "messaggio eBay"), (r"(?i)t[eé]l[eé]phone\s+ou\s+(?:e-?mail|courriel)", "message eBay")]
     ch = 0
     for iid in ids_:
