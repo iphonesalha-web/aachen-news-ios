@@ -162,7 +162,9 @@ elif MODE.startswith("newdesc"):
         low = head
         for tok in sorted(set(re.findall(r"[\w\-/&.,()!+äöüÄÖÜß]+", title)), key=len, reverse=True): low = low.replace(tok, " ")
         low = re.sub(r"Original Ersatzteil|Allgemeiner Zustand\s*:|gebrauchter Zustand auf Funktion geprüft\.?|Gebrauchsspuren sind vorhanden!?|Lieferumfang\s*:|Geliefert wird wie abgebildet verkauft\s*\.?", " ", low)
+        low = re.sub(r"(?i)\bTeile\s*Nr\.?|\bORIGINAL\b|\bAllgemein(?:er)?\s+Zustand\b|\bZustand\s+gebraucht\b|\bgebraucht\b|\bTN\b", " ", low)
         low = re.sub(r"[\s.,;:!&\-]+", " ", low).strip()
+        if len(low) < 4: low = ""
         if len(low) > 150: print("ND", iid, "SKIP custom", len(low), low[:80]); sk += 1; continue
         parts = sorted(set(re.findall(r"\b\d{6,12}(?:-\d{1,3})?\b", title)), key=title.find)
         models = [m for m in dict.fromkeys(re.findall(r"\b(?:[EFGUI]\d{2}|X\d|Z\d|R\d{2}|MINI)\b", title))]
