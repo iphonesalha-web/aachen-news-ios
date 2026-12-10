@@ -27,6 +27,12 @@ def upload(path):
     """UploadSiteHostedPictures أُلغي (30.09.2026): نمرّر رابط الصورة العام مباشرة."""
     return "https://raw.githubusercontent.com/iphonesalha-web/aachen-news-ios/main/" + path
 
+def joinnums(t):
+    def f(m):
+        g = m.group(0); parts = g.split(); d = "".join(parts)
+        return d if len(parts) >= 2 and len(d) <= 11 and not all(len(x) >= 7 for x in parts) else g
+    return re.sub(r"(?<![\d.,/-])\d{1,6}(?: \d{1,6}){1,4}(?![\d,.]*\d)", f, t)
+
 def main():
     L = LISTING
     urls = L.get("pictures") or [upload(p) for p in sorted(glob.glob("tmp_photos/*.jpg"))]
@@ -169,13 +175,13 @@ elif MODE.startswith("newdesc"):
         parts = sorted(set(re.findall(r"\b\d{6,12}(?:-\d{1,3})?\b", title)), key=title.find)
         models = [m for m in dict.fromkeys(re.findall(r"\b(?:[EFGUI]\d{2}|X\d|Z\d|R\d{2}|MINI)\b", title))]
         zust = "gebraucht, auf Funktion geprüft, Gebrauchsspuren vorhanden" if "Funktion geprüft" in head else "gebraucht"
-        li = [f"<li>Artikel: {esc(title)}</li>"]
+        li = [f"<li>Artikel: {esc(joinnums(title))}</li>"]
         if models: li.append(f"<li>Passend für: BMW {esc(' '.join(models))}</li>")
         if parts: li.append(f"<li>Teilenummer: {esc(', '.join(parts))}</li>")
         li.append(f"<li>Zustand: {zust}</li>")
         li.append("<li>Lieferumfang: wie abgebildet</li>")
-        if low: li.append(f"<li>Weitere Angaben: {esc(low)}</li>")
-        new = ("<div style=\"font-family:Arial,sans-serif;font-size:15px;line-height:1.5\"><h2>" + esc(title) + "</h2><h3>Artikel</h3><ul>" + "".join(li) + "</ul>"
+        if low: li.append(f"<li>Weitere Angaben: {esc(joinnums(low))}</li>")
+        new = ("<div style=\"font-family:Arial,sans-serif;font-size:15px;line-height:1.5\"><h2>" + esc(joinnums(title)) + "</h2><h3>Artikel</h3><ul>" + "".join(li) + "</ul>"
                "<h3>Versand</h3><p>Innerhalb Deutschlands per GLS, ins Ausland per UPS. Abholung nach Terminabsprache per eBay-Nachricht in 52477 Alsdorf möglich.</p>"
                "<h3>Hinweis zum Teil</h3><p>Bitte prüfen Sie anhand der Teilenummer, ob das Teil zu Ihrem Fahrzeug passt. Bei Fragen senden Sie uns die Fahrgestellnummer per eBay-Nachricht, wir prüfen das gern für Sie.</p></div>")
         print("ND", iid, "OK", title[:50], "| parts", parts, "| models", len(models), "| extra", low[:60])
@@ -184,6 +190,27 @@ elif MODE.startswith("newdesc"):
             print("NDREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:80] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:1]])
         ok += 1
     print("NDSUM ok", ok, "skip", sk)
+elif MODE.startswith("joinnum"):
+    apply = MODE.startswith("joinnum!:")
+    _a = MODE.split(":", 1)[1]
+    if _a.startswith("file:"):
+        _, fp, st, cn = _a.split(":"); ids_ = open(fp).read().split()[int(st):int(st) + int(cn)]
+    else: ids_ = _a.split(",")
+    ch = 0
+    for iid in ids_:
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
+        if not dm: continue
+        d = html.unescape(dm.group(1))
+        if "Hinweis zum Teil" not in d: continue
+        parts_ = re.split(r"(<[^>]+>)", d)
+        nd = "".join(x if x.startswith("<") else joinnums(x) for x in parts_)
+        if nd == d: continue
+        ch += 1; print("JN", iid, "changed")
+        if apply:
+            r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
+            print("JNREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
+    print("JNSUM changed", ch)
 elif MODE.startswith("revise-intl:"):
     L = LISTING
     eu = ["EuropeanUnion"]   # eBay يقبل منطقة الاتحاد الأوروبي كاملة، لا رموز الدول الفردية
