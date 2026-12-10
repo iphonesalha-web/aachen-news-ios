@@ -238,6 +238,13 @@ elif MODE.startswith("fixphone"):
                 for rx, rep in RULES: x = re.sub(rx, rep, x)
             out.append(x)
         nd = "".join(out)
+        ADV = re.compile(r"(?is)(?:A\s+PROPOSITO|A\s+PROP[OÓ]SITO|ÜBRIGENS|BY\s+THE\s+WAY|POR\s+CIERTO|AU\s+FAIT|D['’]AILLEURS|BTW)\s*(?::|&nbsp;|\xa0|</?[a-z][^>]*>|\s)*?(?:[^!<]|<[^>]*>){0,300}?(?:BMW|Honda)(?:[^!<]|<[^>]*>){0,160}?!+")
+        m_ = ADV.search(nd)
+        if m_:
+            tg = lambda z: len(re.findall(r"<[^>]+>", z))
+            cand = ADV.sub("", nd, count=1)
+            if tg(nd) - tg(cand) == tg(m_.group(0)): nd = cand
+            else: print("FP", iid, "adv-tag-skip")
         if nd == d: continue
         ch += 1; print("FP", iid, "changed")
         if apply:
