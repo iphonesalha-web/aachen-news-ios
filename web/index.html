@@ -129,8 +129,9 @@ function renderParts() {
     c.querySelector(".tag").textContent = `حتى ${w.max_price} € · ${w.count} إعلان مطابق` + (w.both ? " · إعلانات + عروض" : w.deals ? " · عروض" : "") + ((w.both || w.deals) ? ` · عروض المتاجر الآن: ${w.deal_count || 0}` : "");
     c.querySelector("h2").textContent = w.name;
     const box = c.querySelector(".ads");
-    (w.cheapest || []).forEach(m => {
+    (w.cheapest || []).forEach((m, idx) => {
       const p = document.createElement("p");
+      if (idx >= 5) { p.className = "more"; p.style.display = "none"; }
       const a = document.createElement("a");
       a.className = "src"; a.target = "_blank"; a.href = m.url;
       a.textContent = `${m.price} € — ${m.title} (${m.src})` + (m.date ? ` · 📅 ${m.date}` : "");
@@ -147,6 +148,18 @@ function renderParts() {
       }
       box.appendChild(p);
     });
+    if ((w.cheapest || []).length > 5) {
+      const tg = document.createElement("button");
+      tg.className = "refresh";
+      tg.textContent = `عرض الكل (${w.cheapest.length})`;
+      tg.onclick = () => {
+        const open = tg.dataset.open !== "1";
+        tg.dataset.open = open ? "1" : "";
+        box.querySelectorAll(".more").forEach(x => { x.style.display = open ? "" : "none"; });
+        tg.textContent = open ? "عرض أقل" : `عرض الكل (${w.cheapest.length})`;
+      };
+      c.insertBefore(tg, c.querySelector("p:last-of-type"));
+    }
     c.querySelector(".del").onclick = async (ev) => {
       if (!ev.target.dataset.sure) {
         ev.target.dataset.sure = "1";
