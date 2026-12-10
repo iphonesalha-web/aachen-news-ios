@@ -31,7 +31,7 @@ def joinnums(t):
     def f(m):
         g = m.group(0); parts = g.split(); d = "".join(parts)
         return d if len(parts) >= 2 and len(d) <= 11 and not all(len(x) >= 7 for x in parts) else g
-    return re.sub(r"(?<![\d.,/-])\d{1,6}(?: \d{1,6}){1,4}(?![\d,.]*\d)", f, t)
+    return re.sub(r"(?<![\w.,/-])\d{1,6}(?: \d{1,6}){1,4}(?![\w])", f, t)
 
 def main():
     L = LISTING
