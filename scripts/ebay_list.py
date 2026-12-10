@@ -243,6 +243,14 @@ elif MODE.startswith("fixphone"):
             r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
             print("FPREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:80] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:1]])
     print("FPSUM changed", ch)
+elif MODE.startswith("textpeek:"):
+    r = call("GetItem", f"<ItemID>{MODE[9:]}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+    d = html.unescape(re.search(r"<Description>(.*?)</Description>", r, re.S).group(1))
+    d = re.sub(r"(?is)<(style|script|svg).*?</\\1>", " ", d)
+    k = d.find("wi-recommendations-container"); pre = d[:k] if k > 0 else d
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", pre)).strip()
+    print("TP len", len(t)); 
+    for i in range(0, min(len(t), 6000), 700): print("TP", t[i:i+700])
 elif MODE.startswith("catpeek:"):
     r = call("GetItem", f"<ItemID>{MODE[8:]}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
     d = html.unescape(re.search(r"<Description>(.*?)</Description>", r, re.S).group(1))
