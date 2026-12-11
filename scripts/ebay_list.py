@@ -273,6 +273,29 @@ elif MODE.startswith("clean2"):
             r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
             print("C2REV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
     print("C2SUM changed", ch)
+elif MODE.startswith("phone"):
+    apply = MODE.startswith("phone!:")
+    _a = MODE.split(":", 1)[1]
+    if _a.startswith("file:"):
+        _, fp, st, cn = _a.split(":"); ids_ = open(fp).read().split()[int(st):int(st) + int(cn)]
+    else: ids_ = _a.split(",")
+    _ph = re.compile(r"(?<![\w.,/-])(?:\+|00)\d{1,3}[\s./-]*(?:\(0\))?[\s./-]*\d{2,5}(?:[\s./-]\d{1,6}){1,4}(?![\w])|(?<![\w.,/-])0\d{2,5}[\s/-]\d{3,9}(?:[\s-]\d{1,5})?(?![\w])")
+    def clp(t): return re.sub(r"\s{2,}", " ", _ph.sub("", t))
+    ch = 0
+    for iid in ids_:
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
+        if not dm: print("PH noDesc", iid); continue
+        d = html.unescape(dm.group(1))
+        nd = "".join(x if x.startswith("<") else clp(x) for x in re.split(r"(<[^>]+>)", d))
+        tt = html.unescape(re.search(r"<Title>(.*?)</Title>", r, re.S).group(1))
+        n = len(_ph.findall(re.sub(r"<[^>]+>", " ", d)))
+        if nd == d: print("PH same", iid, "title", bool(_ph.search(tt))); continue
+        ch += 1; print("PH", iid, "matches", n)
+        if apply:
+            r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
+            print("PHREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
+    print("PHSUM changed", ch)
 elif MODE.startswith("viol:"):
     for iid in MODE[5:].split(","):
         r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
