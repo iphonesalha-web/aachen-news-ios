@@ -250,6 +250,29 @@ elif MODE.startswith("num7"):
             r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID>{tx}<Description><![CDATA[{nd}]]></Description></Item>")
             print("N7REV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
     print("N7SUM changed", ch)
+elif MODE.startswith("clean2"):
+    apply = MODE.startswith("clean2!:")
+    _a = MODE.split(":", 1)[1]
+    if _a.startswith("file:"):
+        _, fp, st, cn = _a.split(":"); ids_ = open(fp).read().split()[int(st):int(st) + int(cn)]
+    else: ids_ = _a.split(",")
+    _dup = re.compile(r"(?<![\w.,/-])(\d{5,})(?:\s+\1)+(?![\w])")
+    _pick = re.compile(r"[^.<>]*52477\s*Alsdorf[^.<>]*\.?\s*")
+    def cl(t): return _pick.sub("", _dup.sub(r"\1", t))
+    ch = 0
+    for iid in ids_:
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
+        if not dm: print("C2 noDesc", iid); continue
+        d = html.unescape(dm.group(1))
+        nd = "".join(x if x.startswith("<") else cl(x) for x in re.split(r"(<[^>]+>)", d))
+        if nd == d: print("C2 same", iid); continue
+        nd_dup = len(_dup.findall(re.sub(r"<[^>]+>", " ", d))); had_pick = bool(re.search(r"52477\s*Alsdorf", d))
+        ch += 1; print("C2", iid, "dups", nd_dup, "pickup", had_pick)
+        if apply:
+            r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
+            print("C2REV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
+    print("C2SUM changed", ch)
 elif MODE.startswith("viol:"):
     for iid in MODE[5:].split(","):
         r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
