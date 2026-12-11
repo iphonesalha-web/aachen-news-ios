@@ -39,7 +39,7 @@ jobs:
           test -f build/Release-iphoneos/AachenNews.app/Assets.car
 
       - name: Stamp version
-        run: sed -i "s/const APP_VER = \"dev\"/const APP_VER = \"v1.0.${{ github.run_number }}\"/" build/Release-iphoneos/AachenNews.app/web/index.html && grep -c 'v1.0.${{ github.run_number }}' build/Release-iphoneos/AachenNews.app/web/index.html
+        run: sed -i '' "s/const APP_VER = \"dev\"/const APP_VER = \"v1.0.${{ github.run_number }}\"/" build/Release-iphoneos/AachenNews.app/web/index.html && grep -c 'v1.0.${{ github.run_number }}' build/Release-iphoneos/AachenNews.app/web/index.html
 
       - name: Package IPA
         run: |
