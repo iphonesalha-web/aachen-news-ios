@@ -1,26 +1,70 @@
 {
- "updated": "2026-12-11T04:08:49Z",
+ "updated": "2026-12-11T05:09:39Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
    "id": "0",
    "name": "BMW X1 E84 — Hinterachsträger",
    "max_price": 250,
-   "count": 0,
+   "count": 2,
    "deals": false,
    "both": false,
    "deal_count": 0,
-   "cheapest": []
+   "cheapest": [
+    {
+     "title": "BMW X1 E84 sDrive18d Hinterachsträger Achsträger mit Stabilisator",
+     "price": 200.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-x1-e84-sdrive18d-hinterachstraeger-achstraeger-mit-stabilisator/3583713747-223-8339",
+     "src": "Kleinanzeigen",
+     "date": "2026-11-27"
+    },
+    {
+     "title": "Bmw X1 E84 Achsträger Hinterachse Hintenachsträger hinten",
+     "price": 999.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-x1-e84-achstraeger-hinterachse-hintenachstraeger-hinten/3414491717-223-1714",
+     "src": "Kleinanzeigen",
+     "date": "2026-11-17"
+    }
+   ]
   },
   {
    "id": "1796504985089",
    "name": "Lavazza Crema e Aroma 1kg",
    "max_price": 14,
-   "count": 0,
+   "count": 4,
    "deals": false,
    "both": true,
    "deal_count": 0,
-   "cheapest": []
+   "cheapest": [
+    {
+     "title": "Lavazza Kaffeebohnen  Crema e Aroma , 1 kg– Neu & ungeöffnet",
+     "price": 10.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-kaffeebohnen-crema-e-aroma-1-kg-neu-ungeoeffnet/3582128809-248-4325",
+     "src": "Kleinanzeigen",
+     "date": "2026-11-25"
+    },
+    {
+     "title": "Kaffeebohnen Lavazza Crema E Aroma 1kg NEU OVP",
+     "price": 12.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/kaffeebohnen-lavazza-crema-e-aroma-1kg-neu-ovp/3532015383-248-1040",
+     "src": "Kleinanzeigen",
+     "date": "2026-10-05"
+    },
+    {
+     "title": "☕ Lavazza Crema e Aroma – 2 x 1 kg Kaffeebohnen ☕",
+     "price": 20.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/-lavazza-crema-e-aroma-2-x-1-kg-kaffeebohnen-/3576382085-248-3074",
+     "src": "Kleinanzeigen",
+     "date": "2026-11-19"
+    },
+    {
+     "title": "3x 1kg Lavazza Cafe Crema Classic e Aroma NEU ungeöffnet",
+     "price": 30.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/3x-1kg-lavazza-cafe-crema-classic-e-aroma-neu-ungeoeffnet/3557896439-248-16779",
+     "src": "Kleinanzeigen",
+     "date": "2026-10-31"
+    }
+   ]
   },
   {
    "id": "1796544579119",
@@ -105,7 +149,7 @@
    "id": "1796677806230",
    "name": "Lavazza Caffè",
    "max_price": 14,
-   "count": 9,
+   "count": 20,
    "deals": false,
    "both": true,
    "deal_count": 0,
@@ -167,11 +211,88 @@
      "date": "2025-03-08 09:48"
     },
     {
+     "title": "Lavazza Caffè Crema Classico Kaffeebohnen 1000g",
+     "price": 8.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-caff-crema-classico-kaffeebohnen-1000g/3594624682-248-23763",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-09"
+    },
+    {
+     "title": "Lavazza Limitierte Caffè Crema Tassen-Edition",
+     "price": 8.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-limitierte-caff-crema-tassen-edition/3589108869-86-4823",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Lavazza LIMITIERTE CAFFÈ CREMA TASSEN EDITION SET",
+     "price": 8.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-limitierte-caff-crema-tassen-edition-set/3544403263-86-3074",
+     "src": "Kleinanzeigen",
+     "date": "2026-10-18"
+    },
+    {
+     "title": "Lavazza Caffè Crema Classico Kaffeebohnen 1000g",
+     "price": 9.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-caff-crema-classico-kaffeebohnen-1000g/3590233828-248-2120",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-04"
+    },
+    {
      "title": "1950 Fiat 1100 ELR Caffè Lavazza 1:43 IXO ACVPE004",
      "price": 9.95,
      "url": "https://www.ebay.de/itm/327228569085?_skw=Lavazza+Caff%C3%A8&hash=item4c3057b5fd:g:0MoAAeSwsv9qOoPz",
      "src": "eBay",
      "date": "2026-06-23 15:03"
+    },
+    {
+     "title": "Lavazza Limited Edition Limitiert Caffè Crema Tasse",
+     "price": 10.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-limited-edition-limitiert-caff-crema-tasse/2823785960-86-8929",
+     "src": "Kleinanzeigen",
+     "date": "2024-07-28"
+    },
+    {
+     "title": "Lavazza Limitierte Caffè Crema-Tassen-Edition neu und unbenutzt",
+     "price": 12.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-limitierte-caff-crema-tassen-edition-neu-und-unbenutzt/3572501646-86-52",
+     "src": "Kleinanzeigen",
+     "date": "2026-11-15"
+    },
+    {
+     "title": "4 Packungen Lavazza Caffè Crema Classico Kaffeebohnen",
+     "price": 13.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/4-packungen-lavazza-caff-crema-classico-kaffeebohnen/3577523533-248-9077",
+     "src": "Kleinanzeigen",
+     "date": "2026-11-20"
+    },
+    {
+     "title": "Lavazza Caffè Crema Gustoso Kaffeebohnen 1000g",
+     "price": 15.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-caff-crema-gustoso-kaffeebohnen-1000g/3594251149-248-7983",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Lavazza Caffè Crema Classico Kaffeebohnen 1000g",
+     "price": 17.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-caff-crema-classico-kaffeebohnen-1000g/3496917435-248-1990",
+     "src": "Kleinanzeigen",
+     "date": "2026-08-28"
+    },
+    {
+     "title": "Erotic & Caffè!+4 LAVAZZA Majestic TASSEN+Natale sta arrivando!",
+     "price": 18.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/erotic-caff-4-lavazza-majestic-tassen-natale-sta-arrivando-/3595704276-86-26761",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-10 18:42"
+    },
+    {
+     "title": "Macchina da caffè Lavazza Espresso Point ECL 101 con cento capsul",
+     "price": 50.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/macchina-da-caff-lavazza-espresso-point-ecl-101-con-cento-capsul/3557313649-176-27977",
+     "src": "Kleinanzeigen",
+     "date": "2026-10-31"
     }
    ]
   },
@@ -179,11 +300,19 @@
    "id": "1796922635270",
    "name": "26117855000",
    "max_price": 700,
-   "count": 0,
+   "count": 1,
    "deals": false,
    "both": true,
    "deal_count": 0,
-   "cheapest": []
+   "cheapest": [
+    {
+     "title": "BMW M3 F80 M4 F82 CFK Kardanwelle 8600530 7855000 26117855000 TOP",
+     "price": 899.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-m3-f80-m4-f82-cfk-kardanwelle-8600530-7855000-26117855000-top/3565059261-223-1965",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-08"
+    }
+   ]
   }
  ]
 }
