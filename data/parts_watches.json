@@ -148,5 +148,25 @@
   "max_price": 700,
   "deals_only": false,
   "deals_too": true
+ },
+ {
+  "id": "1796972938428",
+  "name": "BMW X5 E53 3,0d Differential Vorderachsgetriebe 3,91",
+  "queries": [
+   "BMW X5 E53 3,0d Differential Vorderachsgetriebe 3,91"
+  ],
+  "must": [
+   "BMW",
+   "X5",
+   "E53",
+   "3,0d",
+   "Differential",
+   "Vorderachsgetriebe",
+   "3,91"
+  ],
+  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
+  "max_price": 250,
+  "deals_only": false,
+  "deals_too": true
  }
 ]
