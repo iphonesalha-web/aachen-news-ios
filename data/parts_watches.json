@@ -196,5 +196,29 @@
   "max_price": 300,
   "deals_only": false,
   "deals_too": true
+ },
+ {
+  "id": "1797019747335",
+  "name": "BMW X3 E83 2.5i Differential Hinterachsgetriebe Schalt 3.91 TN 7537722 / 7537721",
+  "queries": [
+   "BMW X3 E83 2.5i Differential Hinterachsgetriebe Schalt 3.91 TN 7537722 / 7537721"
+  ],
+  "must": [
+   "BMW",
+   "X3",
+   "E83",
+   "2\\.5i",
+   "Differential",
+   "Hinterachsgetriebe",
+   "Schalt",
+   "3\\.91",
+   "TN",
+   "7537722",
+   "7537721"
+  ],
+  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
+  "max_price": 399,
+  "deals_only": false,
+  "deals_too": true
  }
 ]
