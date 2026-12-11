@@ -279,7 +279,7 @@ elif MODE.startswith("phone"):
     if _a.startswith("file:"):
         _, fp, st, cn = _a.split(":"); ids_ = open(fp).read().split()[int(st):int(st) + int(cn)]
     else: ids_ = _a.split(",")
-    _ph = re.compile(r"(?<![\w.,/-])(?:\+|00)\d{1,3}[\s./-]*(?:\(0\))?[\s./-]*\d{2,5}(?:[\s./-]\d{1,6}){1,4}(?![\w])|(?<![\w.,/-])0\d{2,5}[\s/-]\d{3,9}(?:[\s-]\d{1,5})?(?![\w])")
+    _ph = re.compile(r"(?<![\w.,/-])(?:\+|00)\d{1,3}[\s./-]*(?:\(0\))?[\s./-]*\d{2,5}(?:[\s./-]\d{1,6}){1,4}(?![\w])")
     def clp(t): return re.sub(r"\s{2,}", " ", _ph.sub("", t))
     ch = 0
     for iid in ids_:
