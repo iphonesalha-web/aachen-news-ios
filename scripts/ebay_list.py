@@ -224,6 +224,32 @@ elif MODE.startswith("joinnum"):
             r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID>{tx}<Description><![CDATA[{nd}]]></Description></Item>")
             print("JNREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
     print("JNSUM changed", ch)
+elif MODE.startswith("num7"):
+    apply = MODE.startswith("num7!:")
+    _a = MODE.split(":", 1)[1]
+    if _a.startswith("file:"):
+        _, fp, st, cn = _a.split(":"); ids_ = open(fp).read().split()[int(st):int(st) + int(cn)]
+    else: ids_ = _a.split(",")
+    _long = re.compile(r"(?<![\w.,/-])\d{8,}(?![\w])")
+    def cut(t): return re.sub(r"\s{2,}", " ", _long.sub("", t))
+    ch = 0
+    for iid in ids_:
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
+        if not dm: print("N7 noDesc", iid); continue
+        d = html.unescape(dm.group(1))
+        parts_ = re.split(r"(<[^>]+>)", d)
+        nd = "".join(x if x.startswith("<") else cut(x) for x in parts_)
+        nd = re.sub(r"<li>\s*Weitere Angaben:\s*</li>", "", nd)
+        tt = html.unescape(re.search(r"<Title>(.*?)</Title>", r, re.S).group(1)); nt = cut(tt).strip()
+        if nd == d and nt == tt: print("N7 same", iid); continue
+        removed = sorted(set(_long.findall(re.sub(r"<[^>]+>", " ", d)) + _long.findall(tt)))
+        ch += 1; print("N7", iid, "removed", removed, "titleChanged", tt != nt)
+        if apply:
+            tx = f"<Title>{esc(nt)}</Title>" if nt != tt else ""
+            r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID>{tx}<Description><![CDATA[{nd}]]></Description></Item>")
+            print("N7REV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
+    print("N7SUM changed", ch)
 elif MODE.startswith("viol:"):
     for iid in MODE[5:].split(","):
         r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
