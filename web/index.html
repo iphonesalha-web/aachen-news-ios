@@ -50,6 +50,7 @@ const CATS = [
   { id: "tech", name: "التقنية والذكاء الاصطناعي 🤖" },
   { id: "parts", name: "القطع 🔧" }
 ];
+const APP_VER = "dev";
 const PARTS_URL = "https://raw.githubusercontent.com/iphonesalha-web/aachen-news-ios/main/data/parts_status.json";
 let parts = { watches: [], bot: "", updated: null };
 let data = { updated: null, items: [] };
@@ -124,7 +125,7 @@ function renderParts() {
   }
   const dg = document.createElement("p");
   dg.style.cssText = "font-size:12px;color:#888;text-align:center";
-  dg.textContent = `بيانات القطع: ${fmt(parts.updated || "")} · ${parts.watches.length} مراقبات · ${window.__pst || "؟"}`;
+  dg.textContent = `نسخة ${APP_VER} · بيانات القطع: ${fmt(parts.updated || "")} · ${parts.watches.length} مراقبات · ${window.__pst || "؟"}`;
   list.appendChild(dg);
   parts.watches.forEach(w => {
     const c = document.createElement("article");
@@ -229,8 +230,8 @@ async function load() {
     try { parts = JSON.parse(localStorage.getItem("parts")) || parts; } catch (_) {}
   }
   document.getElementById("meta").textContent = data.updated
-    ? "آخر تحديث: " + fmt(data.updated)
-    : "";
+    ? "آخر تحديث: " + fmt(data.updated) + " · نسخة " + APP_VER
+    : "نسخة " + APP_VER;
   renderList();
 }
 
