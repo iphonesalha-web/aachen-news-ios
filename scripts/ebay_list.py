@@ -294,7 +294,7 @@ elif MODE.startswith("phone"):
         ch += 1; print("PH", iid, "matches", n)
         if apply:
             r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
-            print("PHREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
+            print("PHREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), re.findall(r"<ShortMessage>(.*?)</ShortMessage>", r2)[:2])
     print("PHSUM changed", ch)
 elif MODE.startswith("viol:"):
     for iid in MODE[5:].split(","):
