@@ -182,5 +182,19 @@
   "max_price": 500,
   "deals_only": false,
   "deals_too": true
+ },
+ {
+  "id": "1797012602275",
+  "name": "7537721",
+  "queries": [
+   "7537721"
+  ],
+  "must": [
+   "7537721"
+  ],
+  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
+  "max_price": 300,
+  "deals_only": false,
+  "deals_too": true
  }
 ]
