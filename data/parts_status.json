@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T16:08:55Z",
+ "updated": "2026-12-11T17:09:53Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
@@ -156,7 +156,7 @@
    "id": "1796677806230",
    "name": "Lavazza Caffè",
    "max_price": 14,
-   "count": 20,
+   "count": 21,
    "deals": false,
    "both": true,
    "deal_count": 0,
@@ -295,6 +295,13 @@
      "date": "2026-12-10 18:42"
     },
     {
+     "title": "Lavazza Caffè Crema Dolce Kaffeebohnen 2 kg",
+     "price": 19.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-caff-crema-dolce-kaffeebohnen-2-kg/3596465701-248-7778",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-11 17:33"
+    },
+    {
      "title": "Macchina da caffè Lavazza Espresso Point ECL 101 con cento capsul",
      "price": 50.0,
      "url": "https://www.kleinanzeigen.de/s-anzeige/macchina-da-caff-lavazza-espresso-point-ecl-101-con-cento-capsul/3557313649-176-27977",
@@ -330,6 +337,59 @@
    "both": true,
    "deal_count": 0,
    "cheapest": []
+  },
+  {
+   "id": "1797008992271",
+   "name": "7602984",
+   "max_price": 500,
+   "count": 6,
+   "deals": false,
+   "both": true,
+   "deal_count": 0,
+   "cheapest": [
+    {
+     "title": "Differential BMW 3.64 e70 x5 3.0 7552527 7552528 7602984",
+     "price": 250.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/differential-bmw-3-64-e70-x5-3-0-7552527-7552528-7602984/2924612697-223-7219",
+     "src": "Kleinanzeigen",
+     "date": "2024-11-17"
+    },
+    {
+     "title": "BMW X3 2010-2017 Differential hinten 7602984 X3 F25 und X5 E70 3.64",
+     "price": 410.25,
+     "url": "https://www.ebay.de/itm/407265379649?_skw=7602984&hash=item5ed2e88541:g:DmUAAeSw9bdquSdC",
+     "src": "eBay",
+     "date": "2026-10-04 12:27"
+    },
+    {
+     "title": "7552527 BMW E70 X5 Differential Hinterachsgetriebe 3.64 7602984",
+     "price": 899.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/7552527-bmw-e70-x5-differential-hinterachsgetriebe-3-64-7602984/3379143076-223-9193",
+     "src": "Kleinanzeigen",
+     "date": "2026-10-29"
+    },
+    {
+     "title": "7602984 7552528 7552527 BMW X5 E70 Hinterachsgetriebe 3.64",
+     "price": 1039.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/7602984-7552528-7552527-bmw-x5-e70-hinterachsgetriebe-3-64/3195698000-223-42",
+     "src": "Kleinanzeigen",
+     "date": "2026-11-16"
+    },
+    {
+     "title": "BMW X5 E70 3.0d 7552527 7602984 Hinterachsdifferential",
+     "price": 1069.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-x5-e70-3-0d-7552527-7602984-hinterachsdifferential/3161912154-223-20199",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "BMW X5 X6 E70 E71 E72 Differential 3,64 Über TN7602984",
+     "price": 1499.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-x5-x6-e70-e71-e72-differential-3-64-ueber-tn7602984/3521917788-223-1714",
+     "src": "Kleinanzeigen",
+     "date": "2026-11-23"
+    }
+   ]
   }
  ]
 }
