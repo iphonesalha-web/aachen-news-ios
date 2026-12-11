@@ -163,7 +163,7 @@ function renderParts() {
         box.querySelectorAll(".more").forEach(x => { x.style.display = open ? "" : "none"; });
         tg.textContent = open ? "عرض أقل" : `عرض الكل (${w.cheapest.length})`;
       };
-      c.insertBefore(tg, c.querySelector("p:last-of-type"));
+      const dp = c.querySelector(".del").parentNode; c.insertBefore(tg, dp);
     }
     c.querySelector(".del").onclick = async (ev) => {
       if (!ev.target.dataset.sure) {
