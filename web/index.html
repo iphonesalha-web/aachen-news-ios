@@ -122,6 +122,10 @@ function renderParts() {
     list.appendChild(e);
     return;
   }
+  const dg = document.createElement("p");
+  dg.style.cssText = "font-size:12px;color:#888;text-align:center";
+  dg.textContent = `بيانات القطع: ${fmt(parts.updated || "")} · ${parts.watches.length} مراقبات · ${window.__pst || "؟"}`;
+  list.appendChild(dg);
   parts.watches.forEach(w => {
     const c = document.createElement("article");
     c.className = "card";
@@ -218,8 +222,10 @@ async function load() {
   }
   try {
     const r2 = await fetch(PARTS_URL + "?t=" + Date.now(), { cache: "no-store" });
-    if (r2.ok) { parts = await r2.json(); localStorage.setItem("parts", JSON.stringify(parts)); }
+    if (r2.ok) { parts = await r2.json(); localStorage.setItem("parts", JSON.stringify(parts)); window.__pst = "ok"; }
+    else window.__pst = "HTTP " + r2.status;
   } catch (e) {
+    window.__pst = "خطأ: " + e;
     try { parts = JSON.parse(localStorage.getItem("parts")) || parts; } catch (_) {}
   }
   document.getElementById("meta").textContent = data.updated
