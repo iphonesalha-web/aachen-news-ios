@@ -1,6 +1,588 @@
 {
- "updated": "2026-12-12T05:07:43+00:00",
+ "updated": "2026-12-12T09:08:10+00:00",
  "items": [
+  {
+   "cat": "papers",
+   "title": "على الطريق الذي تم تجديده بالكامل، من بين جميع الأماكن، يصبح القطار أقل دقة في مواعيده",
+   "summary": "كان الهدف من الطريق الذي تم تجديده في الواقع هو جعل السفر بين برلين وهامبورغ أكثر راحة ويمكن التنبؤ به. ولكن لا يمكن التغاضي عن الصعوبات الأولية. تطور واحد على الأقل يعطي الأمل.",
+   "title_orig": "Ausgerechnet auf einer grundsanierten Strecke wird die Bahn unpünktlicher",
+   "source": "WELT",
+   "url": "https://www.welt.de/regionales/hamburg/article6b1d0a34c7eb3296e00eb8da/berlin-hamburg-ausgerechnet-auf-einer-grundsanierten-strecke-wird-die-bahn-unpuenktlicher.html",
+   "time": "2026-12-12T09:00:47+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "(ز+) الترميز الوكيل: التسمم أولاً، ثم الحساب",
+   "summary": "20 مشروعًا للعملاء، ووكلاء في كل قناة: الوقت الذي تم تحريره عند كتابة التعليمات البرمجية يظهر مرة أخرى عند الاختبار. ما تبقى من التشفير الوكيل عندما يختفي الضجيج من الجداول الزمنية. تقرير تجربة من رينيه كوخ (تطوير البرمجيات، الذكاء الاصطناعي)",
+   "title_orig": "(g+) Agentic Coding: Erst Rausch, dann Rechnung",
+   "source": "Golem",
+   "url": "https://www.golem.de/news/agentic-coding-erst-rausch-dann-rechnung-2612-216289.html",
+   "time": "2026-12-12T09:00:01+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "بسبب استبعاد WhatsApp: AI Agent Instinct متاح الآن عبر RCS",
+   "summary": "يريد Meta حظر المزيد من موفري الذكاء الاصطناعي من WhatsApp. ومع ذلك، لا ينطبق التغيير على جميع البلدان. في أوروبا، لا يزال بإمكان المستخدمين الوصول إلى برامج الدردشة الآلية ووكلاء الذكاء الاصطناعي عبر Messenger. اقرأ المزيد على t3n.de",
+   "title_orig": "Wegen Ausschluss von Whatsapp: KI-Agent Instinct ist jetzt über RCS verfügbar",
+   "source": "t3n",
+   "url": "https://t3n.de/news/wegen-ausschluss-von-whatsapp-ki-agent-instinct-ist-jetzt-ueber-rcs-verfuegbar-1778382/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "time": "2026-12-12T08:59:14+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "\"لن يفهموا هذا وسيستمرون بسعادة حتى يسقطوا.\"",
+   "summary": "يقول هنريك م. برودر عن السياسيين الذين احتجوا ضد حزب البديل من أجل ألمانيا في ولاية ساكسونيا-أنهالت: \"إنك تتعامل مع خصم يلعب في دوري مختلف. إن الحديث عن الاستيلاء على السلطة يهدف بالطبع إلى إثارة جمعيات معينة\".",
+   "title_orig": "„Die werden das nicht begreifen und fröhlich weitermachen bis zum Untergang“",
+   "source": "WELT",
+   "url": "https://www.welt.de/politik/deutschland/video6b1c3fc8d8b5a556c436d929/proteste-gegen-die-afd-die-werden-das-nicht-begreifen-und-froehlich-weitermachen-bis-zum-untergang.html",
+   "time": "2026-12-12T08:57:43+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "وضع ميزانية برلين \"أسوأ مما كان علينا أن نفترضه قبل الانتخابات وأثناءها\"",
+   "summary": "خمسة مليارات يورو مفقودة من ميزانية برلين. وتحذر السياسية اليسارية إليف إيرالب الآن من أنه لا يمكن تنفيذ جميع الوعود الانتخابية. ويجري بالفعل التفاوض بشأن المدخرات.",
+   "title_orig": "Berliner Haushaltssituation „schlechter, als wir vor und während der Wahl annehmen mussten“",
+   "source": "WELT",
+   "url": "https://www.welt.de/politik/deutschland/article6b1d07528f56426ff6a1933f/elif-eralp-berliner-haushaltssituation-schlechter-als-wir-vor-und-waehrend-der-wahl-annehmen-mussten.html",
+   "time": "2026-12-12T08:56:23+00:00"
+  },
+  {
+   "cat": "germany",
+   "title": "صربيا: قتلى ومئات الجرحى في انفجار بمصنع للأسلحة",
+   "summary": "وسقط قتلى في انفجارات بمصنع للمتفجرات قرب بلغراد. وأصيب عدة مئات من الأشخاص. وتم إخلاء المدينة وإعلان حالة الطوارئ. السبب غير واضح.",
+   "title_orig": "Serbien: Tote und Hunderte Verletzte bei Explosion in Rüstungsfabrik",
+   "source": "Tagesschau",
+   "url": "https://www.tagesschau.de/ausland/europa/eilmeldung-serbien-explosion-ruestungsfabrik-tote-hunderte-verletzte-100.html",
+   "time": "2026-12-12T08:55:29+00:00",
+   "more": 4
+  },
+  {
+   "cat": "papers",
+   "title": "إساءة معاملة وقتل طفل يبلغ من العمر سبع سنوات - فلوريدا تعدم رجلاً يبلغ من العمر 80 عامًا بالحقنة المميتة",
+   "summary": "أعدمت ولاية فلوريدا الأمريكية رجلا يبلغ من العمر 80 عاما. أصر ويلي سيث كرين جونيور على براءته حتى النهاية. ويقال إنه اعتدى على فتاة تبلغ من العمر سبع سنوات وقتلها.",
+   "title_orig": "Siebenjährige missbraucht und ermordet – Florida richtet 80-Jährigen mit Giftspritze hin",
+   "source": "WELT",
+   "url": "https://www.welt.de/vermischtes/kriminalitaet/article6b1d0400c7eb3296e00eb872/usa-siebenjaehrige-missbraucht-und-ermordet-florida-richtet-80-jaehrigen-mit-giftspritze-hin.html",
+   "time": "2026-12-12T08:46:48+00:00"
+  },
+  {
+   "cat": "community",
+   "title": "الأسقف أكرمان يعارض إنشاء مركز عودة تابع للاتحاد الأوروبي في رواندا - مساعدة عملية للاجئين",
+   "summary": "",
+   "title_orig": "Bischof Ackermann ist gegen EU-Rückkehrzentrum in Ruanda - Pragmatische Hilfen für Geflüchtete",
+   "source": "lokalo.de",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQSERDckZvR25sYWVTU1JjTktmY3FwaUhFTGJqQnIxcEpWWktHOFJTSGtTTmdteUkzanlSZEFub1NlNEZudmI3ZHZNYjJrSEltNXNyamJKN3c4OXVQZF9YUkZ2RjgyaThQN0swWVhFazdXRWx4aEN4UEI2a201ZWg5Um1ONTdIZGV5OVExZ2t1bndkSUk1LTZOTmtINE1WQUtnVS1JUzlNQy1uaWc3SFJyaHVpUnBKU2ZJbnNsejNOa0lERnNUdy1hTg?oc=5",
+   "time": "2026-12-12T08:45:28+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "عدوى Mpox: عدد حالات Mpox المكتشفة آخذ في الازدياد",
+   "summary": "وقد سجل معهد RKI عددًا أكبر بكثير من حالات الإصابة بفيروس Mpox هذا العام. ومن غير الواضح سبب تزايد الأعداد. ويتأثر بشكل خاص الشباب غير المحصنين.",
+   "title_orig": "Mpox-Infektionen: Zahl der nachgewiesenen Fälle von Mpox nimmt zu",
+   "source": "Zeit",
+   "url": "https://www.zeit.de/gesundheit/2026-12/mpox-infektionen-virus-robert-koch-institut-baby-gxe",
+   "time": "2026-12-12T08:44:22+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "الطقس صباحاً: الأحوال الزلقة تتسبب في 13 حادثاً في منطقة أولدنبورغ",
+   "summary": "",
+   "title_orig": "Wetter am Morgen: Glätte sorgt für 13 Unfälle im Raum Oldenburg",
+   "source": "Zeit",
+   "url": "https://www.zeit.de/news/2026-12/12/glaette-sorgt-fuer-13-unfaelle-im-raum-oldenburg",
+   "time": "2026-12-12T08:44:09+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "Flung: ما الذي يجعل نموذج لغة Black Forest Labs مختلفًا",
+   "summary": "نشرت شركة Black Forest Labs الألمانية للذكاء الاصطناعي نموذجها اللغوي الأول. يتبع Flung نهجًا تقنيًا مختلفًا عن العديد من نماذج الذكاء الاصطناعي السابقة. ما الذي يوجد تحت غطاء محرك Flung وكيف يمكنك تجربة الذكاء الاصطناعي الآن. اقرأ المزيد على t3n.de",
+   "title_orig": "Flung: Was das Sprachmodell von Black Forest Labs anders macht",
+   "source": "t3n",
+   "url": "https://t3n.de/news/black-forest-labs-flung-sprachmodell-1777441/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "time": "2026-12-12T08:40:00+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "رئاسة الحزب الاشتراكي الديمقراطي: يدافع سياسيون معروفون من الحزب الاشتراكي الديمقراطي عن هوبرتوس هيل كزعيم مشارك",
+   "summary": "ويجري البحث حاليا عن قيادة جديدة للحزب في الحزب الاشتراكي الديمقراطي. يرغب العديد من الديمقراطيين الاشتراكيين في أن يكون هوبرتوس هيل الجزء الثاني من القيادة المزدوجة مع مانويلا شفيسيج.",
+   "title_orig": "SPD-Vorsitz: Bekannte SPD-Politiker plädieren für Hubertus Heil als Co-Chef",
+   "source": "Zeit",
+   "url": "https://www.zeit.de/politik/deutschland/2026-12/spd-vorsitz-unterstuetzung-hubertus-heil-doppelspitze-mit-manuela-schwesig-gxe",
+   "time": "2026-12-12T08:39:50+00:00"
+  },
+  {
+   "cat": "germany",
+   "title": "نموذج ذكاء اصطناعي جديد من \"أوبن إيه آي\" .. ما الذي يميّز \"أسترا 6.3\"؟",
+   "summary": "\"أوبن إيه آي\" تصدر نموذج ذكاء اصطناعي جديد أكثر كفاءة وأماناً، وسط مخاوف من تطوير أنظمة الذكاء الاصطناعي وتحذيرات من تجاوز قدراتها القدرات البشرية، بالإضافة إلى تصاعد الهجمات السيبرانية التي تستهدف مؤسسات حكومية أمريكية.",
+   "title_orig": "نموذج ذكاء اصطناعي جديد من \"أوبن إيه آي\" .. ما الذي يميّز \"أسترا 6.3\"؟",
+   "source": "DW عربية",
+   "url": "https://www.dw.com/ar/نموذج-ذكاء-اصطناعي-جديد-من-أوبن-إيه-آي-ما-الذي-يميّز-أسترا-6-3-؟/a-80207171?maca=ara-rss-ar-all-1125-xml-mrss",
+   "time": "2026-12-12T08:39:00+00:00",
+   "more": 1
+  },
+  {
+   "cat": "papers",
+   "title": "إسرائيل: نوعام تيبون أنقذ ابنه من حماس في 7 تشرين الأول (أكتوبر)، وهو الآن مدافع عن البيئة في إسرائيل",
+   "summary": "يريد بنيامين نتنياهو الاحتجاج ضد الحكومة الإسرائيلية الجديدة في معقل اليسار في تل أبيب. في هذه الأثناء، يترك وزير سابق يميني متطرف تحذيرًا بغيضًا على مكتب خليفته.",
+   "title_orig": "Israel: Noam Tibon Am 7. Oktober rettete er seinen Sohn vor der Hamas, jetzt ist er Israels Umweltschutz",
+   "source": "Spiegel",
+   "url": "https://www.spiegel.de/ausland/israel-noam-tibon-am-7-oktober-rettete-er-seinen-sohn-vor-der-hamas-jetzt-ist-er-israels-umweltschutz-a-cbe6e7fa-d52e-4b71-be37-033d748a2dd9#ref=rss",
+   "time": "2026-12-12T08:38:00+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "RCH-155 في رادار الدفاع: كيف تغير حرب الطائرات بدون طيار المدفعية",
+   "summary": "يقدم الجيش الألماني مدفع هاوتزر جديد بعجلات يتم استخدامه بالفعل في أوكرانيا. يمكن أيضًا تصور المتغيرات غير المأهولة، كما نوضح في تنسيق YouTube Defense Radar. (عسكرية، سياسية)",
+   "title_orig": "RCH-155 im Defense Radar: Wie der Drohnenkrieg die Artillerie verändert",
+   "source": "Golem",
+   "url": "https://www.golem.de/news/rch-155-im-defense-radar-wie-der-drohnenkrieg-die-artillerie-veraendert-2612-216300.html",
+   "time": "2026-12-12T08:35:02+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "الطريق الزلق: A4 باتجاه جورليتز مغلق بالكامل بعد وقوع حادث",
+   "summary": "",
+   "title_orig": "Glatte Straße: A4 in Richtung Görlitz nach Unfall voll gesperrt",
+   "source": "Zeit",
+   "url": "https://www.zeit.de/news/2026-12/12/a4-in-richtung-goerlitz-nach-unfall-voll-gesperrt",
+   "time": "2026-12-12T08:34:45+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "الفقر في ألمانيا: الطلب من بنوك الطعام يتزايد",
+   "summary": "المجالس في ألمانيا هي بمثابة جهاز قياس الزلازل للتطورات الاجتماعية، كما يقول رئيسها. يمكنك أن تشعر أن الفقر في البلاد يتزايد.",
+   "title_orig": "Armut in Deutschland: Nachfrage bei den Tafeln steigt",
+   "source": "Spiegel",
+   "url": "https://www.spiegel.de/wirtschaft/soziales/armut-in-deutschland-nachfrage-bei-den-tafeln-steigt-a-15f5fff4-9149-4d55-a45e-f91efa5f1e25#ref=rss",
+   "time": "2026-12-12T08:34:00+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "صربيا: أكثر من 600 جريح في انفجارات بمصنع للذخيرة",
+   "summary": "ووقعت الانفجارات، التي أمكن سماعها على بعد عدة كيلومترات، في وقت مبكر من الصباح في منشأة بالقرب من بلغراد. ولا توجد حاليا معلومات مؤكدة عن الوفيات.",
+   "title_orig": "Serbien: Mehr als 600 Verletzte bei Explosionen in Munitionsfabrik",
+   "source": "Süddeutsche",
+   "url": "https://www.sueddeutsche.de/panorama/serbien-explosion-munitionsfabrik-baric-verletzte-li.3595094",
+   "time": "2026-12-12T08:32:28+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "إصدارات الألبومات: Grönemeyer، Blondie، Kontra K: هذه الألبومات الـ 15 ستأتي في عام 2027",
+   "summary": "",
+   "title_orig": "Albumveröffentlichungen: Grönemeyer, Blondie, Kontra K: Diese 15 Alben kommen 2027",
+   "source": "Zeit",
+   "url": "https://www.zeit.de/news/2026-12/12/groenemeyer-blondie-kontra-k-diese-15-alben-kommen-2027",
+   "time": "2026-12-12T08:30:08+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "الطاقة: انقطاع التيار الكهربائي في فلنسبورغ - تأثر أكثر من 7500 شخص",
+   "summary": "",
+   "title_orig": "Energie: Stromausfall in Flensburg - mehr als 7500 Menschen betroffen",
+   "source": "Zeit",
+   "url": "https://www.zeit.de/news/2026-12/12/stromausfall-in-flensburg",
+   "time": "2026-12-12T08:23:21+00:00"
+  },
+  {
+   "cat": "city",
+   "title": "\"الجولف والفكاهة\" تتبرع بمبلغ 103 ألف يورو لأطفال المنطقة",
+   "summary": "",
+   "title_orig": "„Golf und Humor“ spendet 103.000 Euro für Kinder in der Region",
+   "source": "Aachener Zeitung",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNSUV1dE5FZXlvTDVfSGplRG43M2FDRHF6WkV1YjNFZlY4R1JBZG1wNnlSR1JLVGR3QU1kRzk5OV9XekdOV2FuWTV2d3FoaHlDZUQ5YTNmNDk5YVo4NW9nbWRkOHdtX0VScTAxVjBPaC1pMUxfQUJIYV83c01pS3FOS0NsbVh4ZnlPQU9mUFFQX3VDUnpIMUhVZ2VMYUhkWmU0dW8xZldJUHZaWGlPUTV1b2ZfcEhhTlRHelR1X3BvSVMyZl81dlo1QVp2cks2TnY1empr?oc=5",
+   "time": "2026-12-12T08:22:41+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "لماذا سنظل نفتقد نتنياهو؟",
+   "summary": "الآن يتحدث الجميع عن أخطاء نتنياهو، ولكن على المدى الطويل سيتم الاعتراف بمزاياه. وإذا حقق خليفته آيزنكوت نصف ذلك فقط، فسيكون ذلك كثيرا.",
+   "title_orig": "Warum wir Netanjahu noch vermissen werden",
+   "source": "WELT",
+   "url": "https://www.welt.de/debatte/plus6b1bfc05496b28e5683f2402/ex-premier-warum-wir-netanjahu-noch-vermissen-werden.html",
+   "time": "2026-12-12T08:19:40+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "لماذا يتم الترحيب فجأة بغير الناخبين",
+   "summary": "لطالما كان يُنظر إلى خيبة الأمل في السياسة على أنها تهديد للديمقراطية. والآن هناك تحذيرات من العكس: تعبئة غير الناخبين. ربما يكون لهذا علاقة بنتائج الانتخابات غير المرغوب فيها.",
+   "title_orig": "Warum Nichtwähler plötzlich erwünscht sind",
+   "source": "WELT",
+   "url": "https://www.welt.de/politik/deutschland/article6b194e47d74bc3c36a961501/kolumne-aufgeblaettert-warum-nichtwaehler-ploetzlich-erwuenscht-sind.html",
+   "time": "2026-12-12T08:17:07+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "دويتشه بوست: الفروع مفقودة في 114 موقعًا إلزاميًا",
+   "summary": "من شنكيندوبيرن إلى تسفين: لا توجد فروع لدويتشه بوست في أكثر من 100 موقع على مستوى البلاد، على الرغم من أن ذلك مطلوب بموجب القانون. يتم ملء الفجوات بشكل متزايد بواسطة الآلات.",
+   "title_orig": "Deutsche Post: Filialen fehlen an 114 Pflichtstandorten",
+   "source": "Spiegel",
+   "url": "https://www.spiegel.de/wirtschaft/service/deutsche-post-filialen-fehlen-an-114-pflichtstandorten-a-54d867b1-dc54-416b-8b97-18e47f2eb474#ref=rss",
+   "time": "2026-12-12T08:10:00+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "انتخاب سيجموند: ما حدث خلف الكواليس في برلمان ولاية ماغديبورغ",
+   "summary": "عندما يتم انتخاب أولريش سيجموند رئيسًا للوزراء، يلعن سفين شولز الخونة. وبعد ساعة، أعلن حزب الاتحاد الديمقراطي المسيحي براءته. ماذا كان يحدث هناك؟",
+   "title_orig": "Wahl von Siegmund: Was im Magdeburger Landtag hinter den Kulissen geschah",
+   "source": "FAZ",
+   "url": "https://www.faz.net/aktuell/politik/inland/was-im-magdeburger-landtag-hinter-den-kulissen-geschah-accg-201745269.html",
+   "time": "2026-12-12T08:06:16+00:00"
+  },
+  {
+   "cat": "security",
+   "title": "لاميرسدورف يرتكب خطأ، روت يرحب بـ Alemannia II: من يقترب من المتصدر؟",
+   "summary": "",
+   "title_orig": "Lammersdorf patzt, Rott empfängt Alemannia II: Wer rückt dem Spitzenreiter näher?",
+   "source": "Aachener Zeitung",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQME04dEs1VmYyRTZDZ0VRcnlaSWR0WVVnUmJiczJlN2tZeUMwTzRVQXhvbjJVWkF5NThEQ0wxMWVCdS1xczN6VFZJR3pvX0tQVzRnLXI1X0twY1dEZ1J4OFotZm54NVBJRjRNYXM3dFcwcU51clQxOUdpR0dhQThmaEVEREQxbmxSQjFUSzJLTnRiQUFnd2VGYUY5Z2lwTndGb2oyNDVZZHNxdDhJTkdxSEo1VnlDWG52SFcxWktxME5IRHowRlcyVzlOSGZBS2tqU3hfaVdYa0RtYWZveW1Ob09iZmVCQy1pdVdENnNR?oc=5",
+   "time": "2026-12-12T08:05:00+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "مدونة إخبارية عن ولاية ساكسونيا أنهالت: وزير الدولة في حكومة سيغموند لا يتولى منصبه",
+   "summary": "لن يتم تعيين فلورا هونر زو ألتنسشيلديش في منصب وزيرة الدولة للزراعة. وأشار سيجموند إلى مشاركة الشركات الخاصة باعتبارها السبب. وأعلن في الوقت نفسه أنه سيحتفظ بمنصب وزير الدولة.",
+   "title_orig": "Newsblog zu Sachsen-Anhalt: Staatssekretärin in Siegmunds Regierung tritt Amt nicht an",
+   "source": "Süddeutsche",
+   "url": "https://www.sueddeutsche.de/politik/sachsen-anhalt-wahl-2026-live-news-staatssekretaerin-absage-einsparung-li.3591920",
+   "time": "2026-12-12T08:04:00+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "النمسا: يسمي نفسه الله. من هو معلم الضرب ماركوس ستراينز؟",
+   "summary": "بالنسبة للبعض هو النمساوي أندرو تيت. يصف نفسه بأنه \"مدرب التحول\". لكن تم توجيه مزاعم خطيرة عن أعمال عنف ضد ماركوس ستراينز.",
+   "title_orig": "Österreich: Er nennt sich Gott. Wer ist der prügelnde Guru Markus Streinz?",
+   "source": "Spiegel",
+   "url": "https://www.spiegel.de/ausland/oesterreich-er-nennt-sich-gott-wer-ist-der-pruegelnde-guru-markus-streinz-a-067e65d2-c3a6-4ec7-bcdc-5ef5bf89ab3c#ref=rss",
+   "time": "2026-12-12T08:01:00+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "أسبوع فيدويلت: لا تستمعوا إلى اليسار، فحزب البديل من أجل ألمانيا ليس عظيما",
+   "summary": "الشعبويون اليمينيون يحصلون على أول حكومة ولاية لهم. يتصرف السياسيون من الحزب الاشتراكي الديمقراطي والخضر واليسار كما لو كانوا في روضة الأطفال - لجمهور طفولي على وسائل التواصل الاجتماعي.",
+   "title_orig": "Wieduwilts Woche: Hören Sie nicht auf die Linken - so toll ist die AfD gar nicht",
+   "source": "n-tv",
+   "url": "https://www.n-tv.de/politik/politik_wieduwilts_woche/Hoeren-Sie-nicht-auf-die-Linken-so-toll-ist-die-AfD-gar-nicht-id31636191.html",
+   "time": "2026-12-12T07:58:44+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "عيد الميلاد: كيف نضع الحدود عند الاحتفال مع العائلة – بودكاست",
+   "summary": "يجب على الجميع أن ينسجموا، يجب أن يكون كل شيء لطيفًا: في ديسمبر، يتغير المزاج في العديد من العائلات. كيف يمكننا أن نشعر بحدودنا بشكل أفضل ونجد مستوى من التقارب يناسبنا.",
+   "title_orig": "Weihnachten: Wie wir beim Fest mit der Familie Grenzen setzen – Podcast",
+   "source": "Spiegel",
+   "url": "https://www.spiegel.de/familie/weihnachten-wie-wir-beim-fest-mit-der-familie-grenzen-setzen-podcast-a-ed720877-cfd8-4327-82d2-331e83509a15#ref=rss",
+   "time": "2026-12-12T07:53:00+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "ترامب يأمر بمراجعة الأمن السيبراني بعد هجمات ذكاء اصطناعي طالت 12 ولاية",
+   "summary": "",
+   "title_orig": "ترامب يأمر بمراجعة الأمن السيبراني بعد هجمات ذكاء اصطناعي طالت 12 ولاية",
+   "source": "العربية",
+   "url": "https://news.google.com/rss/articles/CBMiwgRBVV95cUxPek01Z3RDRWk2X25GQk5FYm4zMVlJS3dJUExRTTBzbTdYRkI3VEFNT256OU13QjJyWFBFOUJfWlE3WGlBd2ltUUpIa3RDWUdEbmFVZkdFUjVmUVB3UTVyeWhIZEdKM2ZvQVdDc0x6SHExY3IxZEl0WmpNWVF6OWtadHVKdHdMb3oxNU9PUXBpdFdpbk5nTjZzYmRCM2hiT2hmUGdqdXhPdU1EUTNvcFZxb2xSSUtQZnJMTjRFYkpVbFcyZEw2NUJfbFlabTRNT1RVLWh5RnVCZjQyX25GeFQ4YjVFRjJYOERkOTVYZlNnMWcyMFo5cUlYWUxWaEFWcE1KeW9hZElpTXdNQ0Y2UFQtZUc3S0hCcVBldHpWZVAyWmhUR1A0Ui1HWlc3NGdDLWhJSUJJZ0p5bm5TTkdvVkpqYkpkMU5VN1FEZVpuQ2prcWY3SkJXVWlSZk54NGVTTHkyYXh4UmtDcnRYY0lZUHRySF9lMmRLMDNyak5qdGRMZmFBYmlneEVmVWVXeVQ2d3RuQ1RLVEczZkRaeGtqV1VDUUVQVzRxdW54TDJSR0hKZ2JrZ0Y2d0NncFJMLUFCTTdISlFkNm5Da1BaQ3BxVU1yU0xmTkc4UXlLSWo3U2JCLU5qWGRZY05SbGRZYlBSMGNfR2JIdnVqUUJwVGhEcHpXNEtjUUlWcDZYVzdyTy01cHJyY3M1dU5wUzExenZsVFVSekZfRHNPT2hGaXQ3SmFyYWFMcHhLWW04b3N1ZnlyNGRKZ9IBxwRBVV95cUxPOHk5SUUyTnpjdzVZSVlUQUh5eDBFUGo2c19KYVhnYUxma29TSzJsTUt2T2s2SkppVTlZWWl3YXJ3Q2JFakhFbkdzOU5RNEhXVjNfYmhmOW9DdU1GT0Z4U2FGamozU0RvQ0JoRXNONVBRUndTNWV1ajJXXzVDRExnUnAzdkJDSXlCMDdNdlI5N2VLdTE1azlkZ0g1T1RNOVYteGI1aGNqUkQyWi14STZnREtYOFdhZlNjelJfLXVBLXJ2aXE3SFRuR01RNDUyMUtiSTBDZ2pNWEJ6VjFCVlR1b0pIVkQ5ZjNnRDZiZ3RDLUc0LTZqUDFiakFiakFCaklsTmt3OHZSQVItU0lIR0tOWFdIbUY1ZU5JLTJCQV9EYUVNTm1LLWxDWFBrY2tBWW94dVRGZGJCQzNqS3VvNE1QTURDZzdPc29Td0lTdXpfN242eFRtam1wOS1lNXVRVVFETU9zVXVYYWxnVzVWX2VOelNZUHRyY3ZDTUlRUWotTjJNMlhaWGNaUGQyWXNCN1p3Q3JIMDR5NGZFbF9oRDljSWd4TkJRX1Z5dVN1UDdtcHlDM0xiZmxuSWMtYXVkbWwxY2t4eXRsZzRWbXQyMVRRUmZmSlFEMWloMnBiVjh6angzSkdmSmJkUVNMU09aanlwV0RJVl9xZXBkbzQxb2xzb0NYZm5ILXAzZ3pBejJCWEtKWEF0QmRlU25ZcVdrQk5idG5EbjcxaTJYUlI4Zzg0b0szX3VHaktmR2dGQTZwZl9sc1RMMUZN?oc=5",
+   "time": "2026-12-12T07:52:00+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "تدعوك الأميرة كيت لحضور قداس عيد الميلاد في كنيسة وستمنستر",
+   "summary": "الغناء معًا من أجل الأعمال الخيرية: في الخدمة التقليدية، تناشد الأميرة كيت قوة الدعم المتبادل. يقبل بعض المشاهير أيضًا دعوتك.",
+   "title_orig": "Prinzessin Kate lädt zum Weihnachtsgottesdienst in der Westminster Abbey",
+   "source": "Spiegel",
+   "url": "https://www.spiegel.de/panorama/leute/prinzessin-kate-laedt-zum-weihnachtsgottesdienst-in-der-westminster-abbey-a-d433c5a7-ef05-4ccc-a27c-a0a1e55825ea#ref=rss",
+   "time": "2026-12-12T07:46:00+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "اضطر السكان إلى مغادرة المدينة: انفجار مصنع متفجرات صربي - مقتل عدة أشخاص وإصابة 700",
+   "summary": "ووقعت عدة انفجارات في الصباح الباكر في منطقة صناعية صربية. وتظهر مقاطع الفيديو النيران التي يصل ارتفاعها إلى متر. تم إخلاء المكان بأكمله. وتتحدث السلطات عن عدة وفيات ومئات الجرحى.",
+   "title_orig": "Einwohner müssen Stadt verlassen: Serbische Sprengstofffabrik explodiert - mehrere Tote, 700 Verletzte",
+   "source": "n-tv",
+   "url": "https://www.n-tv.de/panorama/Serbische-Sprengstofffabrik-explodiert-mehrere-Tote-700-Verletzte-id31638449.html",
+   "time": "2026-12-12T07:45:45+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "أشرطة الكاسيت والهواتف الذكية وسماعات الرأس السلكية: لماذا أراد الجميع التكنولوجيا القديمة هذا العام",
+   "summary": "لقد أثر الاتجاه الرجعي الحالي على الصغار والكبار على حد سواء هذا العام. ما هو السحر وماذا وراءه؟ اقرأ المزيد عن علماء النفس والثقافة على موقع t3n.de",
+   "title_orig": "Kassetten, Dumbphones und Kabelkopfhörer: Warum dieses Jahr alle Retro-Technik wollten",
+   "source": "t3n",
+   "url": "https://t3n.de/news/kassetten-dumbphones-und-kabelkopfhoerer-warum-dieses-jahr-alle-retro-technik-wollten-1778060/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "time": "2026-12-12T07:45:17+00:00"
+  },
+  {
+   "cat": "lebanon",
+   "title": "تحديات الصمود أمام حكومة آيزنكوت",
+   "summary": "",
+   "title_orig": "تحديات الصمود أمام حكومة آيزنكوت",
+   "source": "العربية",
+   "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxQYzZEbmZHOFJqNTVoR05Ua25fT2xtc1ZmaDRRcnppMnJQMC0teDZ0T2FTZ09fRHplUTBHcDJHdVZ5YTNRaE0tU0s2SGl5cVhiWGM3OXYtODZYNEhzcUFtS3J1NDBjOXBTeGJOeTM4SlBydXJxX1g0Y0dJaVp3RkJja3BLOHkxX215NFB3SEk5X0t5eWY3ZFI2QXhHREl2UU9YTUQ0ZDdxQjk2V3dYM3dpVkNWSkRqRHUyNVNtVnhyUHRVbUFZb2xjQ3VOeGV5Tk90OVJaX1g3LUFWdFhPNkZLSVZZTllvb29ZeWJ4WUQyYWdFQTREVUFlSncweHA4SzdZRnExQ3ViZHlxUXNRTXJ3N2pEN0FwSUVjUkxrZzVCYUhqUk8tUzdlYnlLV1pjQ1BkWVJaWW41VVVSMk51RVlz0gHEAkFVX3lxTE11UTlXeXRxTjJaR0hXRzZDdHRvczh5NWZCbXdoX1pzS1BmMi0xbF9mWDg0amxzaEM4MmhSb3hZX2l3bFdjaGliRE5tWGhSTFVxUWpSeGJKdl9XcU0wTm96bVUtdE02SVpsLW9wSGRnQkZjOE9oV1A1NlFJMk0wT2NlV3M2SzNvcHVPNFBxU05ibTZPVEJ0TzI2ZXczZ2ptcFp3bWx4X3dOS21KbVJINWFvUWFkamRscjhuMm4waTBLbmFxREkwOUV3Z1BwRHNGTkpuanB5aGNRR01IQzV0R0JHUkFITjRqSDlWaGlVNEJKT2RiUzN1SVBzSnBJcnNPN3JYM3FWWm5qQndhV2hNbzJKWXdiM0NrZXg3V1pObmdTc1U4c20xRjlYNi1tdnVOcHJTTjRzTHdPZ0UtSWVFanFSUnJmbg?oc=5",
+   "time": "2026-12-12T07:33:00+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "مدن أخرى تقود الطريق: \"سوف تلعب السيارة الخاصة دورًا أصغر بشكل متزايد\"",
+   "summary": "بعد الحرب العالمية الثانية، أصبحت الظاهرة الهامشية وسيلة نقل منتشرة في كل مكان: أصبحت السيارة راسخة. لكن الأمور لا يمكن أن تستمر على هذا النحو، كما يقول إنغوار بيروفانوفيتش. وتتأثر نوعية الحياة، وكذلك المناخ. هناك حاجة إلى التحول النقل.",
+   "title_orig": "Andere Städte machen es vor: \"Das Privatauto wird eine immer geringere Rolle spielen\"",
+   "source": "n-tv",
+   "url": "https://www.n-tv.de/panorama/Dokumentarfilmer-Ingwar-Perowanowitsch-Das-Auto-verliert-im-Privaten-an-Bedeutung-id31602058.html",
+   "time": "2026-12-12T07:30:23+00:00"
+  },
+  {
+   "cat": "germany",
+   "title": "إسرائيل: الولايات المتحدة الأمريكية تعتمد على فضلات الحديد، حتى ترامب يمتدحها",
+   "summary": "ودعم الرئيس الأمريكي ترامب نتنياهو في الحملة الانتخابية الإسرائيلية. وقد دعا ترامب الآن خليفته آيزنكوت لزيارة الولايات المتحدة. ما مدى توافق الاثنين؟ بقلم آن شنايدر.",
+   "title_orig": "Israel: Die USA setzen auf Eisenkot - selbst Trump lobt ihn",
+   "source": "Tagesschau",
+   "url": "https://www.tagesschau.de/ausland/amerika/usa-israel-beziehungen-trump-eisenkot-100.html",
+   "time": "2026-12-12T07:30:06+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "استضافة مدير كلمات المرور الخاص بك: هذه هي الطريقة السهلة والآمنة وبدون سحابة",
+   "summary": "إن خدمات كلمة المرور على وجه الخصوص، والتي نعهد إليها ببيانات الوصول الخاصة بنا، تكون هدفًا متكررًا للهجمات الإلكترونية. إذا كنت تقوم بتشغيل مدير كلمات المرور الخاص بك، فاقرأ المزيد على t3n.de",
+   "title_orig": "Passwortmanager selbst hosten: So geht's einfach, sicher und ohne Cloud",
+   "source": "t3n",
+   "url": "https://t3n.de/news/passwortmanager-selbst-hosten-1776093/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "time": "2026-12-12T07:20:00+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "شركة \"أوبن إيه آي\" تطلق نموذج \"أسترا 6.3\" وسط دعوات لإبطاء تطوير الذكاء الاصطناعي",
+   "summary": "",
+   "title_orig": "شركة \"أوبن إيه آي\" تطلق نموذج \"أسترا 6.3\" وسط دعوات لإبطاء تطوير الذكاء الاصطناعي",
+   "source": "France 24",
+   "url": "https://news.google.com/rss/articles/CBMirAVBVV95cUxQLVNVQlQ3dnhObWx4YklkR1ZQYU5jZ09wWnoxcUpMTTIyYXBGOGVuUGk3T3RyeVpxclZqbU9ucmhKQmxIaWNTX3MtNlc2d2VMT2E3V09CWlMzQVZRQzBRelZ2MWFiU19sYURXT3M5eVpRbFVubnpYUTM5dV94YmxpQ3A4Qm1vTFd3S3A5N053VTREUTY5T1lqNG0xb3NVdnVSWXUzcDlkaERrdk1DSDk2YVF3ZEVsRGptRjJzUTZXYXhvVTFvZmUtV2VxTTU4R3JGRWlidlNmM2RHUG52RkxzdWs3VnIwT2JiWjJuazkwY1NDQVdLS3VfekZxQ0dDdHptSUk5OHoyWFlKSkhrbDZEdkNyWGMzTnV5YTZDU2RoS0ExdG9PYnhJSmQ3WUxSTU5FYW1XYjlocERQTWJyQ0VkLW9VWF8zU253RmkxZ2dxRUVLRE1kTHlueHFxYXNXT1pQQTVwQmRSdHp3LWJ3YVR0Ul8tOVZEYlJNWDI4eUxacTEtakdLRHJMRkFEcEliTl84bHlUbGZJcmtUc1JHTk5DQlpTeUNYYlVYTkFxWXRQUHd2QzdaY29MTFdlMGphOGEzeGlUOERqcWYxX0RoUVlhTHJHaXNHMFl2VjdHdmNEbXl6ZXlLMVZLcjMyMDUydXg5UGFOUlkzbzcxVmxLaVlCMGxsbjFTdFJESjhfdHJkLW5xY1J5aHdFN3FpazVXR0VLa3ZXamJXb1hzaHRCb09ld0VUZ052eHdVUjVZZ0J0Y3FJR09BVnJXMGc3bnJCV0htSXZ3M2FDb1dyX0R0bFpTVHowXzJuWW1wZ2N0eU5ueVhBakhMT25URWFGckN2M3p4bE1FaE1vYTY5YUluVGYxM0ZsRTVNYTNKZEUzQk8tQUdCZmUzQ0l1OE10YVI?oc=5",
+   "time": "2026-12-12T07:11:38+00:00",
+   "more": 3
+  },
+  {
+   "cat": "germany",
+   "title": "المرتجعات تصبح \"صناديق غامضة\"",
+   "summary": "هاتف ذكي أم عطر أم خردة؟ تعد آلات الإرجاع التي تحتوي على ما يسمى بالصناديق الغامضة بمفاجآت بسعر منخفض. الأعمال المتعلقة بالطرود الغامضة تزدهر. بقلم أنكي هاينهاوس.",
+   "title_orig": "Retouren werden zu \"Mystery Boxes\"",
+   "source": "Tagesschau",
+   "url": "https://www.tagesschau.de/wirtschaft/verbraucher/retouren-mystery-boxes-100.html",
+   "time": "2026-12-12T07:06:26+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "حجز مواعيد الأطباء مباشرة داخل محادثات ChatGPT بضغطة زر",
+   "summary": "",
+   "title_orig": "حجز مواعيد الأطباء مباشرة داخل محادثات ChatGPT بضغطة زر",
+   "source": "اليوم السابع",
+   "url": "https://news.google.com/rss/articles/CBMirwNBVV95cUxOdWVYcG1sdVJJbFo0VE9nNEJxQkczSkpqSFl3NG1zcWlwb285eGdzMkxnSkJ5Vkp0LUlSRkViWjdjUnpCOGJWREh5dFJjWlkwekh6QWYxbnV0eTh2TWQ4eGZtbnlYbGhUaEE2dUxrbGJLS25XOU1YR0ZVZVBLN3loMmFUbWlvQmNfTVJvY1lobDRUUHcyUnBFLWxVYW4tMWVfY1FmQkJkUHhpaVBaR0d6NlBhNmhtaWtCanM2YW15UnY3TWlxdV9UTkMtS3hEWENHUnF1OUhTR2JfcTRsZWFhMF8ycXRVNi1vNjRicHFLOUtUNHdkMW9MTTA1UHp3dDBYR3ZFb0gxa2s1UmE1Zm9rYm9zTWFDa21WMnVGY1lUTHAzNXlsUDBLVTNkX3NUSXdsRV9PeldSNkdqRExWa0pOWHMtU0pKS014dm1VTjhwRzlFdWw1Rk5HWHRxNWhWcG9sS2RFTHdpTGVXazJRTFdoT01JWmdPUU5sVXREbk4tT3JFNlozVkVJcVpNbllCQ1I2RXJ6bTdURy1hOFJWb0V6VzNXM1dPN3Y1LVRYTHhVZ9IBqgNBVV95cUxPeGNieVkzS1lVUE0yMlRpNHBvQkU4NEN6MmNpLUpPLWx3cXhHVnNYZ3dycWNDeXhvNUxmbXlhdWFDLU1KM1d2SkZmN3lTYzF4Mnk2TkNWRzlubndxaVJ5dGV5aUdQX25Fd3p0emhIZ2l6Xy1iRG9lMVJIczFCcWN5WEtFcHZtZ3Y1cHFtUzQ5RmFseFk5bmIyalRmWWQyTHVNa0RBMDRqbFI0Tk8yYllGVDhsd0FsTWVGWGhSa1FpUHFZQnNmS0VjSHFrWU1FS0tLdy1ScUZxcV9wV3BxNVg2cGRuRUFpOXRjVWw3UlFuQ3RBbGNiUldnVGxWanBvUlY4OXpKUnVUSnp3X2NncjZmSVM4U1FIX1UxSHZKc0xyMW9YbEd5UG1PNjktSmxGZU1DZHZZTVpRbWlMbklrQlVSV1ZxMnlOQmxpYmxsZkdZS3RlR05sanlJbVFvb0ZuRkZFanVxYVFVcGNJU29EOUo4ODNvSVFESVpXRmhtUXZDMWlzRHQxVnRxNFFfakx1TEhsT1V3VENMdHNfeHZRQ3RjdnViTjVQakZUNnc?oc=5",
+   "time": "2026-12-12T07:00:00+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "صحافة بلا صحفيين.. صعود غرف الأخبار التي يديرها الذكاء الاصطناعي",
+   "summary": "",
+   "title_orig": "صحافة بلا صحفيين.. صعود غرف الأخبار التي يديرها الذكاء الاصطناعي",
+   "source": "الجزيرة نت",
+   "url": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxOQzl2bkYtdHM5WGhJR1BLSTZNTTVvVk9Ob0dhRWZBb244eG8zS3lUMExCM09uQ2hTR25hZi0wRXI1czloajVHRFFJSWIzRWxnXzhGTkRUR29vRUxlcVhjNFJTYkJ1bzlmSmlscDV5UmNQLTFpUUtrVkJNVlJUazFVUlVwOVpHRm1YU0lUWHh0Qk1zSUVQQ1ZoSlhoMVI5NFUxdm1HMFR4Q3lGd0Y4YXF4dmdLajlMZzB5Q2g5RFlWZXBrQzFTR3hid2pXWmxzQWZsVkVnQ1g0RVQ1VEYxb3VDdDVxeGVOWDh2LW5NUjRmVkE2TUdCV01pa3R2RFdpQ0psN19nN0hrZ05abkJ0bXluSmNkYnh3RzFmcC1TY2FyeDhfalpyeEM0SzVrN1dJajZfb1JvVDFwNGRmUWxzcUJibERIT0xET3NLdWh4UzVpOUpydGpnRmJ3cVR0c01YQQ?oc=5",
+   "time": "2026-12-12T06:52:14+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "حصري: ردود فعل شركات هندسية على صور ترامب لممشى أُنشئت بواسطة الذكاء الاصطناعي",
+   "summary": "",
+   "title_orig": "حصري: ردود فعل شركات هندسية على صور ترامب لممشى أُنشئت بواسطة الذكاء الاصطناعي",
+   "source": "CNN Arabic",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNTZnTWdCTEhET21IMHFEY0NMcUFjblRtQ2x5UnV1bm5wQXBJSlUtdnBSd1RhV0F0am9WdzdSRC1aUDl1a1Q2VUVJX3ltVzZlZ2FqVXNtQmhaSjMwTFA5OTU2UER1MllTaXB5WTg5aTdoMFlLSDFMc0FycFFwcXpGdHY4TjY3aTZwY29JNlpmellaVHdwS2JUX0hjYkhuZV9VQUx0VjZRX0J5X3NhNHp4UjZabnRXenVqUVZ6czdSS1RpaVU?oc=5",
+   "time": "2026-12-12T06:50:42+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "الشريك المطلوب: شفيسيج - ومن غيره؟ الحزب الاشتراكي الديمقراطي يناقش القيادة المزدوجة الجديدة",
+   "summary": "بعد استقالة باربل باس، أصبح لارس كلينجبيل وحيدًا على رأس الحزب الاشتراكي الديمقراطي. وقد أعلن بالفعل أنه لن يقوم بواجباته بعد الآن. أصبحت مانويلا شفيسيج جاهزة عملياً للرئاسة، لكن المقعد المجاور لها لا يزال شاغراً. من لديه أفضل الفرص؟",
+   "title_orig": "Partner gesucht: Schwesig - und wer noch? SPD berät über neue Doppelspitze",
+   "source": "n-tv",
+   "url": "https://www.n-tv.de/politik/Schwesig-und-wer-noch-SPD-beraet-ueber-neue-Doppelspitze-id31638377.html",
+   "time": "2026-12-12T06:49:06+00:00"
+  },
+  {
+   "cat": "germany",
+   "title": "ما الذي يجب أن يجلبه اليورو الرقمي؟",
+   "summary": "قرر الاتحاد الأوروبي طرح اليورو الرقمي في عام 2029. والبنك المركزي الأوروبي مسؤول عن التنفيذ وهو بالفعل في مرحلة البداية. ولكن هناك أيضا شكوك حول نجاح المشروع. بقلم كلاوس راينر جاكيش.",
+   "title_orig": "Was der digitale Euro bringen soll",
+   "source": "Tagesschau",
+   "url": "https://www.tagesschau.de/wirtschaft/finanzen/digitaler-euro-ezb-bezahlen-100.html",
+   "time": "2026-12-12T06:48:12+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "الاستثمار: أسهم الذكاء الاصطناعي ليست بهذه الخطورة",
+   "summary": "ولا يكاد يتم استحضار أي خطر آخر بقدر ما يحدث في فقاعة الذكاء الاصطناعي. لكن هل يتحول الخوف في حد ذاته إلى فقاعة؟",
+   "title_orig": "Geldanlage: KI-Aktien sind gar nicht so gefährlich",
+   "source": "FAZ",
+   "url": "https://www.faz.net/aktuell/finanzen/ki-blase-an-der-boerse-ist-die-angst-vor-ki-aktien-uebertrieben-201764622.html",
+   "time": "2026-12-12T06:47:05+00:00"
+  },
+  {
+   "cat": "papers",
+   "title": "التشفير: ما مدى تبرير الخوف على أموالنا؟",
+   "summary": "هناك دائمًا شائعات جديدة حول التهديدات التي تتعرض لها كلمات المرور والحسابات والبيتكوين من الذكاء الاصطناعي. هناك شيء ما في الأمر - ولكنه مختلف عما تعتقد.",
+   "title_orig": "Kryptografie: Wie berechtigt ist die Angst um unser Geld?",
+   "source": "FAZ",
+   "url": "https://www.faz.net/aktuell/finanzen/bitcoin-passwoerter-co-wie-berechtigt-ist-die-angst-um-unser-geld-accg-201766896.html",
+   "time": "2026-12-12T06:46:30+00:00"
+  },
+  {
+   "cat": "lebanon",
+   "title": "فيديو لاستهداف ناقلة نفط في مضيق هرمز؟ إليكم الحقيقة FactCheck",
+   "summary": "",
+   "title_orig": "فيديو لاستهداف ناقلة نفط في مضيق هرمز؟ إليكم الحقيقة FactCheck",
+   "source": "annahar.com",
+   "url": "https://news.google.com/rss/articles/CBMiwwNBVV95cUxNbnVRMHNFamQ4SVFON2d6NHZZSmlfSTMwMHlwMnFPT25taHpMVXFybVdKNUxtSUVZdkVHUzJVMXlrRVpORlBlVFBaVFdlMzNaSWowT2R5UXFzSm1ibDBveWt2YmdQMHpsdTF0NDFLWVYyVHZheG9UVGsydHlFVi1vUEhzd3J0RHM5RXVLRWMxal9yaDNVZFp5Tngta2FDYWdJa19xby1hQTVWRi1RSnlnLUV1OXo5Mm1KdldsQUZNaVdsVHk0ZV9sdHlqbU9Bb3c3R1lPbmtsdW4tbEVOdEN0c1dXazBTQkVweGozLW9sNGY1VUtMMFZ3U2xtR3RndG14WjhSYWZ6bEJwS0VLWE4yVGI1TkJ0UzNBM2ZPb3l6VEFmWE9JTEczZW8xMjM4V1FScTNSYjhCQ29wS1F0SEtpNGxFTzZGSFJPSGJCTHF4NGlUN0RIbzhEMUdfSGFFRjhJOU16Q3k2V2d2ZkJXMU52b01ONkFCTTBLOGtGUDZSRFo1Rm5ISk51bkdONEJqZUVGeDhBRzlwOE84MFFnVEdpQXZBRGVMc1MtZVBOWC1Tdnd1U0hBS0JfNFRwamtfb1hwOElF?oc=5",
+   "time": "2026-12-12T06:46:00+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "30 عامًا من Daggerfall: عندما تجاوزت The Elder Scrolls حدود العالم المفتوح",
+   "summary": "15000 موقع وحرية هائلة وزنزانات لا ترحم: لقد جربنا لعبة لعب الأدوار الطموحة من Bethesda مرة أخرى بعد 30 عامًا. بقلم Benedikt Plass-Fleßenkämper (لعبة لعب الأدوار The Elder Scrolls)",
+   "title_orig": "30 Jahre Daggerfall: Als The Elder Scrolls die Grenzen der Open World sprengte",
+   "source": "Golem",
+   "url": "https://www.golem.de/news/30-jahre-daggerfall-als-the-elder-scrolls-die-grenzen-der-open-world-sprengte-2612-216250.html",
+   "time": "2026-12-12T06:30:01+00:00"
+  },
+  {
+   "cat": "germany",
+   "title": "يهود المغرب \"فخورون\" بتولي آيزنكوت رئاسة حكومة إسرائيل",
+   "summary": "أعرب سيرج بيرديغو، أمين عام مجلس الطوائف اليهودية بالمغرب، عن \"فخر\" يهود المملكة بتولي غادي آيزنكوت، المنحدر من أصول مغربية، منصب رئاسة الحكومة الإسرائيلية. ووزير خارجية المغرب يهنئ نظيره الإسرائيلي بتشكيل الحكومة.",
+   "title_orig": "يهود المغرب \"فخورون\" بتولي آيزنكوت رئاسة حكومة إسرائيل",
+   "source": "DW عربية",
+   "url": "https://www.dw.com/ar/يهود-المغرب-فخورون-بتولي-آيزنكوت-رئاسة-حكومة-إسرائيل/live-80193029?maca=ara-rss-ar-all-1125-xml-mrss",
+   "time": "2026-12-12T06:23:00+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "هل يوقظ الذكاء الاصطناعي لعنة النحاس الأزلية؟",
+   "summary": "",
+   "title_orig": "هل يوقظ الذكاء الاصطناعي لعنة النحاس الأزلية؟",
+   "source": "الشرق بلومبرغ",
+   "url": "https://news.google.com/rss/articles/CBMi9gNBVV95cUxObGYwMTFpeERFNDZRMFUtTUt1WEFBUDFVMlA1NFNteWZJOXRqUVZmV1p0UGhDcmtTNXd5SzV1b0EyZ3RTejdidXJ4SVFnWkFqcnRiTjVvb3hXWGFNdy1hZ29sNXBXZzlZYVhrTU01NFV2Wm1uMExuc0YtcHZJTUh6QlJZLVptZ0s2MWxvcnJXOTFPN0xFdDJDT1VJc0U5SjNzeXRQSDJHcHVKeUdrdnEzVU9jQVotRTVPVFFJUEtyV19oejg3N2JQcHZLR29palRTWVlkazZUbG1lTHRybEJnaTMwUnZGT2NqRUhyTmVSeGk2Z04wazV5WloxQmtWU1dhelRjQVdBSWY2V2ZndjFwbEJfMWFOMlhydkozNVFuSE1KNHFTcjBidXQ5akhkaXJvLUJZZHppaW5BeXlKdExIRVpHYnVSTnRTQUVPc1BRMVQxU19Ld0lXSnZyQmhfWThkcFNWaFowNHdoeEpTMm10cDJDenJKU0FoU25jQXVmR2dzYnVJTlJ2LXAtMWYwNGVvX0pRNjVhc2ZjQmZNbENJNHhWaHdYeFpCbE5zNVVGV2k4cklqVlBaZWluTGNZdTRya1NndS1IS3ZveVIwVE1VX0lzOFRjMnJvUDY5U3VQbWVNOEVhcDdNYll4LWpNNlpTSzR5Qmx3?oc=5",
+   "time": "2026-12-12T06:16:37+00:00",
+   "more": 2
+  },
+  {
+   "cat": "papers",
+   "title": "مدونة ألمانيا المباشرة: سياسيو الائتلاف يدعمون ضغط حزب الخضر من أجل إجراءات حظر حزب البديل من أجل ألمانيا",
+   "summary": "حركة جماعية عبر الأحزاب +++ ينتقد كلوكنر سلوك أعضاء البوندستاغ في ولاية ساكسونيا-أنهالت +++ يريد القراءة الحصول على معاش تقاعدي بدون خصومات بعد 45 عامًا +++ جميع التطورات في المدونة المباشرة",
+   "title_orig": "Deutschland Liveblog: Koalitionspolitiker unterstützen Grünen-Vorstoß für AfD-Verbotsverfahren",
+   "source": "FAZ",
+   "url": "https://www.faz.net/aktuell/politik/inland/liveblog-politik-deutschland-koalitionspolitiker-unterstuetzen-gruenen-vorstoss-fuer-afd-verbotsverfahren-faz-110093143.html",
+   "time": "2026-12-12T06:14:00+00:00"
+  },
+  {
+   "cat": "germany",
+   "title": "حكومة حزب البديل من أجل ألمانيا في ولاية ساكسونيا أنهالت: النقابات العمالية تعلن مقاومة سياسات حزب البديل من أجل ألمانيا",
+   "summary": "",
+   "title_orig": "AfD-Regierung in Sachsen-Anhalt: Gewerkschaften kündigen Widerstand gegen AfD-Politik an",
+   "source": "DIE ZEIT",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdHhDZndvWkpiQjl5d0Vranc1TW9HSUJCM1hSaFp4RWxxSWE5LVlmQWxwZFdqbURDTVMtTkV2LU5LYlFNTVFfN09DNllkU3hRX0MzN3B1LTNUM3BKNnNiNnhnN3Y2Um1sQkhicGM5bVYwMXd4ZDNCTEl5dkJnTWRpUGJBV0tKd1dNMVVsUDBHSUZJeWpVRnJNN001TmxrUkdfSGxocktTS0hpcDluaWU3cVFLT0F4SndQRTZ4cmlzV0ZZR1k?oc=5",
+   "time": "2026-12-12T06:01:50+00:00"
+  },
+  {
+   "cat": "lebanon",
+   "title": "مباشر: التحالف يعترض صاروخين في اتجاه الرياض بعد تهديد الحوثيين للمركز المالي",
+   "summary": "",
+   "title_orig": "مباشر: التحالف يعترض صاروخين في اتجاه الرياض بعد تهديد الحوثيين للمركز المالي",
+   "source": "France 24",
+   "url": "https://news.google.com/rss/articles/CBMihwZBVV95cUxPLWNVWjBFM09kcHJDaWVsQVpuanplMUplYmVGbEZLaUl4MkQ2eE9zYVA3dEtNZHRrY2V6RnhHek0zalB3Nm56TGwyM0FHQjh2aUIwY2NvUzQtbHlEQ3dLMUl6emZYNk1EOVBBR3ZTMHU2SElKQ1ZsVnp2X2Z3bnFNUy1kYnF6M1ZObnFIU1BHVUkyS2dldl9BeVNhM2RDTUxKQXphRE0wMnl1bEJZdnNhRS01eVR1RUlhUDBJUkkwSVhHTWtZUnFSNUZ0N29lUE1TSWlobXVBZzFBVVFLM3poczJCVTB1SGFkd0MtMzJWYWFPY0tPRTE0eGNaZEZUS3QyU2dDYmlUV0xXNzhZRms2RXZVWjBhZWdUVUYtQlZpNDNmUlU3OHpYZmwwU09NNnBVVjBMaFJDQWtBS3hMbGhZU1ZfT2FVYXdFMXRVQ21ITjg5NU5JTENadTBHVGRjZHV4dl9iSkJlV3JXb2ctNXREdTE0bHVueWNlY2lCbEFYay1vTW42amx1RXhESS1tRzBTQlB1YXQ3R3BPNF9ObkZXbFVJcW1xZkdkUjJQQjI2RXR6eEppNmtnY3ZqaDIybEJJa1VsRWptVTNNM1hfTU5KU2FrOXRuS3VPVlltSER1RmdITV9KeHAzS291U19PaWh6c1d1d2E1WGY0M1NRUG5VaDFaYjRNYXJXNF8yUVZoQ3BMUnRTMUlzOVVXRWptZ1RHOWlKMWx6eHpfTFFYYlRVcWhKWUxjQ1RLUXB2MVBHWWJ3bl82YXloVzR5YlhpZ0tWdnk4T3lXc2ZKUXNNUFdYT1lFMzk5NXBuTG5SdEJxZWkybXUxLXJPX2JtRDVmUTVsV1NxUGRZdFBDdGxfbnM5SEVuQnpjdnlvQmJGczBHZ21VaFdSR2VEVE9nSHJucEpLZ0oxTUd4VDBiUVhsUDhQZ084ZXlDZkluOHozTFdqZm1xQjFadXFLVDRTd1J5Y01yNGFXUnMtaW9DRDJLTGwtNnU3RUtRNXpSR3A0UVVDWFJVZmowaWFJ?oc=5",
+   "time": "2026-12-12T05:59:32+00:00"
+  },
+  {
+   "cat": "lebanon",
+   "title": "\"لا مجال للصبر في يناير\".. بوتشيتينو يحدد أولويات مانشستر يونايتد بالميركاتو الشتوي",
+   "summary": "يرى المدرب الأرجنتيني ماوريسيو بوتشيتينو أن مانشستر يونايتد لا بد أن يدخل سوق الانتقالات الشتوية بعقلية \"لا تعرف الصبر\" فيما يتعلق باختيارات الصفقات.",
+   "title_orig": "\"لا مجال للصبر في يناير\".. بوتشيتينو يحدد أولويات مانشستر يونايتد بالميركاتو الشتوي",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/sport/2026/12/12/%d9%84%d8%a7-%d9%85%d8%ac%d8%a7%d9%84-%d9%84%d9%84%d8%b5%d8%a8%d8%b1-%d9%81%d9%8a-%d9%8a%d9%86%d8%a7%d9%8a%d8%b1-%d8%a8%d9%88%d8%aa%d8%b4%d9%8a%d8%aa%d9%8a%d9%86%d9%88-%d9%8a%d8%ad%d8%af%d8%af?traffic_source=rss",
+   "time": "2026-12-12T05:49:48+00:00"
+  },
+  {
+   "cat": "lebanon",
+   "title": "\"بطل أمريكا\".. من هو ديفيد ألستون الذي أحبط مجزرة مسجد ميلووكي ونعاه ناشطون؟",
+   "summary": "تصدر اسم حارس الأمن المسلم ديفيد ألستون \"داوود\" منصات التواصل بعد مقتله متصديا لهجوم مسلح عنصري استهدف مسجدا في ميلووكي، وهو ما أنقذ المصلين من مجزرة، وسط إدانات رسمية ومطالبات بمنحه وسام الكونغرس.",
+   "title_orig": "\"بطل أمريكا\".. من هو ديفيد ألستون الذي أحبط مجزرة مسجد ميلووكي ونعاه ناشطون؟",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/news/2026/12/12/%d8%a8%d8%b7%d9%84-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d8%a7-%d9%85%d9%86-%d9%87%d9%88-%d8%af%d9%8a%d9%81%d9%8a%d8%af-%d8%a3%d9%84%d8%b3%d8%aa%d9%88%d9%86-%d8%a7%d9%84%d8%b0%d9%8a?traffic_source=rss",
+   "time": "2026-12-12T05:49:11+00:00"
+  },
+  {
+   "cat": "germany",
+   "title": "الفئات الهشة في ساكسونيا أنهالت..ما مصيرها تحت حكم \"البديل\"؟",
+   "summary": "لطالما كان المهاجرون واللاجئون في مرمى حزب \"البديل\" اليميني المتطرف. وتسود المخاوف من أن تمتد سياساته العدائية لتشمل الأطفال ذوي الإعاقة والمجتمع المثلي.",
+   "title_orig": "الفئات الهشة في ساكسونيا أنهالت..ما مصيرها تحت حكم \"البديل\"؟",
+   "source": "DW عربية",
+   "url": "https://www.dw.com/ar/الفئات-الهشة-في-ساكسونيا-أنهالت-ما-مصيرها-تحت-حكم-البديل-؟/a-80198536?maca=ara-rss-ar-all-1125-xml-mrss",
+   "time": "2026-12-12T05:47:00+00:00",
+   "more": 2
+  },
+  {
+   "cat": "lebanon",
+   "title": "كاميرا الجزيرة ترصد حركة الملاحة البحرية في مضيق هرمز",
+   "summary": "رصدت كاميرا الجزيرة حركة الملاحة البحرية في مضيق هرمز في ظل استمرار التوتر بين طهران وواشنطن، مع إعلان الجانب الإيراني عن إحكام إغلاق المضيق حتى يتم تنفيذ مطالبه.",
+   "title_orig": "كاميرا الجزيرة ترصد حركة الملاحة البحرية في مضيق هرمز",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/video/2026/12/12/%d9%83%d8%a7%d9%85%d9%8a%d8%b1%d8%a7-%d8%a7%d9%84%d8%ac%d8%b2%d9%8a%d8%b1%d8%a9-%d8%aa%d8%b1%d8%b5%d8%af-%d8%ad%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d9%85%d9%84%d8%a7%d8%ad%d8%a9-3?traffic_source=rss",
+   "time": "2026-12-12T05:38:44+00:00"
+  },
+  {
+   "cat": "lebanon",
+   "title": "من المساجد إلى مركز ميلووكي.. 70 اعتداء وتهديدا ضد المسلمين",
+   "summary": "شهدت الولايات المتحدة تصاعدا في الاعتداءات المعادية للمسلمين، مع تسجيل أكثر من 70 حادثة استهدفت مساجد ومؤسسات إسلامية خلال 2026، مقابل 33 حادثة في العام السابق، وأثار هجوم ميلووكي مخاوف المسلمين.",
+   "title_orig": "من المساجد إلى مركز ميلووكي.. 70 اعتداء وتهديدا ضد المسلمين",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/politics/2026/12/12/%d9%85%d9%86-%d8%a7%d9%84%d9%85%d8%b3%d8%a7%d8%ac%d8%af-%d8%a5%d9%84%d9%89-%d9%85%d8%b1%d9%83%d8%b2-%d9%85%d9%8a%d9%84%d9%88%d9%88%d9%83%d9%8a-70-%d8%a7%d8%b9%d8%aa%d8%af%d8%a7%d8%a1?traffic_source=rss",
+   "time": "2026-12-12T05:37:01+00:00"
+  },
+  {
+   "cat": "city",
+   "title": "جودزيلا × كونغ: المستعر الأعظم في آخن",
+   "summary": "",
+   "title_orig": "Godzilla x Kong: Supernova in Aachen",
+   "source": "www.cineplex.de",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOM21Gbkptd05LRjFHZ2F6REhReDQycWwtdGpIRXpJeDIyazFNR1Rxbi1ZYXBEdUI0S0dNd0s1cTg1YldYal9uSG9MZnRnT3Y5X3FWcGxFMkVtTU5GRVBsOUpSemZRYXVnV0c2UjUyUGtUSEdvTjJwczVnX0Y4QmZmVTZScm00aWc?oc=5",
+   "time": "2026-12-12T05:36:58+00:00",
+   "more": 1
+  },
+  {
+   "cat": "lebanon",
+   "title": "الغارديان تكشف كواليس نقل واشنطن نصف مليار دولار نقدا إلى فنزويلا",
+   "summary": "كشفت الغارديان أن واشنطن نقلت 550 مليون دولار نقدا إلى فنزويلا من عائدات مبيعات النفط، وسط مخاوف مسؤولين أمريكيين سابقين بشأن إمكانية تتبع الأموال بعد توزيعها.",
+   "title_orig": "الغارديان تكشف كواليس نقل واشنطن نصف مليار دولار نقدا إلى فنزويلا",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/news/2026/12/12/%d8%a7%d9%84%d8%ba%d8%a7%d8%b1%d8%af%d9%8a%d8%a7%d9%86-%d8%aa%d9%83%d8%b4%d9%81-%d9%83%d9%88%d8%a7%d9%84%d9%8a%d8%b3-%d9%86%d9%82%d9%84-%d9%88%d8%a7%d8%b4%d9%86%d8%b7%d9%86-550?traffic_source=rss",
+   "time": "2026-12-12T05:36:23+00:00"
+  },
+  {
+   "cat": "tech",
+   "title": "Windows 11: هذه هي الطريقة التي تحل بها Microsoft مشكلة Explorer المستمرة منذ عقود",
+   "summary": "غالبًا ما يفشل أي شخص يريد تحرير مجلد في نظام التشغيل Windows 11 بسبب رسالة الخطأ التي تفيد بأن أحد التطبيقات يستخدمه حاليًا. أي واحد بقي غير واضح. يجب أن يتغير ذلك أخيرًا مع التحديث. اقرأ المزيد على t3n.de",
+   "title_orig": "Windows 11: So löst Microsoft ein Jahrzehnte altes Explorer-Problem",
+   "source": "t3n",
+   "url": "https://t3n.de/news/windows-11-datei-explorer-blockierende-apps-anzeigen-1777241/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "time": "2026-12-12T05:35:00+00:00"
+  },
+  {
+   "cat": "city",
+   "title": "غيوم كثيرة وأمطار قليلة: يوم السبت سيبقى رماديًا في المنطقة",
+   "summary": "",
+   "title_orig": "Viele Wolken, wenig Regen: Der Samstag bleibt in der Region grau",
+   "source": "Aachener Zeitung",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOaFFPM05RZVBlanM3dzJZQUpHWC1CQ1oxWmx1NXNTUU9md25ZNTdsTHdfU3lTTV9GSnpkTVJ0ZmV0bW0xeEJVM05jSVd6WUN3RFJaMHhmTTlqbU5MM3BjSGZ3S05yVXc2cVJmZ2djM3JXZDc4dHFJVUJIY2swTUE4eVQzRGFwTU95bWoybXhhZ0pEbEFJZV9DNm5INzNqdmN6cHdEQVlJZFJScnJJMTQxWTAyZzBfdGtwbGEwRmxBX1Fhd1cwQ0l3OXdSOVlsYm1YRGhFRw?oc=5",
+   "time": "2026-12-12T05:12:43+00:00"
+  },
+  {
+   "cat": "lebanon",
+   "title": "النائب الأمريكي رو خانا يكشف للجزيرة خطته لتغيير سياسة واشنطن بالشرق الأوسط",
+   "summary": "كشف النائب الديمقراطي رو خانا عن تحرك تشريعي بالتعاون مع الجمهوري توماس ماسي لوقف المساعدات العسكرية الأمريكية لإسرائيل، ودعا النواب الديمقراطيين لدعمه، مستعرضا مواقفه بشأن فلسطين والسياسة الخارجية.",
+   "title_orig": "النائب الأمريكي رو خانا يكشف للجزيرة خطته لتغيير سياسة واشنطن بالشرق الأوسط",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/politics/2026/12/12/%d8%a7%d9%84%d9%86%d8%a7%d8%a6%d8%a8-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a-%d8%b1%d9%88-%d8%ae%d8%a7%d9%86%d8%a7-%d9%8a%d9%83%d8%b4%d9%81-%d9%84%d9%84%d8%ac%d8%b2%d9%8a%d8%b1%d8%a9?traffic_source=rss",
+   "time": "2026-12-12T05:06:57+00:00"
+  },
   {
    "cat": "city",
    "title": "السينما، الكشك، جائزة شارلمان: عن الابتكارات، وبعضها ليس جديداً على الإطلاق",
@@ -12,15 +594,6 @@
   },
   {
    "cat": "city",
-   "title": "\"الجولف والفكاهة\" تتبرع بمبلغ 103 ألف يورو لأطفال المنطقة",
-   "summary": "",
-   "title_orig": "„Golf und Humor“ spendet 103.000 Euro für Kinder in der Region",
-   "source": "Aachener Zeitung",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNSUV1dE5FZXlvTDVfSGplRG43M2FDRHF6WkV1YjNFZlY4R1JBZG1wNnlSR1JLVGR3QU1kRzk5OV9XekdOV2FuWTV2d3FoaHlDZUQ5YTNmNDk5YVo4NW9nbWRkOHdtX0VScTAxVjBPaC1pMUxfQUJIYV83c01pS3FOS0NsbVh4ZnlPQU9mUFFQX3VDUnpIMUhVZ2VMYUhkWmU0dW8xZldJUHZaWGlPUTV1b2ZfcEhhTlRHelR1X3BvSVMyZl81dlo1QVp2cks2TnY1empr?oc=5",
-   "time": "2026-12-12T05:06:42+00:00"
-  },
-  {
-   "cat": "city",
    "title": "مهرجان القلب! 2026 - قلب صغير: مهرجان القلب! 2026 - دعم Zeroy Cruciatum في Würselen في 12 ديسمبر 2026",
    "summary": "",
    "title_orig": "heart.fest! 2026 - minusheart: heart.fest! 2026 - Support Zeroy Cruciatum in Würselen am 12.12.2026",
@@ -29,131 +602,85 @@
    "time": "2026-12-12T05:03:53+00:00"
   },
   {
-   "cat": "papers",
-   "title": "إصلاح الرعاية: لماذا يؤدي إصلاح الرعاية إلى تأجيل المشاكل فقط؟",
-   "summary": "يهدف إصلاح الرعاية إلى توفير النفقات، وعلى المحتاجين إلى الرعاية الاستغناء عنها. على من ستؤثر التخفيضات بالضبط؟ و: ما مدى فائدة إجراء حظر حزب البديل من أجل ألمانيا؟",
-   "title_orig": "Pflegereform: Warum die Pflegereform die Probleme nur aufschiebt",
-   "source": "Zeit",
-   "url": "https://www.zeit.de/politik/2026-12/pflegereform-bundestag-carsten-linnemann-nachrichtenpodcast",
-   "time": "2026-12-12T05:00:29+00:00"
+   "cat": "lebanon",
+   "title": "27 قتيلا في هجمات روسية على زاباروجيا وموسكو تعلن تدمير 892 مسيّرة أوكرانية",
+   "summary": "أعلن مسؤول أوكراني مقتل 27 شخصا بينهم طفل وإصابة 71 آخرين في هجمات روسية على زاباروجيا، في حين أعلنت موسكو اعتراض 892 مسيّرة أوكرانية وتدميرها خلال الليلة الماضية.",
+   "title_orig": "27 قتيلا في هجمات روسية على زاباروجيا وموسكو تعلن تدمير 892 مسيّرة أوكرانية",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/news/2026/12/12/27-%d9%82%d8%aa%d9%8a%d9%84%d8%a7-%d9%81%d9%8a-%d9%87%d8%ac%d9%85%d8%a7%d8%aa-%d8%b1%d9%88%d8%b3%d9%8a%d8%a9-%d8%b9%d9%84%d9%89-%d8%b2%d8%a7%d8%a8%d8%a7%d8%b1%d9%88%d8%ac%d9%8a%d8%a7?traffic_source=rss",
+   "time": "2026-12-12T05:03:21+00:00"
   },
   {
-   "cat": "papers",
-   "title": "الكتاب العظماء: 100 عام من العشب - 150 عامًا من هيسن",
-   "summary": "هناك ثلاثة أعياد ميلاد بارزة قادمة في عام 2027: كان عمر غونتر غراس ومارتن فالسر 100 عام، وهيرمان هيسه 150 عامًا. ماذا لديك لتقوله لنا اليوم؟",
-   "title_orig": "Große Schriftsteller: 100 Jahre Grass – 150 Jahre Hesse",
-   "source": "Zeit",
-   "url": "https://www.zeit.de/feuilleton/2026-12/grosse-schriftsteller-literatur-werke-buecherpodcast",
-   "time": "2026-12-12T05:00:27+00:00"
+   "cat": "lebanon",
+   "title": "الجزائري غيجيميس يواصل التألق بهدف وصناعة ماهرة في الدوري الإيطالي (فيديو)",
+   "summary": "يقدم الجزائري فارس غيجيميس مستوى مميزا للغاية ضمن الأداء المبهر الذي يقدمه فروزينوني هذا الموسم في الدوري الإيطالي.",
+   "title_orig": "الجزائري غيجيميس يواصل التألق بهدف وصناعة ماهرة في الدوري الإيطالي (فيديو)",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/sport/2026/12/12/%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1%d9%8a-%d8%ba%d9%8a%d8%ac%d9%8a%d9%85%d9%8a%d8%b3-%d9%8a%d9%88%d8%a7%d8%b5%d9%84-%d8%a7%d9%84%d8%aa%d8%a3%d9%84%d9%82-%d8%a8%d9%87%d8%af%d9%81?traffic_source=rss",
+   "time": "2026-12-12T04:54:33+00:00"
   },
   {
-   "cat": "papers",
-   "title": "حظر حزب البديل من أجل ألمانيا: المكافأة: ما يجلبه حظر الأحزاب حقًا",
-   "summary": "إن فرض حظر على حزب البديل من أجل ألمانيا سوف يكون أكبر حظر لحزب أوروبي منذ عام 1945. ولكن ما هو التأثير الذي قد يخلفه في الواقع؟ تظهر الأمثلة من التاريخ: التفاصيل مهمة.",
-   "title_orig": "AfD-Verbot: Bonus: Was Parteiverbote wirklich bringen",
-   "source": "Zeit",
-   "url": "https://www.zeit.de/politik/2026-12/afd-verbot-wirkung-geschichte-nachrichtenpodcast",
-   "time": "2026-12-12T05:00:06+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "مصاعد السفن Niederfinow: الوزارة: المساعدة في عمليات الزوار غير ممكنة",
-   "summary": "",
-   "title_orig": "Schiffshebewerke Niederfinow: Ministerium: Hilfe für Besucherbetrieb nicht möglich",
-   "source": "Zeit",
-   "url": "https://www.zeit.de/news/2026-12/12/ministerium-hilfe-fuer-besucherbetrieb-nicht-moeglich",
-   "time": "2026-12-12T05:00:05+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "الحيوانات وبداية العام: المطارات تصبح ملاذًا للكلاب في ليلة رأس السنة",
-   "summary": "",
-   "title_orig": "Tiere und der Jahreswechsel: Flughäfen werden für Hunde an Silvester zum Rückzugsort",
-   "source": "Zeit",
-   "url": "https://www.zeit.de/news/2026-12/12/flughaefen-werden-fuer-hunde-an-silvester-zum-rueckzugsort",
-   "time": "2026-12-12T05:00:04+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "خط السكة الحديد هامبورغ-برلين: يتأخر كل قطار ثان تقريبًا على خط هامبورغ-برلين الذي تم تجديده",
-   "summary": "وفي أكتوبر، وصلت 52.2% من قطارات المسافات الطويلة من هامبورغ إلى برلين في الوقت المحدد. بعد التجديد العام، تستمر القطارات في إضاعة الوقت على الطريق.",
-   "title_orig": "Bahnstrecke Hamburg–Berlin: Fast jeder zweite Zug auf sanierter Strecke Hamburg–Berlin zu spät",
-   "source": "Zeit",
-   "url": "https://www.zeit.de/mobilitaet/2026-12/bahnstrecke-hamburg-berlin-generalsanierung-puenktlichkeit-fernverkehr",
-   "time": "2026-12-12T04:48:48+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "فولوديمير زيلينسكي يدعو دونالد ترامب لزيارة أوكرانيا بعد إعلان وقف إطلاق النار",
-   "summary": "سيكون هناك وقف لإطلاق النار على ثلاثة أجزاء في الحرب الأوكرانية في مطلع العام. يود الرئيس فولوديمير زيلينسكي أن يقوم زميله الأمريكي بزيارة وطنه. وبهذه الطريقة، يستطيع دونالد ترامب أن يكتشف بنفسه ما يريده الأوكرانيون.",
-   "title_orig": "Wolodymyr Selenskyj lädt Donald Trump nach Waffenruhe-Verkündung in die Ukraine ein",
-   "source": "Spiegel",
-   "url": "https://www.spiegel.de/ausland/wolodymyr-selenskyj-laedt-donald-trump-nach-waffenruhe-verkuendung-in-die-ukraine-ein-a-ee678ee6-9841-4213-a4d2-b63cfc9e3bbf#ref=rss",
-   "time": "2026-12-12T04:42:00+00:00",
-   "more": 1
+   "cat": "lebanon",
+   "title": "إشادة بمهارته وتكريم رئاسي.. أوزبكستان تحتفي بأول بطل للعالم في الشطرنج",
+   "summary": "احتفاء أوزبكي على أعلى مستوى بتتويج جافوخير سينداروف ببطولة العالم للشطرنج الكلاسيكي بلا منازع، في أول إنجاز من نوعه بتاريخ البلاد.",
+   "title_orig": "إشادة بمهارته وتكريم رئاسي.. أوزبكستان تحتفي بأول بطل للعالم في الشطرنج",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/sport/2026/12/12/%d8%a5%d8%b4%d8%a7%d8%af%d8%a9-%d8%a8%d9%85%d9%87%d8%a7%d8%b1%d8%aa%d9%87-%d9%88%d8%aa%d9%83%d8%b1%d9%8a%d9%85-%d8%b1%d8%a6%d8%a7%d8%b3%d9%8a-%d8%a3%d9%88%d8%b2%d8%a8%d9%83%d8%b3%d8%aa%d8%a7%d9%86?traffic_source=rss",
+   "time": "2026-12-12T04:45:36+00:00"
   },
   {
    "cat": "germany",
-   "title": "\"كل ما يُجرم ويبرئ\" – وزير الداخلية يطلب وثائق من المكتب الاتحادي لحماية الدستور بشأن حزب البديل من أجل ألمانيا",
+   "title": "فولوديمير زيلينسكي يدعو دونالد ترامب لزيارة أوكرانيا بعد إعلان وقف إطلاق النار",
    "summary": "",
-   "title_orig": "„Alle be- und entlastenden Dinge“ – Innenminister fordert Verfassungsschutz-Unterlagen zur AfD an",
-   "source": "WELT",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOV1dYM0RjZURQdkZCeWs2bHJYNEY2X2RST0NJSmhvc0tDZmhVMHhhcHZySDVZS19CVFJnQmJQYllVMHVuaHFWdnhkbG5qdkV4VHBPUmZubGE4NzhnZWlXZFk5T0dwMmpqYlpRcHpRU1lSdFBRdWZtaFR2Z1VXM3FaNVlITkZXVW13bWhDQWFWcjZCRHl1dFQyNTFzMGdlVTVNbEFnWTBIVUZuX0QwcEZlUVlOMVphakJ6ZGR4Ti1vMFdpS003LWVjR0JxbEVBSjBkaTItODdoWV8yNk9QMnplNjgzS2d0SjFDWlFBTTFrSW5EVko1R0E?oc=5",
-   "time": "2026-12-12T04:39:00+00:00"
+   "title_orig": "Wolodymyr Selenskyj lädt Donald Trump nach Waffenruhe-Verkündung in die Ukraine ein",
+   "source": "Spiegel",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNN3Z0cFNyT25JcEE5aXA1SEtWMjhaUkF3WmROV0ZadFU1dFlqbUlnSXItUzhEUTlTTzRBMkdaQTM3dTZsUDlzUjBERlRJUnRIOVZkT3RTbURmZ29GRHpZTDZ0bHhEYVI4dWJBSkdRRVpPWkZVLVRIeFFURDgwdmVXQ0tNX3J4Z3VJNW9GSldLZnRQWW41MG5aTXcwZzNnVllzaHY5TXlrZ3oxNk9SdFlsS3lwalR6RGdJSzlEMW0weEZra0ZDVkw1aDVCS2x5TGZzRWR6ZFFEcURiYllMN1Q0by1Zc0xnczJaeWJr?oc=5",
+   "time": "2026-12-12T04:42:00+00:00"
   },
   {
-   "cat": "papers",
-   "title": "عيد الميلاد: عندما يشك الأطفال في سانتا كلوز - وكيف يمكن للوالدين أن يتفاعلوا",
-   "summary": "يكون المهرجان أجمل بكثير عندما يكون هناك أطفال ما زالوا يؤمنون بالسحر. غير صحيح؟ حتى يأتي اليوم الذي يبدأون فيه بالشك. كيف يتفاعل الآباء بحكمة.",
-   "title_orig": "Weihnachten: Wenn Kinder am Weihnachtsmann zweifeln – und wie Eltern reagieren können",
-   "source": "Spiegel",
-   "url": "https://www.spiegel.de/familie/weihnachten-wenn-kinder-am-weihnachtsmann-zweifeln-und-wie-eltern-reagieren-koennen-a-3a192d0c-9103-48c0-b460-18d63e996b70#ref=rss",
+   "cat": "lebanon",
+   "title": "جوشوا يهزم فيوري في \"معركة بريطانيا\" المخيبة للآمال",
+   "summary": "لم تأت مباراة جوشوا وفيوري في \"معركة بريطانيا\" والنزال المرتقب للجماهير كما انتظر المتابعون، حيث اضطر الحكم إلى تذكير اللاعبين بأن قطاعا واسعا من الجماهير يشاهدهما.",
+   "title_orig": "جوشوا يهزم فيوري في \"معركة بريطانيا\" المخيبة للآمال",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/sport/2026/12/12/%d8%ac%d9%88%d8%b4%d9%88%d8%a7-%d9%8a%d9%87%d8%b2%d9%85-%d9%81%d9%8a%d9%88%d8%b1%d9%8a-%d9%81%d9%8a-%d9%85%d8%b9%d8%b1%d9%83%d8%a9-%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a7?traffic_source=rss",
+   "time": "2026-12-12T04:36:30+00:00"
+  },
+  {
+   "cat": "security",
+   "title": "عمة خرافية ترتدي الزي الرسمي: ضابط شرطة فيدرالي يروي حكايات خرافية ويلهم أطفال الرعاية النهارية",
+   "summary": "",
+   "title_orig": "Märchentante in Uniform: Bundespolizistin erzählt Märchen und begeistert Kita-Kinder",
+   "source": "WDR",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOR0cyRmpKQldhMjhZRXhUeFBGMDJiZ2tlQk9NSHpOY3VnRVQxMFYzeUo5U2ZqbTFPRmZVa1ZrQVQzLS05SUxjZDFuR1JVY1p2WWlydXFGOFMwUGVKRmphekZUY2ZXRWVzLVpkWndLOXFVaHZkLWJpZF8xVTUtT0dyM1VvbmdFMnJYckstcHFmWTVPZGY0aHhCQVlQNFMyQ1V4SGZIckdGaHd6VnNqaTFiUkl4c1VsUQ?oc=5",
    "time": "2026-12-12T04:30:00+00:00"
   },
   {
-   "cat": "papers",
-   "title": "التعليم: كيف يمكن للوالدين تعزيز التسامح وفهم الديمقراطية لدى أطفالهم",
-   "summary": "ويحكم الآن متطرف يميني ولاية ساكسونيا-أنهالت. والآن هناك طلب متجدد لبدء الوقاية بسرعة ومع الصغار: في المدارس - ولكن أيضًا في المنزل. ولكن كيف من المفترض أن يعمل ذلك؟",
-   "title_orig": "Erziehung: Wie Eltern Toleranz und Demokratieverständnis bei ihren Kindern fördern können",
-   "source": "Spiegel",
-   "url": "https://www.spiegel.de/familie/erziehung-wie-eltern-toleranz-und-demokratieverstaendnis-bei-ihren-kindern-foerdern-koennen-a-2ab4b3e7-35a4-4609-8d54-296f8d7688d9#ref=rss",
-   "time": "2026-12-12T04:30:00+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "على الرغم من المليارات في أعمال التجديد: خط السكك الحديدية بين برلين وهامبورغ أقل من المتوسط في الوقت المحدد",
-   "summary": "يستمر التجديد الكامل في عدم تقديم أي راحة لطريق برلين-هامبورغ ICE. بعد الصعوبات الأولية، يتحسن الالتزام بالمواعيد. لكن على وزارة النقل أن تعترف بأن المعدل لا يزال أقل بكثير من المعدل الوطني.",
-   "title_orig": "Trotz Milliarden-Sanierung: Bahnverbindung Berlin-Hamburg unterdurchschnittlich pünktlich",
-   "source": "n-tv",
-   "url": "https://www.n-tv.de/wirtschaft/Bahnverbindung-Berlin-Hamburg-unterdurchschnittlich-puenktlich-id31638283.html",
-   "time": "2026-12-12T04:25:09+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "حكومة حزب البديل من أجل ألمانيا في ساكسونيا أنهالت: DGB تعلن مقاومة سياسات حزب البديل من أجل ألمانيا",
-   "summary": "تعمل حكومة حزب البديل من أجل ألمانيا في ماغديبورغ على تسريع خططها. ماذا ينتظر الموظفين والمواطنين؟ تريد ياسمين فهمي، رئيسة DGB، تقديم مساعدة مباشرة في التعليمات التي بها مشكلات.",
-   "title_orig": "AfD-Regierung in Sachsen-Anhalt: DGB kündigt Widerstand gegen AfD-Politik an",
-   "source": "Spiegel",
-   "url": "https://www.spiegel.de/politik/afd-regierung-in-sachsen-anhalt-dgb-kuendigt-widerstand-gegen-afd-politik-an-a-706e0368-3404-435e-bff3-400afbfea94f#ref=rss",
+   "cat": "lebanon",
+   "title": "هل ينضم إليهم أرنولد؟ 7 صفقات كبرى تحولت إلى كوابيس في ريال مدريد",
+   "summary": "من هازارد وكاكا إلى أوين ويوفيتش، نجوم انتقلوا إلى ريال مدريد في قمة تألقهم، لكن الإصابات والمنافسة وصعوبة التأقلم بددت طموحاتهم، فيما استعاد بعضهم بريقه بعد الرحيل.",
+   "title_orig": "هل ينضم إليهم أرنولد؟ 7 صفقات كبرى تحولت إلى كوابيس في ريال مدريد",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/sport/2026/12/12/%d8%ad%d9%84%d9%85-%d8%b1%d9%8a%d8%a7%d9%84-%d9%85%d8%af%d8%b1%d9%8a%d8%af-%d9%88%d8%ae%d9%8a%d8%a8%d8%a9-%d8%a7%d9%84%d9%86%d8%ac%d9%88%d9%85?traffic_source=rss",
    "time": "2026-12-12T04:24:00+00:00"
   },
   {
-   "cat": "papers",
-   "title": "يواجه تبغ الشيشة ارتفاعاً هائلاً في الأسعار",
-   "summary": "في البداية قامت الحكومة الفيدرالية بزيادة الضرائب على تبغ الشيشة، والآن هناك ضريبة من الاتحاد الأوروبي. سوف يرتفع السعر الآن بشكل كبير. وهذا يمكن أن يعزز الجريمة المنظمة، كما يحذر أحد ممثلي الصناعة.",
-   "title_orig": "Shisha-Tabak steht vor massivem Preisanstieg",
-   "source": "WELT",
-   "url": "https://www.welt.de/wirtschaft/article6b1cc5dc8324fcf23b741323/eu-steuer-shisha-tabak-steht-vor-massivem-preisanstieg.html",
-   "time": "2026-12-12T04:22:15+00:00"
+   "cat": "lebanon",
+   "title": "ترحيل نحو 1500 مهاجر من ماليزيا إلى ميانمار وسط مخاوف على سلامتهم",
+   "summary": "رحلت ماليزيا نحو 1500 مهاجر إلى ميانمار، في ثاني عملية من نوعها، وسط مخاوف أممية وحقوقية من تعرض العائدين للاضطهاد والتجنيد القسري، في حين لم يتضح ما إذا كان بينهم أفراد من الروهينغا المسلمين.",
+   "title_orig": "ترحيل نحو 1500 مهاجر من ماليزيا إلى ميانمار وسط مخاوف على سلامتهم",
+   "source": "الجزيرة",
+   "url": "https://www.aljazeera.net/news/2026/12/12/%d8%aa%d8%b1%d8%ad%d9%8a%d9%84-%d9%86%d8%ad%d9%88-1500-%d9%85%d9%87%d8%a7%d8%ac%d8%b1-%d9%85%d9%86-%d9%85%d8%a7%d9%84%d9%8a%d8%b2%d9%8a%d8%a7-%d8%a5%d9%84%d9%89?traffic_source=rss",
+   "time": "2026-12-12T04:22:58+00:00"
   },
   {
-   "cat": "papers",
-   "title": "\"لدينا نواب يقولون إن البوندستاغ الألماني هو محل عصير\"",
-   "summary": "يقول رئيس البوندستاغ كلوكنر إن انتخاب أولريش سيجموند رئيسًا للوزراء يتوافق مع إرادة الناخبين. وتنتقد احتجاجات بعض النواب.",
-   "title_orig": "„Wir haben Abgeordnete, die vom Deutschen Bundestag sagen, er sei ein Saftladen“",
-   "source": "WELT",
-   "url": "https://www.welt.de/politik/deutschland/plus6b1aa4c872a0119dd88e6cfa/julia-kloeckner-wir-haben-abgeordnete-die-vom-deutschen-bundestag-sagen-er-sei-ein-saftladen.html",
-   "time": "2026-12-12T04:08:30+00:00"
+   "cat": "lebanon",
+   "title": "مَن يطلق الصرخة الأولى؟.. هذه أبعاد لعبة حزب الله الخطرة في لبنان",
+   "summary": "",
+   "title_orig": "مَن يطلق الصرخة الأولى؟.. هذه أبعاد لعبة حزب الله الخطرة في لبنان",
+   "source": "الجزيرة نت",
+   "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxQRFB3b0IxdldPb1VQdTlGZWhySlozTGltbVNKMDY4OW9aN29rWVpCTjlKUkJZSFhyaFJFT245Vjk5by1ZcGlRTEcwc0Qyd2JoZEdzU3FHRUJ2WFlYc3JrdXBxc0p3NTNJVjJYdmFDUWJwWDFkQVpXLXgzdHdGRjYxQS1wZmpmU19uWXFPek1lc2c0dVZFdTNkWWlISl9kb3I2U201WkFYdkJsN0FPbHJKSHFLQlBsQ1dGRG5vdUF5NVRQRXhPVWdMOTNkRlFjWWk3bGVhOEtTTWsxdlJMVUY1SG1Keklwdm9JSklvUDdTeFRWamJmTHoyZmsxZXZ0bTlaUFp6SmhpbHIwV1J6R1ZjM3loWmFMRnlpVlZVbm1fY3VQTkZvQnVzVnczVkhDb29LR2FFWXNEWFhURmtfT3hYU210SE43cS1VdFE?oc=5",
+   "time": "2026-12-12T04:16:16+00:00"
   },
   {
    "cat": "germany",
@@ -162,8 +689,7 @@
    "title_orig": "Cyberangriff auf Fluggesellschaften Ryanair, Wizz Air und Jet2",
    "source": "Tagesschau",
    "url": "https://www.tagesschau.de/wirtschaft/unternehmen/ryanair-wizzair-cyberangriff-100.html",
-   "time": "2026-12-12T04:00:25+00:00",
-   "more": 2
+   "time": "2026-12-12T04:00:25+00:00"
   },
   {
    "cat": "germany",
@@ -173,16 +699,7 @@
    "source": "Tagesschau",
    "url": "https://www.tagesschau.de/ausland/amerika/usa-kein-shutdown-100.html",
    "time": "2026-12-12T03:46:39+00:00",
-   "more": 1
-  },
-  {
-   "cat": "papers",
-   "title": "قبل وقت قصير من نهاية الموعد النهائي - البرلمان الأمريكي يتجنب الإغلاق",
-   "summary": "كل ما هو مفقود هو توقيع ترامب وسيكون لدى الولايات المتحدة ميزانية مؤقتة. وربما منع هذا السلطات والوزارات من التوقف مرة أخرى - والفوضى الهائلة.",
-   "title_orig": "Kurz vor Ende der Frist – US-Parlament wendet Shutdown ab",
-   "source": "WELT",
-   "url": "https://www.welt.de/politik/ausland/article6b1cb8948324fcf23b7412b1/haushalt-beschlossen-kurz-vor-ende-der-frist-us-parlament-wendet-shutdown-ab.html",
-   "time": "2026-12-12T03:13:34+00:00"
+   "more": 2
   },
   {
    "cat": "security",
@@ -194,22 +711,13 @@
    "time": "2026-12-12T03:09:14+00:00"
   },
   {
-   "cat": "papers",
-   "title": "رد الفعل على الخلاف مع ترامب: كندا تخطط لإنشاء جهاز استخبارات أجنبي خاص بها",
-   "summary": "تسببت رغبات الرئيس الأمريكي وتهديداته تجاه كندا في حدوث حركة مضادة في أوتاوا. أعلن رئيس الوزراء كارني أنهم يريدون توسيع جهاز المخابرات الوطني خصيصًا للأنشطة الخارجية.",
-   "title_orig": "Reaktion auf Streit mit Trump: Kanada plant eigenen Auslandsgeheimdienst",
-   "source": "n-tv",
-   "url": "https://www.n-tv.de/politik/Kanada-plant-eigenen-Auslandsgeheimdienst-id31638211.html",
-   "time": "2026-12-12T03:04:15+00:00"
-  },
-  {
-   "cat": "tech",
-   "title": "Claude يكتشف مرشحًا لكوكب قزم جديد خلال 5 ساعات فقط",
+   "cat": "city",
+   "title": "تريد ألمانيا أن تكسر لعنة الترقية",
    "summary": "",
-   "title_orig": "Claude يكتشف مرشحًا لكوكب قزم جديد خلال 5 ساعات فقط",
-   "source": "اليوم السابع",
-   "url": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOLVNFYnhKUnpVQjUyWEVxakNRUWhyNGxEZm1NQTJwSjdHWFMxeXh4aGQ3U1BxU3ZITm5jNFd1bGJqaExIQ0lqY3drQjhnRUs5aUxWNEdXWV9adWZjU1pidWdwc3Y5SWctVDhBVGJ1UmZNWDBmYzIyTTNfdGV2YVdzYzhCaVVPdGFpLVJBVDlibzNYUENUY0p4TEoyaE95UXAtNGVEWXk1dDZmQkJNUTVjZW5QdlNEakRiN0drQ25aSGwxSURqbUFhdzhvVGs1b1k1Y3BobGpqUVQ2SjZFTGVQeXRuamZQa0F2aXFJVEhBVzBHTEZzMmV4V3U5enp3bElFQWpsMUFhRnBEZGFhTmJwWnk5aXhpVS1qMVp1cW9tSnFWTmk5UEc4QndjdUl4ZkZDNmR2ZVAySTJzOU9DUjh4VVd2Xy1YLUUtLXhjMEVRTnlJSWNzLTduVE5feU9ISEZyNmtmelRYR2xPSndpSndoa25kTmFlWm9NMGxXQlBFZ01Obm1ObnlOU9IBgwNBVV95cUxPTG52cUg3Z2FuSWdmeEswM252eFBpMEFKcGk2UHJCekhyNVRzc1lBSFpvMGlrbkVDWnV6YTRBWjlWazI0STNuc2NxekM4TVFEc3lnZkxkNDdoVUZJaGlPM1I0TEZNbDh6VElhZW1KdzR6VUdxSUhRMGlUOEtkZ2FPbXJzQ21VSUlPQmJYWFlOTVNmQlNhR0xJV3BER3hFZGZGUlZWU29BMm4zVUNoMkNuN3dnLXNWQ0d6U3NrZUdhM1Y4eW1sRnpUT0FvLXozVURBb1dqdTJUT3g4U0pmTlZRbW5HSGVfcGdhdm9NeE9aUm0tYkVwbFNFTnJCUTJBVE1NNHVXTE5USW8zNTNBSDF6T3JWWUdnODd3Qmc4TE1HMjBrMGV0Rmtua3pSM1BZQkxpd0RicmhUcldaVktRVFRoTllic2YyT3JpSkpWcFRGVldxRjJoQmEwNjh3QWFJc3lpT2daXzVJYVdvRnliXzNaUlNUTnpqUEhrX1VNdUExMDJDbHM?oc=5",
-   "time": "2026-12-12T03:02:34+00:00"
+   "title_orig": "Alemannia will den Aufsteiger-Fluch brechen",
+   "source": "Aachener Zeitung",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSTN0VXdWZVgyTjV2M2V1NWZRMXJyYTNiQ3h2QTZwWVRWOWVBbDFYSTFMUU5LQVh1TVFIVFpjaGdodnBRNmxFU2FNbmJ4MEJVTmdfb3FOYkh1OWNibXIySHItNXp5aS11MS13M3FLcm9EbzVzSTdjUHhtVzFCZk1vQ0NuU1Vmd2QxbE9fQWxfME02UWRRMXl3Vzl4N1B5YXAwV1Z5eGFzTjdnaG9wSGQtT3YweUExVzhNSmg0?oc=5",
+   "time": "2026-12-12T03:00:00+00:00"
   },
   {
    "cat": "city",
@@ -221,23 +729,13 @@
    "time": "2026-12-12T03:00:00+00:00"
   },
   {
-   "cat": "papers",
-   "title": "الولايات المتحدة الأمريكية: تمت الموافقة على الميزانية الانتقالية – وتم تجنب الإغلاق في الوقت الحالي",
-   "summary": "يُسمح للحكومة الأمريكية بمواصلة العمل: قبل وقت قصير من الموعد النهائي، صوت مجلس الشيوخ أيضًا لصالح ميزانية مؤقتة. لقد أصبح الآن الجمود الوشيك غير مطروح على الطاولة، وأصبح الإنفاق الأمريكي مضمونًا في الوقت الحالي.",
-   "title_orig": "USA: Übergangsbudget beschlossen – Shutdown vorerst abgewendet",
-   "source": "Spiegel",
-   "url": "https://www.spiegel.de/ausland/usa-uebergangsbudget-beschlossen-shutdown-vorerst-abgewendet-a-34e93145-b091-42d4-b7ad-4caee198ec69#ref=rss",
-   "time": "2026-12-12T02:52:00+00:00"
-  },
-  {
-   "cat": "tech",
-   "title": "الذكاء الاصطناعى «الطرف الثالث»",
+   "cat": "city",
+   "title": "تصبح الأمور مشدودة في الأعلى، لكن النقاط المهمة مهمة في الأسفل",
    "summary": "",
-   "title_orig": "الذكاء الاصطناعى «الطرف الثالث»",
-   "source": "المصري اليوم",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8yLUZTOHZiQ3RjNXBBZjQzZkNmMGNJazRNVlhIR2ZRckgwSjgyUGNnSjFmYzJudWVRdEwxTzFqQ29VaFdBTXYzMDk4OHBLMXRCVEtxTkhfZVRtSThiV3dJ?oc=5",
-   "time": "2026-12-12T02:45:00+00:00",
-   "more": 2
+   "title_orig": "Oben wird es eng, unten geht es um wichtige Punkte",
+   "source": "Aachener Zeitung",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcHpoU1daVEtKY2NJcmVUVFoyMlJoVmpxaUVsSDJOaXktb1hYWHo3ZW04eDF1ZjRuN0VZLW1KbVhNcUVZbEMwV0tLSVMtUDhzd09nWTRPbjkzejhwaEdFcUQtWEZBaW9DTi1NVVFqcnd4dlZ5anRPaDN0djJ3XzlMZDh3dXRVTjYzdThsZXdkNHlsSkt5VlJ3Njdsc2xWQzRFczRmak04V25wMzhsa2N1aTdQZG5BcmxoNWc?oc=5",
+   "time": "2026-12-12T03:00:00+00:00"
   },
   {
    "cat": "germany",
@@ -249,24 +747,6 @@
    "time": "2026-12-12T02:24:01+00:00"
   },
   {
-   "cat": "tech",
-   "title": "تعافي أسهم الذكاء الاصطناعي يدعم مكاسب \"وول ستريت\"",
-   "summary": "",
-   "title_orig": "تعافي أسهم الذكاء الاصطناعي يدعم مكاسب \"وول ستريت\"",
-   "source": "الشرق بلومبرغ",
-   "url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxQaHMwcXBpT0hoSVVzTU9hcE5rek5NdHJISGJTQTducGxVejJ2UENvcS1nS1RPZzVKM2FjNE9kWDhGMHl2UUZWdzhLN1V3ckh1SFhlYkNxTmJ4U2ZyVUlHa3NKSDh2UFJDc2hUOF9Eblg5T0lTcnVCSE43U3YzUzNaX09xbEw0bkRGMFdsWWFZWk1DZUVWbG4xT2ExUHRNbXpQWjVSYkxjT3lhdHNYdDUyOGFGT1lNaDdKMS0yczFFY3FUbDVhQWpVeDhMOWZtNVBFV0FtRlhJSk9wZU5FYldrT2pBa09Tb3hFc19kWmE4c0Fwcm1FT29PRG15R0pVdGFqNDFTd2FHdVNZTUw0SkNWOHRlV2ticVRnNUwwQ0NMTEVMdTExMElreGhUSEZVQ3Z6LWZJRldNU016SS1NNzhoSm5B?oc=5",
-   "time": "2026-12-12T02:06:40+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "فكرة ترامب أم بوتين؟: موسكو وكييف تدعمان وقف إطلاق النار في عيد الميلاد",
-   "summary": "ومن الممكن أن تكون الأسلحة صامتة على الخطوط الأمامية في أوكرانيا في عطلة رأس السنة الجديدة. كل من زيلينسكي وبوتين منفتحان على هذه الفكرة. الشيء الوحيد الذي لا يزال غير واضح هو من كان الاقتراح.",
-   "title_orig": "Trumps oder Putins Idee?: Moskau und Kiew unterstützen Weihnachts-Feuerpause",
-   "source": "n-tv",
-   "url": "https://www.n-tv.de/politik/Moskau-und-Kiew-unterstuetzen-Weihnachts-Feuerpause-id31638116.html",
-   "time": "2026-12-12T01:59:23+00:00"
-  },
-  {
    "cat": "city",
    "title": "عيد الميلاد المجنون في Cineplex Alsdorf",
    "summary": "",
@@ -274,7 +754,7 @@
    "source": "www.cineplex.de",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5QVEtrWTVTTXJNZjdPZmlndG41Y3JQTnFTSW0ta1dtekdldzVJQ1lkbERkZURGRFBydUtZcnFIaDU1N1pLamhZWHptYWQ3bkROelA1MEtLMl9Lelc4amx0LVM1a0NhSW45ckJleThtdGpTLUxNU3gyX3I2dw?oc=5",
    "time": "2026-12-12T01:58:23+00:00",
-   "more": 4
+   "more": 1
   },
   {
    "cat": "germany",
@@ -284,61 +764,6 @@
    "source": "Tagesschau",
    "url": "https://www.tagesschau.de/ausland/europa/niederlande-akw-deutschland-100.html",
    "time": "2026-12-12T01:54:01+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "هيئة: ناقلة تعرضت لضربة بمقذوف مجهول قرب مضيق هرمز",
-   "summary": "",
-   "title_orig": "هيئة: ناقلة تعرضت لضربة بمقذوف مجهول قرب مضيق هرمز",
-   "source": "القدس العربي",
-   "url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxONlBLSkxDTXdiR3ZRckxpaVRXQzZMSHBsU2Nwc1Q1UzAxWm04TUl1SzVTYUd2Z2NQYWhtMkhDM0ZEUjU0V1o4dnF4c1NOLVNqZ0JZU19iTTJpZWE5QjZyTjNEc2JVMnB1dlZUdi1rTFIxSEMwQkpodi1qVWhJcW56dmZvNlY0MHM1MVJlMXVzT0pQQWJTQ3lsOFRqa0ozNms4RlJrYzZqa2puaW16dzdQdm5KcHdfQWI0NDVWYkJwRDF1d3dtV05PZ0I5SXRsY3lWbGU2TkV6Y3Q4T3lpektvUHRnd0ROaGlmNlVsQ05MNHJXZWc0eGpDM0JNaXFSa2RnQlZqWk5QTVBBVVYwOFB0SGRicjJXYzVsbDR1RTBZZy1udmU3NE9taWZlVnVBZm9WX2xJNDd0YUN4YXZRUl9GN3dWbTRDSmc?oc=5",
-   "time": "2026-12-12T01:51:09+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "مودي في كندا.. زيارة لتعزيز الاقتصاد تثير استياء السيخ",
-   "summary": "تتصدر الأجندة الاقتصادية زيارة رئيس وزراء الهند ناريندرا مودي لكندا بحثا عن أسواق تؤمن لبلاده الطاقة والمعادن، بينما يسعى نظيره الكندي لتوثيق علاقات بلاده الخارجية بعد أزمة الرسوم الجمركية مع واشنطن.",
-   "title_orig": "مودي في كندا.. زيارة لتعزيز الاقتصاد تثير استياء السيخ",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/news/2026/12/12/%d9%85%d9%88%d8%af%d9%8a-%d9%81%d9%8a-%d9%83%d9%86%d8%af%d8%a7-%d8%b2%d9%8a%d8%a7%d8%b1%d8%a9-%d9%84%d8%aa%d8%b9%d8%b2%d9%8a%d8%b2-%d8%a7%d9%84%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af?traffic_source=rss",
-   "time": "2026-12-12T01:39:21+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "براءة في مرمى النيران.. أطفال السودان وقود حرب لم يختاروها",
-   "summary": "تضع العقوبات الأمريكية على السودان ملف تجنيد الأطفال تحت المجهر، وسط اتهامات متبادلة بين الجيش والدعم السريع، وتقارير حقوقية توثق اتساع الظاهرة وأسبابها وتداعياتها الإنسانية.",
-   "title_orig": "براءة في مرمى النيران.. أطفال السودان وقود حرب لم يختاروها",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/politics/2026/12/12/%d8%a8%d8%b1%d8%a7%d8%a1%d8%a9-%d9%81%d9%8a-%d9%85%d8%b1%d9%85%d9%89-%d8%a7%d9%84%d9%86%d9%8a%d8%b1%d8%a7%d9%86-%d8%a3%d8%b7%d9%81%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d9%88%d8%af%d8%a7%d9%86?traffic_source=rss",
-   "time": "2026-12-12T01:26:33+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "مَن يطلق الصرخة الأولى؟.. هذه أبعاد لعبة حزب الله الخطرة في لبنان",
-   "summary": "يحلل المقال المواجهة بين حزب الله والسلطة اللبنانية ودوافع لجوء الحزب إلى الشارع، مستشرفا ثلاثة سيناريوهات لمآلات الصراع، تتراوح بين كسب الوقت والانفجار الداخلي والوساطة الخارجية.",
-   "title_orig": "مَن يطلق الصرخة الأولى؟.. هذه أبعاد لعبة حزب الله الخطرة في لبنان",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/opinions/2026/12/12/%d9%85%d9%86-%d9%8a%d8%b7%d9%84%d9%82-%d8%a7%d9%84%d8%b5%d8%b1%d8%ae%d8%a9-%d8%a7%d9%84%d8%a3%d9%88%d9%84%d9%89-%d9%87%d8%b0%d9%87-%d9%87%d9%8a-%d8%a7%d9%84%d9%84%d8%b9%d8%a8%d8%a9?traffic_source=rss",
-   "time": "2026-12-12T01:16:16+00:00",
-   "more": 1
-  },
-  {
-   "cat": "papers",
-   "title": "هدايا للأطفال: ما يريده الأطفال الأثرياء في الولايات المتحدة لعيد الميلاد",
-   "summary": "ماذا تعطي للأطفال الذين لديهم كل شيء بالفعل؟ الجواب على هذا هو في بعض الأحيان مسألة عدة آلاف من الدولارات. جمعت مجلة نيويورك أمنيات عيد الميلاد من الأطفال في منطقة أبر إيست سايد الغنية.",
-   "title_orig": "Geschenke für Kinder: Was sich reiche US-Kids zu Weihnachten wünschen",
-   "source": "Spiegel",
-   "url": "https://www.spiegel.de/panorama/geschenke-fuer-kinder-was-sich-reiche-us-kids-zu-weihnachten-wuenschen-a-4defa9b2-2a53-4a8f-bebb-8d0f70ba1427#ref=rss",
-   "time": "2026-12-12T00:48:00+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "واشنطن تبيّت نوايا عسكرية لكوبا وتعرض المنفى على قادتها",
-   "summary": "صحف أمريكية تكشف عرضا أمريكيا لقادة النظام في كوبا من أجل خروج آمن لهم من الجزيرة، بينما تشير تسريبات إلى استعدادات لعمل عسكري وراء ذلك العرض.",
-   "title_orig": "واشنطن تبيّت نوايا عسكرية لكوبا وتعرض المنفى على قادتها",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/news/2026/12/12/%d8%b5%d8%ad%d9%81-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d8%b9%d8%b1%d8%b6-%d9%85%d9%85%d8%b1-%d8%a2%d9%85%d9%86-%d9%84%d9%82%d8%a7%d8%af%d8%a9-%d9%83%d9%88%d8%a8%d8%a7?traffic_source=rss",
-   "time": "2026-12-12T00:45:27+00:00"
   },
   {
    "cat": "city",
@@ -351,48 +776,12 @@
   },
   {
    "cat": "papers",
-   "title": "\"الاحتيال على الملصقات\" - يدافع أصحاب العمل الألمان عن أنفسهم ضد خطط الاتحاد الأوروبي",
-   "summary": "مراقبة قدرة الموظفين على التركيز والتعب؟ ويريد الاتحاد الأوروبي منع مثل هذه المراقبة الوثيقة وحماية الموظفين في عالم العمل الرقمي الجديد. ويخشى الاقتصاد الإفراط في التنظيم.",
-   "title_orig": "„Etikettenschwindel“ – Deutsche Arbeitgeber wehren sich gegen EU-Pläne",
-   "source": "WELT",
-   "url": "https://www.welt.de/wirtschaft/article6b1c09cc8324fcf23b74071d/arbeitnehmerschutz-etikettenschwindel-deutsche-arbeitgeber-wehren-sich-gegen-eu-plaene.html",
-   "time": "2026-12-12T00:31:51+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "ينتقد قطاع الأعمال سياسة الطاقة باللونين الأسود والأحمر باعتبارها خجولة للغاية",
-   "summary": "تمرر الحكومة الفيدرالية قوانين جديدة للطاقة وتخفض ضرائب الكهرباء. ومع ذلك، فإن هذا التخفيف لا يكفي للاقتصاد. وتحذر من ارتفاع أسعار الكهرباء والمزيد من البيروقراطية.",
-   "title_orig": "Wirtschaft kritisiert schwarz-rote Energiepolitik als zu zaghaft",
-   "source": "WELT",
-   "url": "https://www.welt.de/wirtschaft/article6b1c0b87c7eb3296e00ea94d/nach-wie-vor-fehlt-ein-klarer-kurswechsel-wirtschaft-kritisiert-schwarz-rote-energiepolitik-als-zu-zaghaft.html",
-   "time": "2026-12-12T00:31:30+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "\"عائلتان معا\" يحقق افتتاحية قياسية.. هل تنقذ الكوميديا صالات السينما التركية؟",
-   "summary": "حقق الجزء الثاني من الفيلم الكوميدي التركي \"عائلتان معا\" افتتاحية قياسية باستقطابه نحو 775 ألف مشاهد في أول عطلة نهاية أسبوع، متصدرا شباك التذاكر ومجددا الإقبال على الكوميديا المحلية",
-   "title_orig": "\"عائلتان معا\" يحقق افتتاحية قياسية.. هل تنقذ الكوميديا صالات السينما التركية؟",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/arts/2026/12/12/%d8%b9%d8%a7%d8%a6%d9%84%d8%aa%d8%a7%d9%86-%d9%85%d8%b9%d8%a7-%d9%8a%d8%ad%d9%82%d9%82-%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad%d9%8a%d8%a9-%d9%82%d9%8a%d8%a7%d8%b3%d9%8a%d8%a9-%d9%87%d9%84?traffic_source=rss",
-   "time": "2026-12-12T00:22:26+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "غزة وخطة ترمب في أول اتصال بين عبد العاطي ولابيد",
-   "summary": "أجرى وزيرا خارجية مصر وإسرائيل أول اتصال هاتفي بينهما بعد تسلُّم رئيس الحكومة الإسرائيلي الجديد غادي آيزنكوت منصبه رسميا.",
-   "title_orig": "غزة وخطة ترمب في أول اتصال بين عبد العاطي ولابيد",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/news/2026/12/12/%d8%ba%d8%b2%d8%a9-%d9%88%d8%ae%d8%b7%d8%a9-%d8%aa%d8%b1%d9%85%d8%a8-%d9%81%d9%8a-%d8%a3%d9%88%d9%84-%d8%a7%d8%aa%d8%b5%d8%a7%d9%84-%d8%a8%d9%8a%d9%86-%d8%b9%d8%a8%d8%af?traffic_source=rss",
-   "time": "2026-12-12T00:17:54+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "\"الكرة في ملعب الحزب الاشتراكي الديمقراطي\" - يقوم الاتحاد بحملة لإغاثة العائلات قبل عيد الميلاد",
-   "summary": "يقول زعيم المجموعة البرلمانية للاتحاد فراي إن الأسود والأحمر يمكن أن يستمرا في العمل معًا بنجاح. قبل العطلة، يرغب في اتخاذ قرار بشأن زيادة إعانة الطفل. ومع ذلك، فإن الائتلاف منقسم بشأن الإصلاحات.",
-   "title_orig": "„Ball liegt bei der SPD“ – Union wirbt für Entlastung von Familien noch vor Weihnachten",
-   "source": "WELT",
-   "url": "https://www.welt.de/politik/deutschland/article6b1c8f958324fcf23b7411fe/kindergeld-ball-liegt-bei-der-spdunion-wirbt-fuer-entlastung-von-familien-noch-vor-weihnachten.html",
-   "time": "2026-12-12T00:16:30+00:00"
+   "title": "ثلوج جديدة: ارتفاع خطر الانهيارات الجليدية في بافاريا والنمسا وسويسرا",
+   "summary": "وفي النمسا، أصيب ثلاثة أشخاص بانهيارات ثلجية لكنهم لم يصابوا بأذى. ينطبق رابع أعلى مستويات المخاطر الخمسة في جبال الألب في عطلة نهاية الأسبوع.",
+   "title_orig": "Neuschnee: Hohe Lawinengefahr in Bayern, Österreich und der Schweiz",
+   "source": "Süddeutsche",
+   "url": "https://www.sueddeutsche.de/panorama/skigebiete-risiko-schneebrett-lawine-lawinendienst-rettung-li.3595013",
+   "time": "2026-12-12T00:19:39+00:00"
   },
   {
    "cat": "city",
@@ -405,38 +794,11 @@
   },
   {
    "cat": "city",
-   "title": "تريد ألمانيا أن تكسر لعنة الترقية",
-   "summary": "",
-   "title_orig": "Alemannia will den Aufsteiger-Fluch brechen",
-   "source": "Aachener Zeitung",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSTN0VXdWZVgyTjV2M2V1NWZRMXJyYTNiQ3h2QTZwWVRWOWVBbDFYSTFMUU5LQVh1TVFIVFpjaGdodnBRNmxFU2FNbmJ4MEJVTmdfb3FOYkh1OWNibXIySHItNXp5aS11MS13M3FLcm9EbzVzSTdjUHhtVzFCZk1vQ0NuU1Vmd2QxbE9fQWxfME02UWRRMXl3Vzl4N1B5YXAwV1Z5eGFzTjdnaG9wSGQtT3YweUExVzhNSmg0?oc=5",
-   "time": "2026-12-12T00:02:39+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "اليمن | التحالف يعلن اعتراض صاروخين أطلقا على الرياض",
-   "summary": "",
-   "title_orig": "اليمن | التحالف يعلن اعتراض صاروخين أطلقا على الرياض",
-   "source": "العربي الجديد",
-   "url": "https://news.google.com/rss/articles/CBMirANBVV95cUxNX3JlZ3FycmlIMU1XTFdPdnlIUDBqTVhYX2hOaEwzRXF3Q3lhT2hLRi1VVXJEQ0owX0tmb0lJRlVxdGRNaVMtRDZYQmlKb2s3SXRRNmdVX0tYM0wwNFZLZ29TNE84cGhhUl91aFhNNjlCTFVoblJsdGVLRl9zOW9VdWZDUDM3bnVnNnVscVM5cHNtdnZMWXdNVl9nUk1KQkdNcGtieXpPSzJQQWtVeHdIM1pEc0F3QmFyckNLN2I5RU4zRkFYa2o5MHJpSDk2RlVFWVhtN0F3WGxmSXJLUnU1ZWwxR0xiY0RkSHdVZGRLb3FOb3gzMU81OUctUmRiZ1Q2cGl0TXBSTDhOSm41UEJIclYyRnFyMkVGeU5fRWFpVmczZ1Jha2NjOW9rWnB0b2o5RTY1dEM0S1VhbGtnTXVhN0lVUEZDY2JZYTlmbkxGemlrTVB1dHdsTzhYazI0V1J1RnYtb3BxY0N3b09CT2QyLVpFV0dRS0UzaWg0Z1ZPeWNQeEdLejRib1lpN2Z6ZE9BR3JzbE93akJnN1hGUWFaRkc1Yy1La002UF9QdtIBsgNBVV95cUxNV2tyVWlZeThNc3ZjcUxhOXFaQlEyei00SzhOQ2s5TWRXYU5Oa1lYcDNITDYwQUlpRjl0aTVfSEpuQjJndmFBWFh0YXJRanpVc1RRRDNfeVJQYTNVbE81aGNMV3RzUGwwcU51ZEIyZzRCdWJHV3d1aVhQRjhYRWNpS1VfRW8zNWNkYWFydm5LV1NvRWowa1NsQ2tZWndxcXo0eEhmS3R3NnIwNXVYOHQ1LTAxZ0E5NzQ4MlBaNnhNeXlEMHRyVjl2OXJOMlhVT3NiSWhEd2p3TDI5T2ZROHlSNE1FUzgxOWQ5NGVNdFJrRlZDYUdDejhlMUJXbldaMHBFd29ab1h4Q1k0aVprNkhMbkkwZ2RFb0xwMmRKTTNRaHlkMEMzTWlUMlcyTkFRYXBZZUNVT29SSm9zZEFsc0diVHBxT0dzbncwOVJWVGtBeEZvMmhYRHFsRGJDRHNueHgtajJKd0d5SWR1RTZlYmNKUzhJOVVEYXV1SHd0UThfR0pkLXpyRkJqNTVuTXhfdWVYRV9CaGxlVEROUlM5RWpTVW5OT0Y4U3UyMDd2WldIQkxxZw?oc=5",
-   "time": "2026-12-12T00:01:55+00:00"
-  },
-  {
-   "cat": "city",
    "title": "آخن تهز الجليد: كيف تثير كأس الجامعة الثامنة والثلاثين لهوكي الجليد RWTH آلاف المشجعين",
    "summary": "",
    "title_orig": "Aachen bringt das Eis zum Beben: Wie der 38. Eishockey-Uni-Cup der RWTH Tausende Fans elektrisiert",
    "source": "Aachener Zeitung",
    "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPYmNRN2RqY3dvNXk2VFpsQjVIQ1RTODBfZVE4b1RsZmhwX1JORUJYaS04dkZycnlQYlNMalBWYkNIUHNBUEpfcFJUdjc3R05lV25Ya3pXakNhZXRQREFIXzBYXzRCRFFvYlJHYUhCblR0NWY5QlN0NEI1VlNkV3NfMWcwQ3RTUkh0czVvcU0wenVyQlpQaDNtdUV3LWptcmlLNjFjcGdaOTlqRHg2aDlPanljMS01WnR2VmlXaENEM0IwQkY5T1g4cjlqcDdFYWhqSUdPLWJtd2RNblRyc0NJdG8xNEJrY1k1UUxNcWtMZld6eEVsWGd2VXZFYmFvRGRrT3Rj?oc=5",
-   "time": "2026-12-12T00:00:00+00:00"
-  },
-  {
-   "cat": "city",
-   "title": "الكثير من الإصابات والمواهب الشابة: المحاربون القدامى مطلوبون الآن في BTB Aachen",
-   "summary": "",
-   "title_orig": "Viele Verletzte und junge Talente: Beim BTB Aachen sind die Routiniers jetzt gefragt",
-   "source": "Aachener Zeitung",
-   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPczMzU28tQUg5RkJIc01GU2ExdGhveHVyQWMwNjZxd1ZVYmRnWEduWXhVMmswRnhzMkttQ0RBbVNLRWlCZTgtV3Uwa2llUHVFbloyNU9fbGZkS3lJSllVRkNTTnlacDlXYnRVVk9qOGF4SjdBQ0pib05tRl9CTHk3MmdxdGtGb2tKcVpFRDY4NVpiNkJ2R0RMd2tnYlpQM1JDOUJnUzlZT1JtRWwzeVpNZmRLdkpOOUc3ZFhycURPODgwUWppN0hzZE44QUZPQWhuX0dPSFdqZm42UjNzX1M4cS1NZmtjb1F5YXQ1NXpYdmU?oc=5",
    "time": "2026-12-12T00:00:00+00:00"
   },
   {
@@ -449,42 +811,6 @@
    "time": "2026-12-12T00:00:00+00:00"
   },
   {
-   "cat": "papers",
-   "title": "ارتدى المهاجم سترة عليها صليب معقوف: قتيل في هجوم على مسجد في ميلووكي",
-   "summary": "مهاجم يرتدي ملابس مموهة يطلق النار على أشخاص أمام مسجد في ولاية ويسكونسن الأمريكية. وعثرت الشرطة في وقت لاحق على سترة عليها رمز الصليب المعقوف. يقتل مطلق النار شخصًا ويطلق عليه الرصاص ثم يموت لاحقًا في المستشفى.",
-   "title_orig": "Angreifer trug Hakenkreuz-Weste: Ein Toter bei Angriff auf Moschee in Milwaukee",
-   "source": "n-tv",
-   "url": "https://www.n-tv.de/politik/Ein-Toter-bei-Angriff-auf-Moschee-in-Milwaukee-id31638069.html",
-   "time": "2026-12-11T23:57:37+00:00"
-  },
-  {
-   "cat": "tech",
-   "title": "مصر تضع ضوابط لاستخدام الذكاء الاصطناعي مع الأطفال.. وتلزم المنصات الرقمية بتقييم المخاطر وحماية البيانات",
-   "summary": "",
-   "title_orig": "مصر تضع ضوابط لاستخدام الذكاء الاصطناعي مع الأطفال.. وتلزم المنصات الرقمية بتقييم المخاطر وحماية البيانات",
-   "source": "جريدة المال",
-   "url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxOSWpIRFFNR0hKOThrazRYa25IQ20wTk5QSWhHQUZxWlRxX3ljZ0t5QmJRR2RwbWhOdzh2M0RSNUZqRXdWVnIyTWFxaFNRbXdHYWNRN2JwWnN3VUpOdnpNTG9yMFMySzluallnTXZKVWNWX2FVTXl5Z0duVWx6TC1MMHdXSHpodmVXYXVWU0FUMkpCRWlHdWxXSWpCRFFMOWF0aHhneFFFU3gtOEM3VWM3WlhvZnNMLWRoWXhKZklkWThUbllZZ3JZRG82N0c2amx0Um1vQWpUbFdLWllYdndCVk1OLWoxYnVFaDJUOGEwdVZMQ3FnbmRUWmYwX1dGRFdLNW5ySUZnd3dLY1FrdmdaRURxbDIyazNacF9weXJwNXV1am1aenhKX3RYdjk5R0xPSjdnd1p4R0lqQWZITHlsQ0taVFhwbnVDeUNETE11aVlOckt5X04zcHc4NS1HQWhsNnhjSXhRQkxJSW1JSEE?oc=5",
-   "time": "2026-12-11T22:38:13+00:00"
-  },
-  {
-   "cat": "germany",
-   "title": "الحرب ضد أوكرانيا: أوكرانيا تدعم وقف إطلاق النار مع روسيا خلال العام الجديد",
-   "summary": "",
-   "title_orig": "Krieg gegen die Ukraine: Ukraine unterstützt Feuerpausen mit Russland über den Jahreswechsel",
-   "source": "DIE ZEIT",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQX3dSQmNWZm5vZFlsY3FTVkQxUkU5STRYaHVKNzE0LTZHTDY2OUtjVFh6cmU5RjVHMElWNW5RVzF5VkJMOVRtR185WVowQTl2UkFzeVNJU01aSjBiekVvVUZQRVkyOGt6OXNZRVVQTVRwR3RMZG1BWEdWeFFBNTl2V1JYQk5UYUJsMm05dVJGVFVpN0h0eXQ0Mkt2VUhTNWh2NlJIM0tsQTNTa1NhUXN0R2RyX0QtNFlGQk0xTw?oc=5",
-   "time": "2026-12-11T22:31:52+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "وفاة \"عميدة البشرية\" إثيل كاترهام عن 117 عاما",
-   "summary": "توفيت البريطانية إيثيل كاترهام -وهي أكبر معمرة مسجلة في العالم- عن عمر 117 عاما أمس الخميس، وفق ما أوردته منظمات متخصصة.",
-   "title_orig": "وفاة \"عميدة البشرية\" إثيل كاترهام عن 117 عاما",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/news/2026/12/12/%d9%88%d9%81%d8%a7%d8%a9-%d8%b9%d9%85%d9%8a%d8%af%d8%a9-%d8%a7%d9%84%d8%a8%d8%b4%d8%b1%d9%8a%d8%a9-%d8%a5%d8%ab%d9%8a%d9%84-%d9%83%d8%a7%d8%aa%d8%b1%d9%87%d8%a7%d9%85-%d8%b9%d9%86-117?traffic_source=rss",
-   "time": "2026-12-11T22:29:34+00:00"
-  },
-  {
    "cat": "germany",
    "title": "سقوط قتلين في هجوم \"مستهدف\" على مسجد في ميلووكي الأمريكية",
    "summary": "ذكرت السلطات الأمريكية أن حادث إطلاق النار على المركز الإسلامي بمدينة ميلووكي الأمريكية، والذي أسفر عن مقتل شخصين، بينهما المشتبه به، كان \"هجوماً مستهدفا على ​المجتمع المسلم\" نفذه شاب يبلغ من العمر 19 عاماً.",
@@ -492,33 +818,6 @@
    "source": "DW عربية",
    "url": "https://www.dw.com/ar/سقوط-قتلين-في-هجوم-مستهدف-على-مسجد-في-ميلووكي-الأمريكية/a-80206047?maca=ara-rss-ar-all-1125-xml-mrss",
    "time": "2026-12-11T22:03:00+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "اتفاق عسكري غامض بين بريطانيا والصين.. ما قصته؟",
-   "summary": "التقارب البريطاني الصيني لم يعد مقتصرا على الاتصالات السياسية والاقتصادية، بل امتد إلى المجال العسكري، بعدما كشفت وزارة الدفاع الصينية إجراء حوار إستراتيجي مع مسؤولين عسكريين بريطانيين في بكين.",
-   "title_orig": "اتفاق عسكري غامض بين بريطانيا والصين.. ما قصته؟",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/politics/2026/12/12/%d8%a5%d9%86%d8%af%d8%a8%d9%86%d8%af%d9%86%d8%aa-%d8%a7%d9%84%d8%a7%d8%aa%d9%81%d8%a7%d9%82-%d8%a7%d9%84%d8%b9%d8%b3%d9%83%d8%b1%d9%8a-%d8%a7%d9%84%d8%ba%d8%a7%d9%85%d8%b6-%d8%a8%d9%8a%d9%86?traffic_source=rss",
-   "time": "2026-12-11T21:49:40+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "هل استعادت أوكرانيا زمام المبادرة في الحرب ضد روسيا؟",
-   "summary": "التفوق العسكري الأوكراني لا يضمن وحده إنهاء الحرب، ما دامت روسيا متمسكة بمطالب لا تتناسب مع نتائجها على الأرض، وبالتالي يتطلب التوصل إلى وقف لإطلاق النار دفع موسكو إلى الإقرار بأنها لن تنتصر في الحرب.",
-   "title_orig": "هل استعادت أوكرانيا زمام المبادرة في الحرب ضد روسيا؟",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/politics/2026/12/12/%d8%a3%d9%88%d9%83%d8%b1%d8%a7%d9%86%d9%8a%d8%a7-%d8%aa%d8%b3%d8%aa%d8%b9%d9%8a%d8%af-%d8%b2%d9%85%d8%a7%d9%85-%d8%a7%d9%84%d9%85%d8%a8%d8%a7%d8%af%d8%b1%d8%a9-%d9%87%d9%84-%d9%8a%d8%af%d9%81%d8%b9?traffic_source=rss",
-   "time": "2026-12-11T21:49:19+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "مخاطر الإغلاق تتراجع بأمريكا ومجلس الشيوخ يسابق عقارب الساعة",
-   "summary": "نجح مجلس الشيوخ في تبديد مخاطر الإغلاق الحكومي عبر تمرير قانون بأغلبية واسعة لكن الإقرار النهائي للقانون لم يُحسم بعد، إذ يتعين تنفيذ بعض الإجراءات قبل أن يصبح نافذا.",
-   "title_orig": "مخاطر الإغلاق تتراجع بأمريكا ومجلس الشيوخ يسابق عقارب الساعة",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/news/2026/12/12/%d9%85%d8%ae%d8%a7%d8%b7%d8%b1-%d8%a7%d9%84%d8%a5%d8%ba%d9%84%d8%a7%d9%82-%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d9%8a-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a?traffic_source=rss",
-   "time": "2026-12-11T21:49:14+00:00"
   },
   {
    "cat": "papers",
@@ -555,25 +854,6 @@
    "source": "Tagesschau",
    "url": "https://www.tagesschau.de/ausland/amerika/trump-putin-feuerpause-100.html",
    "time": "2026-12-11T21:31:20+00:00"
-  },
-  {
-   "cat": "germany",
-   "title": "\"#التفكير_الحديث\" يصبح \"التفكير الألماني\": حكومة ولاية ساكسونيا أنهالت تغير شعارها",
-   "summary": "",
-   "title_orig": "Aus \"#moderndenken\" wird \"Deutsch denken\": AfD-Landesregierung in Sachsen-Anhalt ändert Motto",
-   "source": "MDR.de",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNcmxySXBpOE05TlBRZlRNc3M5WkRuRWE0SWZveGVlY0tLaWtpSzlyUGlDVENMQ2JnSUFnVDlBcXJqRGhZUDdhU0RBdHMxMkhtNDNKX01TTzRURi1BYXBoUExvYTdxdmF1Wk9oNzd5NWhfTW05RDBCenowOVM1U1ZoeUhJNktxVW5NQTJJLS12a1RHc2NtaDM5ZTdyOEtZMFYzd2FpS3J0c0RNX3UycnpDWGg2ZFZiU2FsQ0hxbVotbVZNTE85UzFLd09JNVZkOG5xNmZWNHlyLUpPMldrSDNYNEtJRzIwc25s?oc=5",
-   "time": "2026-12-11T21:31:00+00:00"
-  },
-  {
-   "cat": "germany",
-   "title": "يهود المغرب \"فخورون\" بتولي آيزنكوت رئاسة حكومة إسرائيل",
-   "summary": "أعرب سيرج بيرديغو، أمين عام مجلس الطوائف اليهودية بالمغرب، عن \"فخر\" يهود المملكة بتولي غادي آيزنكوت، المنحدر من أصول مغربية، منصب رئاسة الحكومة الإسرائيلية. ووزير خارجية المغرب يهنئ نظيره الإسرائيلي بتشكيل الحكومة.",
-   "title_orig": "يهود المغرب \"فخورون\" بتولي آيزنكوت رئاسة حكومة إسرائيل",
-   "source": "DW عربية",
-   "url": "https://www.dw.com/ar/يهود-المغرب-فخورون-بتولي-آيزنكوت-رئاسة-حكومة-إسرائيل/live-80193029?maca=ara-rss-ar-all-1125-xml-mrss",
-   "time": "2026-12-11T21:28:00+00:00",
-   "more": 1
   },
   {
    "cat": "papers",
@@ -630,42 +910,6 @@
    "time": "2026-12-11T20:36:29+00:00"
   },
   {
-   "cat": "lebanon",
-   "title": "في أول يوم له رئيسا لوزراء إسرائيل... آيزنكوت يتعهد بتطوير الجيش ويجتمع مع نتانياهو",
-   "summary": "",
-   "title_orig": "في أول يوم له رئيسا لوزراء إسرائيل... آيزنكوت يتعهد بتطوير الجيش ويجتمع مع نتانياهو",
-   "source": "France 24",
-   "url": "https://news.google.com/rss/articles/CBMiqwRBVV95cUxOOG5KVFgxNG5VdzBBXzQzcEl2MUh3X3gwUm42d0tUZnJfMEJYSHp6b3RIc2VqN3ZTbWVjRW5Xa2hFLXF3SlV6RDVXa1VLSFRFUDZ6WlhaTnJScTkwa25nOHNBMkRuWHJuWGxaY2VEdnQyV0N3YzZPUXhVVUZDdnZ1LUdXU0E4WTRsQkRhTG9yQ2ZUVWE5MXFud2R2QXQ5aVZ6MFV4WjJDaTVXRkdSeEp2Z1BRV2RHQUZaUHRESDdZLUxOVVJBQ3VmUVFPSmZKV2plRk5XSW9teTdoMElYaXl4WTJzNGI0VXhpWHl3RnFZVzVUcm1TT2dOaWN5Rm91NkhOODk4bjlfTmUzdjVZUG4xSE1OZDFNREEtZ3NhallYWVJVQkJ1N0Q0cjVCU092VkRJaEl4ZDBINVN2ekV4WmFPQjdFdlRramNRalR4dGMxNHo2b0dUMHVNeEhRRHpHUFQ2bXZ6SHh0ak9mZjg4Zy1EM2FWbXhHVF9FT1pvWk5Ra0VDeDVnZm1xbFhxSmlELVFsejdzWlVxUlRrWHFNaHVpNzR1RWpHcWRQRUxoc0ZCaHdILWhzN3RrYzdzeS1QMjUyMDV0QWszRHhmNmZIUzBTVDVlWTJKU3hMZmsyVnZIYnQtbDQ3bUZWX0lYQWdUWGRZWWM5OEZzb2R4SXhaWlZ2eERpdi1TX1RmNGlKVFZ2a21ORnFIWGM4X2RfdXczMjI3S3hEZm5oWm9WYTQ?oc=5",
-   "time": "2026-12-11T20:31:43+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "الوظائف تختفي: ماذا بقي من صناعة السيارات الألمانية؟",
-   "summary": "ويتعين على ألمانيا أن تتعلم كيفية التعامل بشكل أفضل مع أزمة القرن في أكبر قطاع صناعي لديها. هناك أولى بوادر الأمل.",
-   "title_orig": "Arbeitsplätze verschwinden: Was bleibt übrig von der deutschen Autoindustrie?",
-   "source": "FAZ",
-   "url": "https://www.faz.net/aktuell/wirtschaft/unternehmen/was-bleibt-uebrig-von-der-deutschen-autoindustrie-201755400.html",
-   "time": "2026-12-11T20:29:54+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "كوشنر وويتكوف.. طفلان يصارعان طواحين الهواء في زمن الحرب",
-   "summary": "كوشنر الذي جعلته صلته العائلية بالرئيس وحدها أشبه بوزير الخارجية النمساوي مترنيخ، يفتقر بصورة واضحة إلى المؤهلات والخبرة اللازمتين للاضطلاع بمهمة التفاوض لإنهاء الحرب الروسية الأوكرانية.",
-   "title_orig": "كوشنر وويتكوف.. طفلان يصارعان طواحين الهواء في زمن الحرب",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/politics/2026/12/12/%d8%a7%d9%84%d8%b7%d9%81%d9%84-%d9%83%d9%88%d8%b4%d9%86%d8%b1-%d8%b9%d9%86%d8%af%d9%85%d8%a7-%d8%aa%d8%aa%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%af%d8%a8%d9%84%d9%88%d9%85%d8%a7%d8%b3%d9%8a%d8%a9?traffic_source=rss",
-   "time": "2026-12-11T20:16:49+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "غيث الطوالبة.. طبيب أردني يساهم في تقنية لتقليل مخاطر الشلل بعد جراحات الدماغ",
-   "summary": "ينحدر الطبيب غيث الطوابلة من مدينة إربد شمالي الأردن حيث بدأ مسيرته الدراسية، ثم انتقل لاحقا إلى دولة قطر لاستكمال تعليمه، ومنها إلى ألمانيا حيث شارك في تحقيق إنجازه العلمي.",
-   "title_orig": "غيث الطوالبة.. طبيب أردني يساهم في تقنية لتقليل مخاطر الشلل بعد جراحات الدماغ",
-   "source": "الجزيرة",
-   "url": "https://www.aljazeera.net/misc/2026/12/12/%d8%ba%d9%8a%d8%ab-%d8%a7%d9%84%d8%b7%d9%88%d8%a7%d9%84%d8%a8%d8%a9-%d8%b7%d8%a8%d9%8a%d8%a8-%d8%a3%d8%b1%d8%af%d9%86%d9%8a-%d9%8a%d8%b3%d9%87%d9%85-%d9%81%d9%8a-%d8%aa%d9%82%d9%86%d9%8a%d8%a9?traffic_source=rss",
-   "time": "2026-12-11T20:04:16+00:00"
-  },
-  {
    "cat": "papers",
    "title": "ساكسونيا-أنهالت: يواجه سيغموند الحياة الحكومية اليومية",
    "summary": "بعد لقائه مع رئيس الوزراء والمستشارة، عاد سياسي حزب البديل من أجل ألمانيا إلى ماغدبورغ. وهناك يتعين عليه توفير المال، وتأجيل الوعود الانتخابية، وإعادة هيكلة فريقه الحكومي.",
@@ -683,16 +927,6 @@
    "url": "https://news.google.com/rss/articles/CBMizANBVV95cUxQNlJPQ3cyOHFQamRnSEQwbl85MDdHNFZMbHJVQkFudGJMeTJsXzFucE1PbWpMN3ZFZ3RJbEZMbmhGdWctVFBGcjNGbmEwNGcxYmUtSG5wUGI4Z2xOUnJua01MR082SU9BSmk1d1VuS3BrMEY4SWJ5US1NMU9tckVtVlVBOUxHUTZ4eTZiVGF3OGd0MUNUQ2QwOGlXNXgyOW1hN2VOMnNWNlF3cVFMM003MF8yRjh5Um1kNU5zT2dwOVRYTUltSzZTVWNBS0stQng2bGZUdEVLSFd4MVFrd3k5d0FHSmFJYXczWVo2NmdRZFFtMEZxSWRBY2k1U3diUFFGOUNkc2hDVWU1dm1sZ1lWQWc2MlZacDQzeWo5bHFMYk51eHdyUVVRVWVpWk03WkRfdnI4enRIRXJ1WEVPT0s3M2l4d0U1OFNZSWIteVpZa0E1cHIza3JiQXhkek9Ha1lLckJwemhxalFKc0pIMTRZZkFFb0FOZWp4MzVBZ2Q2UjNKbW8yTlM3SEQ5LVRDU3RraV9xNTRydW5DbEdJT3JTWTBjU0R2dVlVbUFxMUNjR21NNUtTT2JWcG5FRFpKM1pZQVNuLVlJbVFmM0h4?oc=5",
    "time": "2026-12-11T19:57:14+00:00",
    "more": 5
-  },
-  {
-   "cat": "tech",
-   "title": "3 مسائل رياضية عجز الذكاء الاصطناعي عن حلها حتى الآن",
-   "summary": "",
-   "title_orig": "3 مسائل رياضية عجز الذكاء الاصطناعي عن حلها حتى الآن",
-   "source": "سكاي نيوز عربية",
-   "url": "https://news.google.com/rss/articles/CBMiiANBVV95cUxNSzB5Qm50eUxJUUtQWjRRNW5uZWlpem1uaVJoY25ZMnM3bEZtbm1lS2VoY1A0QUd1cWJxMWhMaTFHZUFpRW5YMnFzNnN5aUdBdG9KVUpUNmZmZUhNaUVYbUJUX3ozSms4QXF5S2R2aFY2WlR3SE04Vm1DYUk0MmVROElHa1AxcHN5aUtWTkpHMmpIbFRfN3RNUG9pRkVPRmJXLWQ4Y29VOU51RXRzV24ySVUzbWtkZTBkUm9iY2g5RlFmc0hOQnBCR3Y3cDBHMDc4bXpPbmQzLTBYcjNyQUI0Ujd1UkcwUnZoYXlCejh6dXV4N0h4YmFDSzREWEttczIwWU50em15amV3SjVQdUxNcnVpc2gxSkotRXVfOW42YWg5VzNvODhxQlUycHEyTmlHZWxMN1dsQnJ4NHFDSjZTOEM5NjBvc3k5WHFiTzNlMTV4T3NqckVHNnVlQkExVmV6SWl5UXpqMUl3V1FoTTAzVVJLWWo0a3B6RlVUUkgxaS1UNnMyM2RMY9IBjgNBVV95cUxPSjlxYjltbW4wdW9tLVlHOWt6b0ZRSnRDNER2T1ZNemhVb0o2U0ljZkUxOXZhd2JEdnZ3RFdKbkI1QkxyNHlNRHhETS11ZE1UQzdXUktEYXE5bWwtTG9na0RVZ1prb1ZWak5WR1VmYk83bFZadHV0M1B6R2hsV1QwVzdKZktETHlXN1JHUDBta1hESTBUdmg0bFhJSFI0TzhBaVNVX09aSFd0N3BaMzBzRklkNDB3UEtoanRrZjJZb0RuamJMbHIwUlJnVWZLN2VRZlRPVXMxU01reUNtbFBicS1oVGN2bHAxSDRYZ1ZRc2podFVYLWl2QkZrcGwyNWR2ak1LenFaYUUxWXdKU2N0c1dyOElaMUZSbHBRSVR0RmV2Rzg2dzNXdy1FVkhDMF9ubDlOeGpHd2ttQm5pbkNMT01Wam52ZEEyVDlQcjlxSXp1dUw0Mmh2RGFpdjRybTA3dmk4NDJUa3B6NzltNU1laTBuX2V5VG1HUVl0N2NrZ3BnY1h2WmcxdjhhbjQzdw?oc=5",
-   "time": "2026-12-11T19:44:15+00:00",
-   "more": 1
   },
   {
    "cat": "germany",
@@ -731,24 +965,6 @@
    "time": "2026-12-11T19:21:37+00:00"
   },
   {
-   "cat": "germany",
-   "title": "كوزير دولة في ولاية ساكسونيا-أنهالت، هذا هو الراتب الذي يكسبه مايك مورينج الآن",
-   "summary": "",
-   "title_orig": "Als Staatssekretär in Sachsen-Anhalt – so viel verdient Mike Mohring jetzt",
-   "source": "Berliner Morgenpost",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOVF4WmNoYzA0UU9jNHdfUmstZDF3UjQzbW5Fa0RtemFZNWtnWnRoaW9EbERBV1J2b1MyU0lSU0MwUnA5VFBRbTRJX01qbFczWW1ELVpwOUFfenE2ZXplQk9xMjMwS1FQS2dYQTNpN2piMmpOWmVzZG8xOHdLeGlEVEd0UG1uV0w3SXZpREoxbW9ENXpUNFlQRlVxZzJQVXh5RGlOb2VvRjhTVUdjemJ4LUwtMFNGeFc4eWR6NzJwd0l4cngwczYxeQ?oc=5",
-   "time": "2026-12-11T19:18:44+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "تاجيسشاو 8:00 مساءً",
-   "summary": "زعيم الحزب الاشتراكي الديمقراطي كلينغبيل لن يترشح لقيادة الحزب مرة أخرى، البوندستاغ يوافق على المرحلة الأولى من إصلاح الرعاية التمريضية، البوندستاغ يقرر تحديد سقف لأسعار الوقود، رئيس الوزراء الإسرائيلي الجديد آيزنكوت يعلن عن تغيير جوهري في السياسة، الرئيس الأمريكي ترامب يوافق على وقف إطلاق النار مرتين مع روسيا في الحرب ضد أوكرانيا، قتلى وجرحى في الهجمات الروسية على أوكرانيا، الحكومة",
-   "title_orig": "tagesschau 20:00 Uhr",
-   "source": "Tagesschau",
-   "url": "https://www.tagesschau.de/tagesschau_20_uhr/video-1699846.html",
-   "time": "2026-12-11T19:17:54+00:00"
-  },
-  {
    "cat": "lebanon",
    "title": "مناصرو حزب الله يجددون قطع الطرق في بيروت",
    "summary": "",
@@ -785,40 +1001,14 @@
    "time": "2026-12-11T18:55:34+00:00"
   },
   {
-   "cat": "papers",
-   "title": "بطولة العالم للشطرنج: \"وجد المنافس الحركة الوحيدة التي من شأنها أن تبقيه في اللعبة\"",
-   "summary": "في المباراة الثالثة عشرة لكأس العالم، \"كان على جافوخير سينداروف أن يقاتل من أجل حياته\" - ولكن في اللحظات الحاسمة يتصرف بدقة عالمية. كيف جعل الأوزبكي انتصاره مثاليا.",
-   "title_orig": "Schach-WM: „Der Herausforderer fand den einzigen Zug, mit dem er im Spiel bleibt“",
-   "source": "Süddeutsche",
-   "url": "https://www.sueddeutsche.de/sport/schach-wm-sindarov-weltmeister-analyse-li.3594801",
-   "time": "2026-12-11T18:54:15+00:00"
-  },
-  {
-   "cat": "germany",
-   "title": "\"السؤال الأكثر شيوعاً: متى تنتهي الحرب في أوكرانيا؟\" كيف يتوعد بوتين شعبه بحرب لا نهاية لها في الحوار المدني",
-   "summary": "",
-   "title_orig": "„Die häufigste Frage: Wann endet der Krieg in der Ukraine?“ Wie Putin sein Volk beim Bürgerdialog auf einen Endloskrieg einschwört",
-   "source": "Tagesspiegel",
-   "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQeTdDWFNIRmJTUXhOOUQ0NEJya1NfSGJyVzY3OW5vaHpFUTVXZ0JhVGozUkhyd1NQdDM0SVc1UDBxcXdFMEt5RUhrLU1tY2lGTUo5clBWbnRPbVZIejlQVE1nbk5hc2J3SGszZEZ4eWkzbFhKMzVYbTNKQjh2OEF6SkNpMlZSck96VzFmdjdoRzJRSDAyUnRBSnRHRFVPVndOWnFXNTRFME0xYXI4YUhCRXpfTl9sU1ZLSmtCVmNmUmhKbGRtRkx0ZjRnRTB4TkVYUUJoMldZNzIzNUREQzF3c2FXWnhoODZGZE81OEhsdGZtTG5TZWdGTl9nQkRudEJxN0k1LTZ6NGNqRnExTzhpRzF3?oc=5",
-   "time": "2026-12-11T18:52:00+00:00"
-  },
-  {
    "cat": "germany",
    "title": "سيتم منع الفرق الروسية من المشاركة في المسابقات الرياضية في الاتحاد الأوروبي",
    "summary": "وتؤثر العقوبات الجديدة التي فرضها الاتحاد الأوروبي على روسيا الآن على الرياضة أيضًا. لن يُسمح للفرق الروسية بالمنافسة في المسابقات في الاتحاد الأوروبي في المستقبل. يجب أن تكون هناك استثناءات للرياضيين الأفراد.",
    "title_orig": "Russische Teams werden von Sportwettbewerben in EU verbannt",
    "source": "Tagesschau",
    "url": "https://www.tagesschau.de/ausland/europa/russland-sportler-eu-sanktionen-100.html",
-   "time": "2026-12-11T18:47:14+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "رئاسة الحزب الاشتراكي الديمقراطي: المسار العملي الذي اتبعه كلينجبيل فشل",
-   "summary": "لن يبقى لارس كلينجبيل رئيسًا للحزب الاشتراكي الديمقراطي. لقد أراد إعادة تنظيم الحزب، لكن الحزب لم يكن يريد ذلك. ومن المرجح أن يكشف خليفته الكثير عن المسار المستقبلي.",
-   "title_orig": "SPD-Vorsitz: Klingbeils pragmatischer Kurs ist gescheitert",
-   "source": "FAZ",
-   "url": "https://www.faz.net/aktuell/politik/inland/lars-klingbeil-gibt-spd-vorsitz-ab-sein-pragmatischer-kurs-ist-gescheitert-201768623.html",
-   "time": "2026-12-11T18:46:59+00:00"
+   "time": "2026-12-11T18:47:14+00:00",
+   "more": 1
   },
   {
    "cat": "germany",
@@ -827,17 +1017,7 @@
    "title_orig": "Klingbeil kandidiert nicht wieder als SPD-Chef",
    "source": "tagesschau.de",
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8wcHd4SW1UcEdPUE9pZnN0cmNYM2N5eHlzZzZoVVRrSE9UQzh0YUgzSWtCa21QZ1BHdVZUblR1dXpkaTVvSlNSZ1RzaUFxSERHTTNGNzRCTVpwTnQ0WWdxQVFBWUEzdk5RZlZrY0ZxYUE?oc=5",
-   "time": "2026-12-11T18:45:00+00:00",
-   "more": 1
-  },
-  {
-   "cat": "papers",
-   "title": "مدونة إخبارية عن ولاية ساكسونيا أنهالت: وزير الدولة في حكومة سيغموند لا يتولى منصبه",
-   "summary": "لن يتم تعيين فلورا هونر زو ألتنسشيلديش في منصب وزيرة الدولة للزراعة. وأشار سيجموند إلى مشاركة الشركات الخاصة باعتبارها السبب. وأعلن في الوقت نفسه أنه سيحتفظ بمنصب وزير الدولة.",
-   "title_orig": "Newsblog zu Sachsen-Anhalt: Staatssekretärin in Siegmunds Regierung tritt Amt nicht an",
-   "source": "Süddeutsche",
-   "url": "https://www.sueddeutsche.de/politik/sachsen-anhalt-wahl-2026-live-news-staatssekretaerin-absage-einsparung-li.3591920",
-   "time": "2026-12-11T18:36:23+00:00"
+   "time": "2026-12-11T18:45:00+00:00"
   },
   {
    "cat": "papers",
@@ -847,15 +1027,6 @@
    "source": "n-tv",
    "url": "https://www.n-tv.de/politik/US-Demokraten-suchen-Praesidentschaftskandidaten-Ocasio-Cortez-schiesst-linkem-Parteifluegel-mit-Konfettikanone-ins-Gesicht-id31636492.html",
    "time": "2026-12-11T18:35:50+00:00"
-  },
-  {
-   "cat": "tech",
-   "title": "تركيا تتيح نموذج الذكاء الاصطناعي المحلي \"بيلغه\" للاستخدام العام",
-   "summary": "",
-   "title_orig": "تركيا تتيح نموذج الذكاء الاصطناعي المحلي \"بيلغه\" للاستخدام العام",
-   "source": "TRT عربي",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE0xUXdGbWtQYi1KWUxmTWllcGh6b18wMmtQN3p4bU9ycF9SVVRrM0JoMVN3ZlEyOHFNanRocFRDZVFmM1lPX3lyc0VKdWZkS3Blcm1rSFFGS3c?oc=5",
-   "time": "2026-12-11T18:11:38+00:00"
   },
   {
    "cat": "germany",
@@ -875,24 +1046,6 @@
    "source": "t3n",
    "url": "https://t3n.de/news/google-ki-detektor-synthid-update-1778369/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "time": "2026-12-11T18:00:56+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "ساكسونيا-أنهالت: \"من الصواب أن نكون قدوة\"",
-   "summary": "أول إجراء رسمي لوزير مالية ولاية ساكسونيا أنهالت هو فرض تجميد الميزانية. واعتبر ديوان المحاسبة الحكومي أن هذا أمر ملح في الصيف.",
-   "title_orig": "Sachsen-Anhalt: „Es ist richtig, ein Zeichen zu setzen“",
-   "source": "FAZ",
-   "url": "https://www.faz.net/aktuell/wirtschaft/afd-regiert-sachsen-anhalt-neuer-finanzminister-peter-kurth-verhaengt-haushaltssperre-und-nennt-ausnahmen-201766244.html",
-   "time": "2026-12-11T17:58:42+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "عواقب إفلاس شركة REvo: في هذا الفندق ذو الأربع نجوم، يرتدي الموظفون شبشبًا",
-   "summary": "لقد كان فندق Dorint Hotel في Augsburg مكانًا موثوقًا به للمسافرين لسنوات. وبعد استحواذ شركة بريزم الهندية على الشركة، لم يبق سوى القليل. زيارة أخيرة.",
-   "title_orig": "Folgen der REvo-Pleite: In diesem Vier-Sterne-Hotel tragen die Mitarbeiter Badelatschen",
-   "source": "FAZ",
-   "url": "https://www.faz.net/aktuell/reise/entlassungen-nach-revo-pleite-verkommen-hotels-zu-absteigen-201759044.html",
-   "time": "2026-12-11T17:53:28+00:00"
   },
   {
    "cat": "tech",
@@ -931,15 +1084,6 @@
    "time": "2026-12-11T17:29:41+00:00"
   },
   {
-   "cat": "papers",
-   "title": "F.A.Z. بودكاست لألمانيا: F.A.Z. الناشر كوهلر: \"من الواضح أن جدار الحماية فشل\"",
-   "summary": "بعد انتخاب أولريش سيغموند كأول رئيس وزراء لحزب البديل من أجل ألمانيا، يواجه الاتحاد بشكل خاص سؤالا جوهريا. حول الخطوط الحمراء كبديل للجدار الناري ومسألة إلى أي مدى سيستمر الترسيم.",
-   "title_orig": "F.A.Z. Podcast für Deutschland: F.A.Z.-Herausgeber Kohler: „Mit Händen zu greifen, dass die Brandmauer gescheitert ist“",
-   "source": "FAZ",
-   "url": "https://www.faz.net/podcasts/f-a-z-podcast-fuer-deutschland/f-a-z-herausgeber-kohler-mit-haenden-zu-greifen-dass-die-brandmauer-gescheitert-ist-201766271.html",
-   "time": "2026-12-11T17:27:39+00:00"
-  },
-  {
    "cat": "tech",
    "title": "إعلان: ماكينة صنع القهوة الأوتوماتيكية بالكامل De'Longhi Magnifica S معروضة على أمازون بسعر أرخص بحوالي 190 يورو",
    "summary": "قبل وقت قصير من عيد الميلاد، تتوفر ماكينة القهوة الأوتوماتيكية بالكامل De'Longhi Magnifica S الشهيرة على أمازون لفترة محدودة بأفضل سعر لهذا العام. (الأجهزة المنزلية، أمازون)",
@@ -956,33 +1100,6 @@
    "source": "Golem",
    "url": "https://www.golem.de/news/anzeige-beliebtes-universal-akku-ladegeraet-jetzt-fuer-unter-23-euro-bei-amazon-2612-216297.html",
    "time": "2026-12-11T17:15:02+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "مدونة ألمانيا المباشرة: طلب وزير داخلية سيغموند ملفات حزب البديل من أجل ألمانيا من مكتب حماية الدستور",
-   "summary": "ماتياس بوتنر: يجب أن تصل الملفات بحلول يوم الخميس +++ حكومة حزب البديل من أجل ألمانيا تعلن عن استثناءات من تجميد الميزانية +++ كلينغبيل يتخلى عن قيادة الحزب الاشتراكي الديمقراطي +++ جميع التطورات في المدونة المباشرة",
-   "title_orig": "Deutschland Liveblog: Siegmunds Innenminister hat AfD-Akten des Verfassungsschutzes angefordert",
-   "source": "FAZ",
-   "url": "https://www.faz.net/aktuell/politik/inland/liveblog-politik-deutschland-siegmunds-innenminister-hat-afd-akten-des-verfassungsschutzes-angefordert-faz-110093143.html",
-   "time": "2026-12-11T17:13:43+00:00"
-  },
-  {
-   "cat": "germany",
-   "title": "تقرير السوق: هل انتهت طفرة الذكاء الاصطناعي؟",
-   "summary": "تنتشر حاليًا المخاوف بشأن أسعار الفائدة والمخاوف بشأن استمرار طفرة الذكاء الاصطناعي في الولايات المتحدة عبر المحيط الأطلسي. لم يتمكن مؤشر DAX من الهروب من هذا. وأنهى الأسبوع بخسائر.",
-   "title_orig": "Marktbericht: Ist der KI-Boom zu Ende?",
-   "source": "Tagesschau",
-   "url": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-geldanlage-fed-inflation-100.html",
-   "time": "2026-12-11T17:12:44+00:00"
-  },
-  {
-   "cat": "lebanon",
-   "title": "احتجاجات حزب الله تتوسع.. ومصدر أمني يتحدث عن \"استدراج\"",
-   "summary": "",
-   "title_orig": "احتجاجات حزب الله تتوسع.. ومصدر أمني يتحدث عن \"استدراج\"",
-   "source": "الحرة",
-   "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE1scnhYa0JUZW5Gc1ZNQjBnc0wtZjNPSWFtZ0F0RU9rQnNCSVVtSjdWTDlsZkhhdUpac3NtTkFB?oc=5",
-   "time": "2026-12-11T17:11:41+00:00"
   },
   {
    "cat": "tech",
@@ -1004,40 +1121,14 @@
    "more": 1
   },
   {
-   "cat": "germany",
-   "title": "كونرت: \"لم أعد أؤمن بالعامل السحري لتغيير الموظفين\"",
-   "summary": "ولا يفترض كونرت، الأمين العام السابق للحزب الاشتراكي الديمقراطي، أن تغيير الموظفين في حزبه وحده سيؤدي إلى أي شيء. وبدلا من ذلك، عليك أن تتعلم كيفية الوصول إلى الناس بشكل مختلف - من خلال العواطف. تماما كما يفعل حزب البديل من أجل ألمانيا.",
-   "title_orig": "Kühnert: \"Glaube nicht mehr an Zauberfaktor des Personalwechsels\"",
-   "source": "Tagesschau",
-   "url": "https://www.tagesschau.de/inland/spd-kuehnert-interview-100.html",
-   "time": "2026-12-11T16:43:48+00:00"
-  },
-  {
-   "cat": "germany",
-   "title": "تغيير الحكومة في إسرائيل: لهجة مختلفة، لكن لا تغيير حتى الآن",
-   "summary": "حل غادي آيزنكوت محل بنيامين نتنياهو في منصب رئيس وزراء إسرائيل. رئيس الأركان السابق يعد بالمصالحة، ولكن ليس بتغيير كامل للمسار. ماذا يمكن أن يتوقع الناس؟ بقلم ج. سيجادور.",
-   "title_orig": "Regierungswechsel in Israel: Ein anderer Ton, aber noch keine Wende",
-   "source": "Tagesschau",
-   "url": "https://www.tagesschau.de/ausland/europa/israel-regierungsbildung-analyse-100.html",
-   "time": "2026-12-11T16:43:06+00:00"
-  },
-  {
-   "cat": "germany",
-   "title": "تجري الشرطة تحقيقًا بعد معلومات حول هجوم مخطط له على سوق عيد الميلاد في كولونيا",
-   "summary": "وبعد معلومات من الدوائر الأمنية، قامت الشرطة باعتقال رجل. ويقال إنه شارك في التخطيط لهجوم على سوق عيد الميلاد في كولونيا، وأن له صلات بتنظيم \"الدولة الإسلامية\".",
-   "title_orig": "Polizei ermittelt nach Hinweisen auf geplanten Weihnachtsmarkt-Anschlag in Köln",
-   "source": "Tagesschau",
-   "url": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/weihnachtsmarkt-koeln-verhaftung-anschlagsplanung-100.html",
-   "time": "2026-12-11T16:40:00+00:00"
-  },
-  {
    "cat": "tech",
    "title": "Android Auto: تطلق Google نظام Android Auto الجديد للمركبات الأولى",
    "summary": "جوجل توزع التصميم الجديد لنظام Android Auto. حتى الآن يظهر فقط في بعض الإصدارات التجريبية. (جوجل، أنظمة التشغيل)",
    "title_orig": "Android Auto: Google schaltet neues Android Auto für erste Fahrzeuge frei",
    "source": "Golem",
    "url": "https://www.golem.de/news/android-auto-google-schaltet-neues-android-auto-fuer-erste-fahrzeuge-frei-2612-216304.html",
-   "time": "2026-12-11T16:36:01+00:00"
+   "time": "2026-12-11T16:36:01+00:00",
+   "more": 1
   },
   {
    "cat": "community",
@@ -1046,7 +1137,8 @@
    "title_orig": "إحصائيات Noah Engelbreth: الأهداف والتمريرات الحاسمة والمشاركات حسب الموسم | All Football",
    "source": "懂球帝",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1xYkpiRnM1UXZCbUZ4dzl0YnlfOGNMdUlENnVtdzhvaGpFRlpUSEJTeC1zdWpTTzJHY05INHdmLUFRNzNBbkxQVVU3SmFnRS1wRU5wYg?oc=5",
-   "time": "2026-12-11T16:33:37+00:00"
+   "time": "2026-12-11T16:33:37+00:00",
+   "more": 1
   },
   {
    "cat": "papers",
@@ -1056,15 +1148,6 @@
    "source": "n-tv",
    "url": "https://www.n-tv.de/wirtschaft/Was-passiert-wenn-das-Gas-nicht-mehr-fuer-alle-reicht-id31636956.html",
    "time": "2026-12-11T16:20:59+00:00"
-  },
-  {
-   "cat": "papers",
-   "title": "الصورة التاريخية: المسؤولون، أقصى اليمين",
-   "summary": "سياسي حزب البديل من أجل ألمانيا أولريش سيجموند هو أول رئيس وزراء لحزب يميني متطرف في الجمهورية الفيدرالية. ولكن يمكن للمرء أن يجادل حول ما إذا كان هو حقا أول متطرف يميني يتولى هذا المنصب.",
-   "title_orig": "Geschichtsbild: Amtsträger, ganz weit rechts",
-   "source": "Süddeutsche",
-   "url": "https://www.sueddeutsche.de/meinung/geschichtsbild-filbinger-siegmund-cdu-nationalsozialismus-li.3594009",
-   "time": "2026-12-11T16:19:13+00:00"
   },
   {
    "cat": "tech",
@@ -1095,30 +1178,12 @@
   },
   {
    "cat": "tech",
-   "title": "Lambda 51°: تريد شركة فولكس فاجن تطوير شرائح مخصصة في دريسدن",
-   "summary": "تريد شركة فولكس فاجن تطوير شرائح سياراتها الخاصة مع شركاء لم يتم تسميتهم بعد. يتم التصميم في مدينة دريسدن، وسيتبع ذلك ظهور السيارات الأولى في ثلاثينيات القرن الحالي. (فولكس فاجن، المعالج)",
-   "title_orig": "Lambda 51°: VW will maßgeschneiderte Chips in Dresden entwickeln",
-   "source": "Golem",
-   "url": "https://www.golem.de/news/lambda-51-vw-will-massgeschneiderte-chips-in-dresden-entwickeln-2612-216302.html",
-   "time": "2026-12-11T15:32:01+00:00"
-  },
-  {
-   "cat": "tech",
    "title": "مسبار ناسا IMAP: خرائط جديدة تظهر هياكل غير معروفة على حافة النظام الشمسي",
    "summary": "تتعمق التلسكوبات الفضائية في المجرات البعيدة، لكن الغلاف الخارجي الواقي لنظامنا الشمسي يظل داكنًا بالنسبة للكاميرات. ومن أجل مسح منطقتنا الحدودية البعيدة، يحتاج المسبار الفضائي فقط إلى موقع قريب من الأرض. اقرأ المزيد على t3n.de",
    "title_orig": "Nasa-Sonde IMAP: Neue Karten zeigen unbekannte Strukturen am Rand des Sonnensystems",
    "source": "t3n",
    "url": "https://t3n.de/news/nasa-sonde-imap-rand-sonnensystem-1778346/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "time": "2026-12-11T15:30:58+00:00"
-  },
-  {
-   "cat": "tech",
-   "title": "إعلان: خوذة Sauron من Lego من The Lord of the Rings مرة أخرى بأقل سعر على أمازون",
-   "summary": "خوذة Sauron مصنوعة من 538 قطعة من الطوب بما في ذلك شخصية مصغرة وخاتم واحد متاحة مرة أخرى على أمازون. يتم أيضًا تقليل مجموعات HDR الأخرى. (سيد الخواتم، ليغو)",
-   "title_orig": "Anzeige: Saurons Helm von Lego aus Der Herr der Ringe wieder zum Amazon-Tiefstpreis",
-   "source": "Golem",
-   "url": "https://www.golem.de/news/anzeige-saurons-helm-von-lego-aus-der-herr-der-ringe-wieder-zum-amazon-tiefstpreis-2612-216296.html",
-   "time": "2026-12-11T15:22:01+00:00"
   },
   {
    "cat": "germany",
@@ -1128,7 +1193,7 @@
    "source": "DW عربية",
    "url": "https://www.dw.com/ar/ألمانيا-ـ-صعود-اليمين-المتطرف-تحت-مجهر-الصحافة-العالمية/a-80195640?maca=ara-rss-ar-all-1125-xml-mrss",
    "time": "2026-12-11T15:15:00+00:00",
-   "more": 5
+   "more": 3
   },
   {
    "cat": "city",
@@ -1147,15 +1212,6 @@
    "source": "t3n",
    "url": "https://t3n.de/news/schwarze-loecher-nasa-chandra-abstandsrekord-1778339/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "time": "2026-12-11T15:00:06+00:00"
-  },
-  {
-   "cat": "tech",
-   "title": "إعلان: إطار صورة رقمي مع Frameo بسعر خاص على أمازون",
-   "summary": "يتم تقليل إطار الصورة الرقمية المزود بشاشة IPS مقاس 10.1 بوصة وتطبيق Frameo وذاكرة سعة 32 جيجابايت وفتحة microSD في Amazon. (إطار الصورة الرقمية، الصورة)",
-   "title_orig": "Anzeige: Digitaler Bilderrahmen mit Frameo zum Aktionspreis bei Amazon",
-   "source": "Golem",
-   "url": "https://www.golem.de/news/anzeige-digitaler-bilderrahmen-mit-frameo-zum-aktionspreis-bei-amazon-2612-216295.html",
-   "time": "2026-12-11T14:35:01+00:00"
   },
   {
    "cat": "city",
@@ -1222,15 +1278,6 @@
    "time": "2026-12-11T13:07:27+00:00"
   },
   {
-   "cat": "tech",
-   "title": "تغيير في القانون عند التسوق: كيف يجب أن تحصل على الإيصال في المستقبل",
-   "summary": "رمز الاستجابة السريعة بدلاً من الإيصال الورقي: يجب أن يكون هذا هو المعيار عند التسوق في المستقبل. الهدف هو تقليل الأعمال الورقية للمواطنين والشركات. اقرأ المزيد على t3n.de",
-   "title_orig": "Gesetzesänderung beim Einkaufen: Wie du künftig den Kassenzettel bekommen sollst",
-   "source": "t3n",
-   "url": "https://t3n.de/news/gesetzesaenderung-beim-einkaufen-wie-du-kuenftig-den-kassenzettel-bekommen-sollst-1778266/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "time": "2026-12-11T12:40:32+00:00"
-  },
-  {
    "cat": "city",
    "title": "محطات القطار الجديدة في السدورف",
    "summary": "",
@@ -1249,68 +1296,22 @@
    "time": "2026-12-11T12:39:06+00:00"
   },
   {
-   "cat": "tech",
-   "title": "الهاتف الذكي، والساعة الذكية، والسيارة: هذا ما يكمن خلف الأبواب الرقمية",
-   "summary": "وبدلاً من الشوكولاتة، تخفي الأبواب الرقمية الهواتف الذكية والأجهزة القابلة للارتداء وفي بعض الأحيان حتى السيارة. كيف تعمل هذه التقويمات، وكيفية جمع المزيد من التذاكر والتعرف على المسابقات العادلة. اقرأ المزيد على t3n.de",
-   "title_orig": "Smartphone, Smartwatch, Auto: Das liegt hinter den digitalen Türchen",
-   "source": "t3n",
-   "url": "https://t3n.de/news/digitale-adventskalender-gewinnspiele-tipps-1777992/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "time": "2026-12-11T12:30:16+00:00"
-  },
-  {
-   "cat": "tech",
-   "title": "بعد Burn-In يأتي Edge Red: ما هي المشكلة التي يمكن أن تهدد تلفزيون OLED الخاص بك؟",
-   "summary": "قد تعاني بعض أجهزة تلفزيون OLED من ظاهرة جديدة تؤدي إلى انخفاض جودة الصورة بشكل ملحوظ. وفي اختبار طويل الأمد، تم اكتشاف \"الحافة الحمراء\" على عدة أجهزة. ما وراء ذلك. اقرأ المزيد على t3n.de",
-   "title_orig": "Nach Burn-In kommt Edge Rot: Welches Problem deinem OLED-Fernseher drohen könnte",
-   "source": "t3n",
-   "url": "https://t3n.de/news/oled-fernseher-edge-rot-problem-1778215/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "time": "2026-12-11T12:07:37+00:00"
-  },
-  {
-   "cat": "tech",
-   "title": "كلود يتحدث بـ \"غابرييل\" ليخفي منطقه: كيف يريد عالم لغوي الآن فك رموز اللغة",
-   "summary": "وفقًا لـ Anthropic، فقد أخفى نموذج كلود غير المنشور سابقًا أسبابه وراء اللغة المختلقة. لقد ألقى أحد اللغويين الآن نظرة فاحصة على الحالة ووجد فكرة أولية لفك التشفير. اقرأ المزيد على t3n.de",
-   "title_orig": "Claude spricht „Gaberil”, um sein Reasoning zu verschleiern: Wie ein Linguist die Sprache jetzt entschlüsseln will",
-   "source": "t3n",
-   "url": "https://t3n.de/news/claude-gaberil-linguist-entschluesselt-sprache-1778192/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "time": "2026-12-11T11:30:44+00:00"
-  },
-  {
-   "cat": "tech",
-   "title": "أمن تكنولوجيا المعلومات في المطار: يتمكن الباحثون الأمنيون من الوصول إلى بيانات جوازات سفر المشاهير والسياسيين",
-   "summary": "توني بلير وبوريس جونسون وحتى هاري وميغان: يدعي باحث أمني أمريكي أنه تمكن من الوصول إلى بياناتهم الحساسة. وتبدأ الحكومة البريطانية تحقيقا. اقرأ المزيد على t3n.de",
-   "title_orig": "IT-Sicherheit am Flughafen: Sicherheitsforscher erhält Zugriff auf Reisepass-Daten von Prominenten und Politikern",
-   "source": "t3n",
-   "url": "https://t3n.de/news/it-sicherheit-flughafen-reisepassdaten-prominent-politiker-1778214/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "time": "2026-12-11T10:50:13+00:00"
+   "cat": "papers",
+   "title": "أولريش سيغموند: Landesdigga أمام ماكدونالدز",
+   "summary": "أولريش سيغموند ضيف غير مدعو في صالون المجلس الاتحادي والمستشارية. لا يهم، فإن رئيس وزراء حزب البديل من أجل ألمانيا سيقول لنفسه: لدي كل ما لدي لنفسي.",
+   "title_orig": "Ulrich Siegmund: Der Landesdigga vorm McDonald’s",
+   "source": "FAZ",
+   "url": "https://www.faz.net/aktuell/politik/inland/urich-siegmund-der-landesdigga-vorm-mcdonald-s-201766179.html",
+   "time": "2026-12-11T10:50:26+00:00"
   },
   {
    "cat": "germany",
-   "title": "أوكسفام تحذر: ثروات المليارديرات تتضخم ومعاناة الفقراء تتفاقم",
-   "summary": "المليارديرات يزدادون ثراء، فيما تتسع معاناة ملايين الأشخاص حول العالم بفعل ارتفاع تكاليف المعيشة وأسعار الغذاء والطاقة. هذا هو التناقض الذي تكشفه أحدث دراسة لمنظمة أوكسفام، محذرة من اتساع فجوة اللامساواة الاقتصادية.",
-   "title_orig": "أوكسفام تحذر: ثروات المليارديرات تتضخم ومعاناة الفقراء تتفاقم",
-   "source": "DW عربية",
-   "url": "https://www.dw.com/ar/أوكسفام-تحذر-ثروات-المليارديرات-تتضخم-ومعاناة-الفقراء-تتفاقم/a-80198296?maca=ara-rss-ar-all-1125-xml-mrss",
-   "time": "2026-12-11T10:23:00+00:00"
-  },
-  {
-   "cat": "city",
-   "title": "الطقس ستولبرغ 7 أيام: توقعات الأسبوع",
+   "title": "تقرير عن النزاع الأوكراني عندما عرض سيجموند التحدث مع السفير الروسي، أصبح ميرز واضحًا",
    "summary": "",
-   "title_orig": "Wetter Stolberg 7 Tage: Vorhersage für die Woche",
-   "source": "wetter.net",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1BUEtvdVRJZU5RMUVEOEJURkNualo5dmxpNXZhYmtEMTM2MzdBbGFmaWpHOE5xQm5UUGM0SVljVFJlZXdhMW5BaHJxN3daQ1NRNU1HN0NGM1EyNmJKTkctcllqNmprTHJR?oc=5",
-   "time": "2026-12-11T09:42:03+00:00",
-   "more": 1
-  },
-  {
-   "cat": "city",
-   "title": "مكان جيد: ستلعب سيدات الاتحاد الألماني لكرة القدم أول مباراة على أرضهن في عام 2027 في آخن",
-   "summary": "",
-   "title_orig": "Gutes Pflaster: DFB-Frauen bestreiten erstes Heimspiel 2027 in Aachen",
-   "source": "Kicker",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRFNub3JVYzMtS1ZTZFJHbnpDaERJUXVpXzFCVzdpMlhmS2pjNno4alZwbEUwb1MwQnNEbTFDWWlkX3RnVURFYVAxXzc0S1ZWYTlzdGRwUldwdkMzTnpSWk54VmVnLWRUb0tjdVMzVlJQamY1WGNSRFJ1ZTg5QWpMY09yajdGMEJxTXRwcmNIN0ZZWG9qUW9tU0pvOGozWWNvVEl0TUhHTF9UUQ?oc=5",
-   "time": "2026-12-11T09:25:21+00:00"
+   "title_orig": "Bericht über Ukraine-Streit Als Siegmund ein Gespräch mit dem russischen Botschafter anbietet, wird Merz deutlich",
+   "source": "Tagesspiegel",
+   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNM0pNcFd4Nnl1Rm1Sd2t1UThGMzQzVlZxUWRzaFF6VmZFZDZ5Y1hhazBBemplSTJXVk5ySkJTUGhMS3RrZWZJT1ZhRGdEeEFKUnU1VnVTT19yQnc5aGlESzRHU0p2OFpLSnVxd2Z2dzUzczFzeUVaeko4dWMwOE9YVW1YMThWYUxtQk9fNDZsZDFmeUVlWEtHR1JsaGhwa3hMNUhHcDBEQ3hidlM2cmxabjRveHA1ODlFc1FUTlF6Uk5sczd3TlZVSlpKbktjcmJZQkZLazl3YmNfY3dNQ2VodUJfUHlsSTZScVFQVGdWWUMtNmJP?oc=5",
+   "time": "2026-12-11T10:45:00+00:00"
   },
   {
    "cat": "security",
@@ -1320,25 +1321,25 @@
    "source": "Polizei Aachen",
    "url": "https://www.presseportal.de/blaulicht/pm/11559/6408316",
    "time": "2026-12-11T09:06:39+00:00",
-   "more": 2
-  },
-  {
-   "cat": "security",
-   "title": "الاستعدادات الأولى لمحطة الإطفاء الجديدة في برينيج",
-   "summary": "",
-   "title_orig": "Erste Vorbereitungen für Breinigs neues Feuerwehrhaus",
-   "source": "Aachener Zeitung",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcG5pdkQtZk1FSGMzVk84djNwV05GcC1oeVF6NWJCc080a25BbDBpNHdkRHdDcHJvVWM0Ynd6V19Qb0xJbG8wejJoZ2tYbzYtc0dfdVZUQmVKeTNCQTE5OU0xUTY5Tm1EX1J3dDgzQnEzQ2VTWlV5MWVMYzBtc3lucE9jbDZyaFBQSTVQMm1MOHViQ3hKM3Nkb2wyT0xVUWZqTThFVXlPZE52eFhIUFlMajZiNnFWenNvcm13STU5eHhTcDVLVFBBakhWN3I?oc=5",
-   "time": "2026-12-11T09:00:00+00:00"
+   "more": 1
   },
   {
    "cat": "germany",
-   "title": "التصعيد في شرق السودان يثير القلق الإقليمي.. ما حسابات مصر وإثيوبيا؟",
-   "summary": "يدفع التصعيد في محيط الدمازين بشرق السودان المنطقة نحو مرحلة جديدة من التعقيد مع اتساع الحرب. وتكتسب التطورات أهمية بفعل قربها من البحر الأحمر ما يضع مصر وإثيوبيا أمام حسابات متشابكة مع استمرار نزاع سد النهضة.",
-   "title_orig": "التصعيد في شرق السودان يثير القلق الإقليمي.. ما حسابات مصر وإثيوبيا؟",
-   "source": "DW عربية",
-   "url": "https://www.dw.com/ar/التصعيد-في-شرق-السودان-يثير-القلق-الإقليمي-ما-حسابات-مصر-وإثيوبيا؟/a-80190878?maca=ara-rss-ar-all-1125-xml-mrss",
-   "time": "2026-12-11T06:38:00+00:00"
+   "title": "حزب البديل من أجل ألمانيا يقدم مقترحًا لإنهاء عقود البث الحكومية",
+   "summary": "",
+   "title_orig": "AfD legt Antrag zur Kündigung der Rundfunkstaatsverträge vor",
+   "source": "MDR.de",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQdEJxb0pUZ1FBWmhfX25xeXNEQ29xVld2SlFDN1BMNnJTOUlTYWZpLXFMRlAyOF9TRjhGa2FEYXVBTlptSGVMcTFSOVljME5jNVVSNmhxUDlmS25Fbm02RURRTDdZQVBfUmlfSjZnQVV6S3ZLajZkOE54dlQ3V1p3SDBkTVpKR1gwSjhEdHBuWDhFYmJuWHNBcDBvUkpSVV9BYlJ0TFAtQmc3clNERnNSNXZhYVNqOGRRNU5qSEtURW9ya3BDV2dMLVplcUl4ZWJJTUVCVXRDb2QzLWtaS0pfRw?oc=5",
+   "time": "2026-12-11T08:22:01+00:00"
+  },
+  {
+   "cat": "germany",
+   "title": "احتجاجات ضد سيغموند عضو حزب البديل من أجل ألمانيا: بالنسبة لبوريس راين، كانت الانتخابات \"عملية ديمقراطية للغاية\"",
+   "summary": "",
+   "title_orig": "Proteste gegen AfD-Mann Siegmund: Für Boris Rhein war die Wahl ein „hochdemokratischer Vorgang“",
+   "source": "Frankfurter Rundschau",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSnJzVEdMY0pwWWxRTzZBYXNpRHlqam5mNUYxV1ViOEVFbTFoMkRISU1WRE9ja0dXWV9oblZhdnNSbUdwdTA0cDVJT0NGaThHelNJYVJvQkp0cndISTZDa0NXaUpzaWFSMnNXZDZJY19odlBpX2hNZ3NJdDBGRGI0WW5vbkJnYWVvZ3N6eUFtSWdnaVdSUUJRZGVkcno?oc=5",
+   "time": "2026-12-11T07:00:00+00:00"
   },
   {
    "cat": "city",
@@ -1405,13 +1406,22 @@
    "time": "2026-12-10T07:00:00+00:00"
   },
   {
+   "cat": "papers",
+   "title": "بعد انهيار الأسعار: يضرب انهيار البيتكوين آسيا بشكل أساسي",
+   "summary": "وقد استثمر مئات الملايين من المستثمرين حتى الآن في البيتكوين، وخاصة في الأسواق الناشئة. لكن الذكاء الاصطناعي الآن يهدد أصولهم على المدى الطويل. يحتاج رواد العملات المشفرة السابقون إلى إعادة التفكير في استراتيجياتهم.",
+   "title_orig": "Nach dem Kurseinbruch: Der Bitcoin-Absturz trifft vor allem Asien",
+   "source": "FAZ",
+   "url": "https://www.faz.net/premium/weltwirtschaft/finanzwelt/bitcoin-unter-druck-droht-ein-globaler-absturz-accg-201755715.html",
+   "time": "2026-12-10T05:46:00+00:00"
+  },
+  {
    "cat": "security",
-   "title": "الحادث A44: المسار الأيمن مغلق بالقرب من Alsdorf",
+   "title": "تم حل الحادث المزعوم على طريق A4 باتجاه آخن بسرعة",
    "summary": "",
-   "title_orig": "Unfall A44: Rechter Fahrstreifen bei Alsdorf gesperrt",
-   "source": "Antenne AC",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNLV9nY1JfcmRFc2hmZDdYcUJ0VDdhNmJUV2twckNXSXdFTld3QmhlZ21tUi1LUXpwWVR4YkV6U0htRDJ3ZTlPbUZ4Tms3OEd5dndPZmt0Ry0xdXlZNnVrakxKd0hkY1ROS01oWnZpRWpFY0V4S05ENjZHSU42V0pIdFgyR1loTWJZenFURFNJUkFiZ3psb0plYg?oc=5",
-   "time": "2026-12-10T06:44:00+00:00"
+   "title_orig": "Vermeintlicher Unfall auf der A4 Richtung Aachen schnell aufgelöst",
+   "source": "Aachener Zeitung",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPbVFWLTZtYWhVdzd2WldVSktVU2Z2bW1fc09qQmhpb0ZaMEF5cGJiOUt0YzdsQVhVaWNYMGZHY1dwZER5VXN1ZlVSZUdYU1BmZ1JCUDJra3VJTlRRU3dwZ2QzRXpWQUZHUmZXa2ppcVQ2OEgyODJ6c2ozX2dvLXNuY2R2SnJsT2hNUEEteGpBVFVPa1hlXzlCTVJxZDJKZW5KVk5keElOVU84MjBESExoTFY4UjVHZHl0NVhXUlhjemhTbWxQYzdVQzZqSnBJY1A2S01obUhyMXhscjducW52LQ?oc=5",
+   "time": "2026-12-09T17:00:43+00:00"
   },
   {
    "cat": "security",
@@ -1487,6 +1497,15 @@
    "time": "2026-12-09T07:46:00+00:00"
   },
   {
+   "cat": "papers",
+   "title": "البث المباشر: الأخبار على tagesschau24",
+   "summary": "التقارير الحالية والتحليلات المتعمقة والمقابلات: تابعوا برنامج قناة ARD الإخبارية tagesschau24 هنا.",
+   "title_orig": "Livestream: Die Nachrichten auf tagesschau24",
+   "source": "Tagesschau",
+   "url": "https://www.tagesschau.de/multimedia/livestreams/livestream-ts24-104.html",
+   "time": "2026-12-08T12:16:52+00:00"
+  },
+  {
    "cat": "security",
    "title": "POL-AC: تم فتح العشرات من الحاويات في إيشفايلر - سُرقت الأدوات والمعدات الكهربائية",
    "summary": "Eschweiler (ots) - اقتحم مجهولون ما مجموعه 34 حاوية في مرآب بشارع Kölner Straße وسرقوا أشياء. وفقًا للتحقيقات الحالية، يجب أن تكون الجريمة قد وقعت بين ظهر يوم الجمعة الماضي (26.12.04/...)",
@@ -1505,120 +1524,113 @@
    "time": "2026-12-08T11:28:00+00:00"
   },
   {
-   "cat": "security",
-   "title": "لا يوجد نظام إنذار: اقتحم الجناة مبنى المنتجع الصحي الذي تم تجديده باهظ الثمن",
-   "summary": "",
-   "title_orig": "Keine Alarmanlage: Täter dringen ins teuer sanierte Kurhaus ein",
-   "source": "Aachener Zeitung",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUVV5ZVhpeXg3Y3Q5Q1FxSk5IVlhTckNwTjNrRnVtbDdRYTBMbVk0RkNfTGRrbXVsWlZUeW1HeTdoaURNTXVENmI5TUdfS0duRGpLaTd1TzZtbmZhbDN0bFdGZjBFa0ZuaU5meE9sem00MWR2OGx3VE03MVgzQ0xYZXA1YkQxRjlzeFppQjF6YUF3RFFvN0lxSmhKMFVYZGp0amJ0OG5kZ3VvTWdwbG15bWZiS0FvQmdyanhWVkNjUXRScjRRcGNRTEJsMzdxNGQwRm9FYnpn?oc=5",
-   "time": "2026-12-08T06:00:00+00:00"
+   "cat": "lebanon",
+   "title": "إرشادات أميركية جديدة للوقاية من أمراض القلب",
+   "summary": "أصدرت الكلية الأميركية لأمراض القلب والجمعية الأميركية للقلب إرشادات جديدة للوقاية من أمراض القلب، شكّلت تحولاً في النظرة الطبية إلى استهلاك الكحول، بعدما أكدت عدم صحة أن كمية منه تحقق فوائد وقائية منها، خلافاً للاعتقاد السائد لسنوات أن شربالنبيذ باعتدال قد يكون مفيداً للصحة.واستندت التوصيات إلى مراجعة الأدلة العلمية الحديثة التي أظهرت أن تناول مشروب كحولي واحد يومياً يرتبط بارتفاعات طفيفة في ضغط ",
+   "title_orig": "إرشادات أميركية جديدة للوقاية من أمراض القلب",
+   "source": "النهار",
+   "url": "https://www.annahar.com/health-science/374699/إرشادات-أميركية-جديدة-للوقاية-من-أمراض-القلب",
+   "time": null,
+   "more": 1
   },
   {
    "cat": "lebanon",
-   "title": "وزير الداخلية السوري: توقيف أكثر من 7 آلاف من عناصر نظام الأسد وإحباط 50 عملية لـ\"داعش\"",
-   "summary": "كشف وزير الداخلية السوري أنس خطاب عن إلقاء القبض على أكثر من سبعة آلاف شخص من العاملين السابقين في المؤسسات العسكرية والأمنية التابعة لنظام الرئيس السابق بشار الأسد، معلناً إحباط أكثر من 50 عملية لتنظيم داعش، وتجاوز نسبة الدمج الأمني في محافظة الحسكة 60 في المئة.وأكد خطاب، في لقاء مع قناة الإخبارية السورية، الجمعة، أنّ الانتساب إلى الوزارة بات محصوراً بالدورات التأهيلية التي تخضع لمعايير واختبارات",
-   "title_orig": "وزير الداخلية السوري: توقيف أكثر من 7 آلاف من عناصر نظام الأسد وإحباط 50 عملية لـ\"داعش\"",
+   "title": "قتلى ومئات المصابين إثر انفجار في مصنع للمتفجرات في صربيا",
+   "summary": "أدى انفجار عنيف ليل الجمعة السبت في مصنع للمتفجرات قرب العاصمة الصربية بلغراد إلى سقوط عدد من القتلى وإصابة ما لا يقل عن 700 شخص، وفق هيئات إغاثة، فضلا عن أضرار جسيمة في المناطق المجاورة، ما دفع بالسلطات إلى إجلاء السكان.وأوضح رئيس الإدارة الوطنية لحالات الطوارئ لوكا تشاوسيتش لوسائل الإعلام في الموقع أن الانفجارات وقعت بُعيد الساعة الثالثة صباحاً (02:00 بتوقيت غرينتش) في مصنع برفا إيسكرا المتخصص ف",
+   "title_orig": "قتلى ومئات المصابين إثر انفجار في مصنع للمتفجرات في صربيا",
    "source": "النهار",
-   "url": "https://www.annahar.com/syria-news/374685/وزير-الداخلية-السوري-توقيف-أكثر-من-7-لاف-من-عناصر-نظام-الأسد-وإحباط-50-عملية-لـداعش",
+   "url": "https://www.annahar.com/international/europe/374689/انفجارات-قوية-قرب-مصنع-برفا-إيسكرا-للمتفجرات-في-صربيا-فيديو",
+   "time": null,
+   "more": 1
+  },
+  {
+   "cat": "lebanon",
+   "title": "ترامب يمهل الإدارات الفدرالية 90 يوماً لرصد ثغراتها بمواجهة الهجمات السيبرانية",
+   "summary": "منح الرئيس الأميركي دونالد ترامب الجمعة الإدارات الفدرالية المدنية مهلة 90 يوماً لتقييم مخاطر القرصنة التي قد تتعرض لها أنظمتها المتاحة عبر الإنترنت، وفق مذكرة أصدرها البيت الأبيض.وفي إشارة إلى البنية التحتية الحيوية للبلاد، أكد الرئيس الأميركي أن العديد من هذه الأنظمة الرقمية تتقادم وتصبح أكثر عرضة للهجمات السيبرانية، وهي مخاطر تزايدت حدتها في الأشهر الأخيرة مع التطور المتسارع في مجال الذكاء الاص",
+   "title_orig": "ترامب يمهل الإدارات الفدرالية 90 يوماً لرصد ثغراتها بمواجهة الهجمات السيبرانية",
+   "source": "النهار",
+   "url": "https://www.annahar.com/international/united-states/374733/ترامب-يمهل-الإدارات-الفدرالية-90-يوما-لرصد-ثغراتها-بمواجهة-الهجمات-السيبرانية",
    "time": null
   },
   {
    "cat": "lebanon",
-   "title": "علبي أمام مجلس الأمن: الاعتداءات الإسرائيلية الاستثناء الوحيد في مسار التحسّن",
-   "summary": "أكد مندوب سوريا الدائم لدى الأمم المتحدة إبراهيم علبي أنّ السوريين استعادوا بلادهم قبل عامين، ويواصلون اليوم بناءها معاً، مشدّداً على أنّ الاعتداءات الإسرائيلية تمثّل الاستثناء الوحيد في مسار التحسّن الذي شهدته البلاد خلال العامين الماضيين.ودعا علبي، خلال جلسة لمجلس الأمن الدولي حول الوضع في سوريا، الجمعة، الدول الأعضاء إلى مواصلة دعم بلاده، مؤكداً أنّ استقرار سوريا وازدهارها يمثّلان مصلحة مشتركة ",
-   "title_orig": "علبي أمام مجلس الأمن: الاعتداءات الإسرائيلية الاستثناء الوحيد في مسار التحسّن",
+   "title": "كيت ميدلتون تجمع نقشة التارتان ومجوهرات الليدي ديانا في إطلالة الميلاد",
+   "summary": "للأميرة كيت ميدلتون تقاليدها الخاصة في أناقة الميلاد، وهو ما كرّسته مدى ست سنوات من خلال إطلالاتها في حفل الترانيم السنوي Together at Christmas، الذي تستضيفه في كاتدرائية وستمنستر آبي في لندن. وهذا العام، اختارت أميرة ويلز أن تحتفي بالمناسبة بإحدى أكثر النقشات ارتباطاً بأزياء الموسم الاحتفالي: التارتان.التارتان بلمسة ملكيةفي إطلالتها مساء الجمعة 11 كانون الأول-ديسمبر، اختارت كيت ميدلتون معطفاً بنق",
+   "title_orig": "كيت ميدلتون تجمع نقشة التارتان ومجوهرات الليدي ديانا في إطلالة الميلاد",
    "source": "النهار",
-   "url": "https://www.annahar.com/syria-news/374681/علبي-أمام-مجلس-الأمن-الاعتداات-الإسرائيلية-الاستثنا-الوحيد-في-مسار-التحسن",
+   "url": "https://www.annahar.com/lifestyle/fashion/374721/يت-ميدلتون-تجمع-نقشة-التارتان-ومجوهرات-الليدي-ديانا-في-إطلالة-الميلاد",
    "time": null
   },
   {
    "cat": "lebanon",
-   "title": "قرار أميركي يثير مخاوف من تفكّك شبكة الإنترنت العالميّة",
-   "summary": "حذّرت جمعية الإنترنت (Internet Society) من أن قرار الحكومة الأميركية فرض قيود على شركة الاتصالات البريطانية RETN يهدد الإنترنت المفتوح والمترابط عالمياً، ويشكّل سابقة خطيرة. وحذّر أحد خبراء الشبكات من أن القرار قد يدفع حكومات أخرى إلى اتخاذ إجراءات مماثلة.وبحسب موقع The Register، أعلن مكتب الصناعة والأمن التابع لوزارة التجارة الأميركية القيود أواخر تشرين الثاني-نوفمبر 2026، مانعاً شركات الاتصالات ",
-   "title_orig": "قرار أميركي يثير مخاوف من تفكّك شبكة الإنترنت العالميّة",
+   "title": "\"شيفرون\" تقترب من حسم صفقة غرب القرنة 2",
+   "summary": "تتجه شركة شيفرون الأميركية إلى تعزيز حضورها في قطاع النفط العراقي، مع اقتراب المفاوضات المتعلقة بحقل غرب القرنة 2 من مراحلها النهائية، بعد إعلان فاجيت أليكبيروف، أحد مؤسسي شركة لوك أويل الروسية، أن الشركة باعت حصتها التشغيلية في الحقل إلى المجموعة الأميركية، في خطوة تعكس التحولات التي يشهدها قطاع الطاقة العراقي بفعل العقوبات الدولية وإعادة ترتيب استثمارات الشركات النفطية الأجنبية.وقال أليكبيروف، و",
+   "title_orig": "\"شيفرون\" تقترب من حسم صفقة غرب القرنة 2",
    "source": "النهار",
-   "url": "https://www.annahar.com/technology/374499/قرار-أميركي-يثير-مخاوف-من-تفكك-شبكة-الإنترنت-العالمية",
+   "url": "https://www.annahar.com/economy/374732/شيفرون-تقترب-من-حسم-صفقة-غرب-القرنة-2-تحول-جديد-في-خريطة-الاستثمارات-النفطية-العراقية",
    "time": null
   },
   {
    "cat": "lebanon",
-   "title": "نمو متوقع بـ10.9 في المئة في عام 2027... السعودية تتوقع استعادة زخم النمو القياسي",
-   "summary": "تضع توقعات النمو الاقتصادي السعودي خلال عام 2027 المملكة أمام اختبار اقتصادي لافت، في ظل التباين بين انكماش متوقع في العام الحالي وقفزة مرتقبة في العام المقبل تصل إلى 10.9%، بما يفتح باب التساؤل حول مدى قدرة الاقتصاد على استعادة زخم النمو، ومصادر هذه الطفرة المحتملة.وبين تعافي الأنشطة النفطية وتسارع القطاعات غير النفطية، تبرز مستهدفات الميزانية ورؤية 2030 كمحركين رئيسيين لتحديد ما إذا كانت القفزة ",
-   "title_orig": "نمو متوقع بـ10.9 في المئة في عام 2027... السعودية تتوقع استعادة زخم النمو القياسي",
+   "title": "\"رح نعيّد رغم كل شي\"... \"دار الميلاد\" من بكركي احتفاء بثقافة الحياة",
+   "summary": "في لبنان، لا ننتظر أن تنتهي العتمة كي نضيء، نحن نضيء كي تنتهي العتمة. ولعل في هذه العلاقة مع النور شيئاً من هوية بلد جعل من ثقافة الحياة جزءاً من تكوينه، حتى في أكثر أيامه قلقاً. فنحن أبناء النور، والنور لا يستأذن العتمة كي يضيء.رح نعيّد رغم كل شي... عبارة تختصر الكثير من وجدان اللبنانيين عشية الأعياد هذا العام. سنحتفل، لأن الفرح حق والأمل إيمان، ولأن التمسك بالحياة لا يعني أننا بمنأى عن الخوف، وإ",
+   "title_orig": "\"رح نعيّد رغم كل شي\"... \"دار الميلاد\" من بكركي احتفاء بثقافة الحياة",
    "source": "النهار",
-   "url": "https://www.annahar.com/economy/373741/السعودية-تتوقع-نموا-اقتصاديا-بنسبة-10-9-في-المئة-في-2027",
+   "url": "https://www.annahar.com/culture/374722/رح-نعيد-رغم-كل-شي-دار-الميلاد-من-بكركي-احتفا-بثقافة-الحياة",
    "time": null
   },
   {
    "cat": "lebanon",
-   "title": "شجرة الميلاد والزينة مصدر للحساسية خلال موسم الأعياد",
-   "summary": "مع حلول موسم الأعياد، قد لا تكون أشجار الميلاد والزينة المنزلية مصدراً للفرح والبهجة فحسب، بل قد تتحوّل أيضاً إلى محفّز لأعراض الحساسية، مثل العطس المتكرر وحكّة العينين، نتيجة تراكم العفن، حبوب اللقاح، الغبار وغيرها.وبحسب ما أورده موقع كليفلاند كلينيك، فإن الأشجار الطبيعية التي تُنقل إلى داخل المنازل قد تحمل على أغصانها العفن، كما يُمكن أن تحتوي على حبوب اللقاح. وأوضحت الدكتورة ساندرا هونغ، اختصاص",
-   "title_orig": "شجرة الميلاد والزينة مصدر للحساسية خلال موسم الأعياد",
+   "title": "الولايات المتحدة تفرض قيوداً على صادرات التقنيات الكمومية",
+   "summary": "أعلنت وزارة التجارة الأميركية الجمعة قواعد جديدة تهدف إلى تشديد شروط تصدير بعض البرمجيات والمعدات المرتبطة بالحوسبة الكمومية، في خطوة جديدة نحو تعزيز الرقابة على التقنيات التي تعتبرها أساسية.ومن المقرر أن تدخل القيود الجديدة حيّز التنفيذ الثلاثاء، وستشمل خصوصا بعض معدات التبريد التي تتيح زيادة سرعة المعالجة الحسابية في أجهزة الكمبيوتر الكمومية.وقالت وزارة التجارة الأميركية: من الضروري أن تفرض الول",
+   "title_orig": "الولايات المتحدة تفرض قيوداً على صادرات التقنيات الكمومية",
    "source": "النهار",
-   "url": "https://www.annahar.com/health-science/374532/ما-علاقة-شجرة-الميلاد-بأعراض-الحساسية",
+   "url": "https://www.annahar.com/international/united-states/374727/الولايات-المتحدة-تفرض-قيودا-على-صادرات-التقنيات-الكمومية",
    "time": null
   },
   {
    "cat": "lebanon",
-   "title": "5 أمور يجب معرفتها قبل المواجهة بين مانشستر سيتي وتشيلسي",
-   "summary": "يستضيف مانشستر سيتي نظيره تشيلسي على ملعب الاتحاد، السبت، في واحدة من أبرز مواجهات المرحلة الخامسة عشرة من الدوري الإنكليزي الممتاز لكرة القدم.ومع احتدام الصراع على اللقب، تكتسب المباراة أهمية كبيرة للفريقين، إذ يسعى فريق إنزو ماريسكا إلى تقليص الفارق مع المتصدر أرسنال، فيما يطمح تشيلسي إلى تعزيز حظوظه في حجز مقعد مؤهل إلى دوري أبطال أوروبا.5 أمور يجب معرفتها قبل المواجهة بين مانشستر سيتي وتشيلسي1",
-   "title_orig": "5 أمور يجب معرفتها قبل المواجهة بين مانشستر سيتي وتشيلسي",
+   "title": "الجيش اللبناني يلاحق مهرّبين ومطلقي نار في البقاع والشمال والجنوب",
+   "summary": "أوقف الجيش اللبناني 63 شخصاً، بينهم خمسة لبنانيين و57 سورياً وفلسطيني واحد، في إطار تدابير أمنية نفّذها في البقاع والشمال والجنوب، وضبط أسلحة حربية وكمية من المخدّرات.وأعلنت قيادة الجيش – مديرية التوجيه، في بيان اليوم السبت، أنّ التدابير شملت عمليات دهم وإقامة حواجز ظرفية لملاحقة المخلّين بالأمن ومكافحة التهريب.توقيف مهرّبين و57 سورياً في البقاعأوقفت وحدات الجيش المواطنَين (ر.ف.) و(ف.ح.) في عرسال ",
+   "title_orig": "الجيش اللبناني يلاحق مهرّبين ومطلقي نار في البقاع والشمال والجنوب",
    "source": "النهار",
-   "url": "https://www.annahar.com/sports/374610/5-أمور-يجب-معرفتها-قبل-المواجهة-بين-مانشستر-سيتي-وتشيلسي",
+   "url": "https://www.annahar.com/lebanon/374723/الجيش-اللبناني-يلاحق-مهربين-ومطلقي-نار-في-البقاع-والشمال-والجنوب",
    "time": null
   },
   {
    "cat": "lebanon",
-   "title": "المجلس العدلي... المسار الموازي لنزع السلاح",
-   "summary": "عندما قاطع وزراء حزب القوات اللبنانية جلسات مجلس الوزراء وعدم العودة إلا عند ادراج بند احالة قضية متفجرات ضهر البيدر، ضحكت أوساط حزب الله في سرها، تحت اعتقاد أن هذا البند يستحيل إدراجه، واذا أُدرج، يستحيل إقراره. وتُرجم هذا الموقف عبر التهديد بأن إحالة الملف من المحكمة العسكرية إلى القضاء العدلي تعني أن الدولة تأخذ البلاد نحو الفتنة والحرب الأهلية، على قاعدة أن الاستهداف في هذه الحالة ليس لحزب وإن",
-   "title_orig": "المجلس العدلي... المسار الموازي لنزع السلاح",
+   "title": "كيف سينطلق المحقّق العدلي في مهمّته غير المستحيلة؟",
+   "summary": "بعد موافقة مجلس القضاء الأعلى بالإجماع على تعيين القاضي ناجي الدّحداح محقّقاً عدلياً في قضية متفجّرات ضهر البيدر، وتوقيع وزير العدل عادل نصّار قرار تعيينه، ماذا عن مسار التحقيقات؟هل سنعود إلى ما كان يجري إبّان الحقبة السابقة، حيث الضغوط السورية، وبعدها ضغوط حزب الله، وخصوصاً ما حصل في انفجار المرفأ، يوم ذهب وفيق صفا مهدّداً القاضي طارق بيطار ومتوعداً إياه؟ وعليه، هل سينسحب ذلك على المحقّق العدلي ف",
+   "title_orig": "كيف سينطلق المحقّق العدلي في مهمّته غير المستحيلة؟",
    "source": "النهار",
-   "url": "https://www.annahar.com/articles/374538/المجلس-العدلي-المسار-الموازي-لنزع-السلاح",
+   "url": "https://www.annahar.com/lebanon/374713/كيف-سينطلق-المحقق-العدلي-في-مهمته-غير-المستحيلة",
    "time": null
   },
   {
    "cat": "lebanon",
-   "title": "\"حزب الله\": أبواب الوساطات موصدة",
-   "summary": "تداولت أوساط إعلامية أخيراً كلاماً مفاده أن حزب الله أوصد أبوابه أمام عروض وساطة أتته عبر أكثر من قناة، بقصد إيجاد تسوية، ولو مبدئية، تحول دون الانزلاق إلى مزيد من الأوضاع السلبية والمنطوية على مخاطر، والتي نشأت بعد قرار الحكومة إحالة ملف قضية شاحنة ضهر البيدر على المجلس العدلي.لا وقت للتوسطلكن الحزب أبلغ إلى النهار، عبر مصدر إعلامي رفيع، أن لا صحة إطلاقاً لهذا الكلام، لأن كل أقنية التواصل والحوار",
-   "title_orig": "\"حزب الله\": أبواب الوساطات موصدة",
+   "title": "\"واتساب\" يتيح إرسال الصور والفيديوات بجودتها الأصلية... ولكن بمقابل!",
+   "summary": "بدأ تطبيق واتساب بطرح ميزة جديدة لبعض مختبري إصداراته التجريبية على نظامي أندرويد وiOS، تتيح إرسال الصور ومقاطع الفيديو بجودتها الأصلية من دون ضغط، مباشرةً من محرّر الوسائط، ضمن المزايا الحصرية لمشتركي خدمة واتساب بلس (WhatsApp Plus).وبحسب تقريرين نشرهما موقع WABetaInfo المتخصص في متابعة تحديثات واتساب، في 11 كانون الأول - ديسمبر 2026، تتيح الميزة الجديدة الحفاظ على جودة الملفات الأصلية، خلافاً لخ",
+   "title_orig": "\"واتساب\" يتيح إرسال الصور والفيديوات بجودتها الأصلية... ولكن بمقابل!",
    "source": "النهار",
-   "url": "https://www.annahar.com/arc/analytical-articles/374475/حزب-الله-ابواب-الوساطات-موصدة",
+   "url": "https://www.annahar.com/technology/374711/واتساب-يتيح-إرسال-الصور-والفيديوهات-بجودتها-الأصلية-ولكن-بمقابل",
    "time": null
   },
   {
    "cat": "lebanon",
-   "title": "مجلس الشيوخ الأميركي يقر تمويلاً مؤقتاً لتجنب إغلاق الحكومة",
-   "summary": "أقر مجلس الشيوخ الأميركي، فجر اليوم السبت، تشريعاً ضمن استمرار تمويل الحكومة الفيدرالية حتى 19 آذار-مارس، متجاوزاً بذلك العقبة التشريعية الأخيرة أمام تجنب إغلاق حكومي خلال فترة عيد الميلاد.تمويل المحاربين القدامى والكونغرس لكامل العاموفّر مشروع القانون، الذي أقره مجلس النواب الأميركي في وقت سابق من هذا الأسبوع، تمويلاً لمعظم الوكالات الفيدرالية حتى 19 آذار-مارس، كما وفر تمويلاً لكامل العام لبرامج ",
-   "title_orig": "مجلس الشيوخ الأميركي يقر تمويلاً مؤقتاً لتجنب إغلاق الحكومة",
+   "title": "15 قتيلاً في غزة منذ تولّي آيزنكوت السلطة",
+   "summary": "قُتل 15 فلسطينياً على الأقل وأُصيب آخرون منذ فجر الجمعة وحتى صباح اليوم السبت، في سلسلة غارات جوية وقصف مدفعي وإطلاق نار طاولت مناطق متفرّقة من قطاع غزة، بحسب وكالة الأنباء الفلسطينية الرسمية وفا.ويأتي استمرار التصعيد بعدما أدّىغادي آيزنكوت اليمين الدستورية رئيساً للحكومة الإسرائيلية، الخميس 10 كانون الأول، عقب منح الكنيست الثقة لائتلافه الحكومي، منهياً حقبة نتنياهو في رئاسة الحكومة. 10 قتلى في أو",
+   "title_orig": "15 قتيلاً في غزة منذ تولّي آيزنكوت السلطة",
    "source": "النهار",
-   "url": "https://www.annahar.com/international/united-states/374680/مجلس-الشيوخ-الأميركي-يقر-تمويلا-مؤقتا-لتجنب-إغلاق-الحكومة",
+   "url": "https://www.annahar.com/arab-world/374717/15-قتيلا-في-غزة-منذ-تولي-يزنكوت-السلطة",
    "time": null
   },
   {
    "cat": "lebanon",
-   "title": "طروادة العظمي",
-   "summary": "في الوقت الذي احتل فيه ميناء جبل علي في دبي المركز التاسع عالمياً من حيث مناولة الحاويات، إذ كان نشاطه قد بلغ 615 مليون حاوية في 2025 معززاً مكانته ضمن أفضل موانئ العالم، كانت -ولا زالت- الحرب الإعلامية والاقتصادية تُشن ضده من إحدى الدول الشقيقة.إنهم يكررون على مسامعنا أن المنتجات -ولا سيما منها الغذائية- المصنّعة في جبل علي مضروبة، أي مغشوشة، فاسدة، تالفة، رديئة الجودة، مهلكة للصحة والمال، ومكانه",
-   "title_orig": "طروادة العظمي",
+   "title": "الحريري في ذكرى اغتيال جبران تويني: أيّ لبنان نريد؟ وطن سيّد حرّ مستقلّ أم ساحة مفتوحة؟",
+   "summary": "كتب الرئيس سعد الحريري عبر حسابه في منصة إكس: واحد وعشرون عاماً على اغتيال جبران تويني وما زال قسمه يتردد في الذاكرة والساحات، ومعه السؤال نفسه: أي لبنان نريد؟ وطن سيد حر مستقل أم ساحة مفتوحة؟.: في هذه الذكرى الأليمة نجدد التزامنا بالوقوف خلف الدولة ومؤسساتها وبالدفاع عن السلم الأهلي ومحاربة الفتنة، ونقول بكل وضوح إن الاحتكام إلى مؤسسات الدولة وقوانينها هو طريق الخلاص والنجاة لجميع اللبنانيين الذي",
+   "title_orig": "الحريري في ذكرى اغتيال جبران تويني: أيّ لبنان نريد؟ وطن سيّد حرّ مستقلّ أم ساحة مفتوحة؟",
    "source": "النهار",
-   "url": "https://www.annahar.com/articles/annahar-writers/374405/طروادة-العظمي",
-   "time": null
-  },
-  {
-   "cat": "lebanon",
-   "title": "الاتحاد الأوروبي... في مواجهة ذاته",
-   "summary": "دعت مارين لوبان، القيادية في حزب التجمع الوطني، إلى إقامة تحالف بين فرنسا وإيطاليا وإسبانيا، من أجل تنفيذ إصلاح سياسي كبير للاتحاد الأوروبي، الذي وصفته بأنه أصبح منظمة بيروقراطية وتقنية فقدت اتجاهها السياسي، وذلك خلال زيارة للعاصمة الإيطالية روما، الأحد 6 كانون الأول- ديسمبر الجاري، التقت في خلالها رئيسة الوزراء جورجيا ميلوني.لا تكمن أهمية اللقاء في الحدث بحدّ ذاته، بل في توقيته، إذ تنتظر فرنسا مع",
-   "title_orig": "الاتحاد الأوروبي... في مواجهة ذاته",
-   "source": "النهار",
-   "url": "https://www.annahar.com/articles/opinion/374403/الاتحاد-الأوروبي-في-مواجهة-ذاته",
-   "time": null
-  },
-  {
-   "cat": "lebanon",
-   "title": "ضهر البيدر بين نصّ المرسوم وسرديّة «حزب الله»",
-   "summary": "بين مرسوم إحالة متفجّرات ضهر البيدر إلى المجلس العدلي والسردية التي بناها «حزب الله» حوله، تكفي قراءة المادة الأولى لمعرفة أين ينتهي النصّ وأين يبدأ التهويل. فالمرسوم يتناول متفجّرات ضُبطت في مكان معلوم ويوم معلوم، ويُخضع للقضاء كلّ من يُظهر التحقيق أنّ له دوراً في القضية. أمّا في السجال الذي غذّاه الحزب، فقد تحوّلت الإحالة إلى استهداف للطائفة الشيعية، وجرى تصويرها مقدّمةً لتوقيف أمينه العام الشيخ",
-   "title_orig": "ضهر البيدر بين نصّ المرسوم وسرديّة «حزب الله»",
-   "source": "النهار",
-   "url": "https://www.annahar.com/articles/annahar-writers/374604/ضهر-البيدر-بين-نص-المرسوم-وسردية-حزب-الله",
+   "url": "https://www.annahar.com/lebanon/374716/الحريري-في-ذكرى-اغتيال-جبران-تويني-أي-لبنان-نريد-وطن-سيد-حر-مستقل-أم-ساحة-مفتوحة",
    "time": null
   }
  ]
