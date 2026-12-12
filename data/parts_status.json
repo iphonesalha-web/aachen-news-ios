@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T13:10:28Z",
+ "updated": "2026-12-12T14:08:57Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
@@ -31,7 +31,7 @@
    "id": "1796504985089",
    "name": "Lavazza Crema e Aroma 1kg",
    "max_price": 14,
-   "count": 6,
+   "count": 5,
    "deals": false,
    "both": true,
    "deal_count": 0,
@@ -49,13 +49,6 @@
      "url": "https://www.kleinanzeigen.de/s-anzeige/kaffeebohnen-lavazza-crema-e-aroma-1kg-neu-ovp/3532015383-248-1040",
      "src": "Kleinanzeigen",
      "date": "2026-10-05"
-    },
-    {
-     "title": "4x Lavazza Crema e Aroma Kaffeebohnen 1kg",
-     "price": 14.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/4x-lavazza-crema-e-aroma-kaffeebohnen-1kg/3596057282-248-2751",
-     "src": "Kleinanzeigen",
-     "date": "2026-12-11 10:34"
     },
     {
      "title": "☕ Lavazza Crema e Aroma – 2 x 1 kg Kaffeebohnen ☕",
@@ -255,6 +248,16 @@
    "id": "1797019747335",
    "name": "BMW X3 E83 2.5i Differential Hinterachsgetriebe Schalt 3.91 TN 7537722 / 7537721",
    "max_price": 399,
+   "count": 0,
+   "deals": false,
+   "both": true,
+   "deal_count": 0,
+   "cheapest": []
+  },
+  {
+   "id": "1797084535919",
+   "name": "BMW 7537722",
+   "max_price": 300,
    "count": 0,
    "deals": false,
    "both": true,

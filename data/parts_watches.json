@@ -205,5 +205,20 @@
   "max_price": 399,
   "deals_only": false,
   "deals_too": true
+ },
+ {
+  "id": "1797084535919",
+  "name": "BMW 7537722",
+  "queries": [
+   "BMW 7537722"
+  ],
+  "must": [
+   "BMW",
+   "7537722"
+  ],
+  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
+  "max_price": 300,
+  "deals_only": false,
+  "deals_too": true
  }
 ]
