@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T11:13:58Z",
+ "updated": "2026-12-12T12:09:01Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
@@ -31,11 +31,54 @@
    "id": "1796504985089",
    "name": "Lavazza Crema e Aroma 1kg",
    "max_price": 14,
-   "count": 0,
+   "count": 6,
    "deals": false,
    "both": true,
    "deal_count": 0,
-   "cheapest": []
+   "cheapest": [
+    {
+     "title": "Lavazza Kaffeebohnen  Crema e Aroma , 1 kg– Neu & ungeöffnet",
+     "price": 10.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-kaffeebohnen-crema-e-aroma-1-kg-neu-ungeoeffnet/3582128809-248-4325",
+     "src": "Kleinanzeigen",
+     "date": "2026-11-25"
+    },
+    {
+     "title": "Kaffeebohnen Lavazza Crema E Aroma 1kg NEU OVP",
+     "price": 12.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/kaffeebohnen-lavazza-crema-e-aroma-1kg-neu-ovp/3532015383-248-1040",
+     "src": "Kleinanzeigen",
+     "date": "2026-10-05"
+    },
+    {
+     "title": "4x Lavazza Crema e Aroma Kaffeebohnen 1kg",
+     "price": 14.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/4x-lavazza-crema-e-aroma-kaffeebohnen-1kg/3596057282-248-2751",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-11 10:34"
+    },
+    {
+     "title": "☕ Lavazza Crema e Aroma – 2 x 1 kg Kaffeebohnen ☕",
+     "price": 20.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/-lavazza-crema-e-aroma-2-x-1-kg-kaffeebohnen-/3576382085-248-3074",
+     "src": "Kleinanzeigen",
+     "date": "2026-11-19"
+    },
+    {
+     "title": "3x 1kg Lavazza Cafe Crema Classic e Aroma NEU ungeöffnet",
+     "price": 30.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/3x-1kg-lavazza-cafe-crema-classic-e-aroma-neu-ungeoeffnet/3557896439-248-16779",
+     "src": "Kleinanzeigen",
+     "date": "2026-10-31"
+    },
+    {
+     "title": "Lavazza Crema e Aroma 5 x 1 kg Packung.",
+     "price": 60.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/lavazza-crema-e-aroma-5-x-1-kg-packung-/3596639518-248-2096",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-11 21:15"
+    }
+   ]
   },
   {
    "id": "1796544579119",
