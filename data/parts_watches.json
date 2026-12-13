@@ -234,5 +234,28 @@
   "max_price": 500,
   "deals_only": false,
   "deals_too": true
+ },
+ {
+  "id": "1797192535732",
+  "name": "BMW 5er G30 G31 Hinterachsgetriebe Differential 2.47 Überze 9454750 8632067",
+  "queries": [
+   "BMW 5er G30 G31 Hinterachsgetriebe Differential 2.47 Überze 9454750 8632067"
+  ],
+  "must": [
+   "BMW",
+   "5er",
+   "G30",
+   "G31",
+   "Hinterachsgetriebe",
+   "Differential",
+   "2\\.47",
+   "Überze",
+   "9454750",
+   "8632067"
+  ],
+  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
+  "max_price": 500,
+  "deals_only": false,
+  "deals_too": true
  }
 ]
