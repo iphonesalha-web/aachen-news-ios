@@ -8,6 +8,8 @@ on:
       keywords:
         description: "Stichwörter im Titel, kommagetrennt"
         default: "verteilergetriebe,differential,differenzial,diferencial,differentiel,kardanwelle,achsträger,hinterachsträger,übersetzung,übstz"
+  schedule:
+    - cron: "*/15 * * * *"
 concurrency: ebay-buyer-msg
 jobs:
   s:
@@ -23,6 +25,6 @@ jobs:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          SEND: ${{ inputs.send == '1' && '1' || '' }}
-          KEYWORDS: ${{ inputs.keywords }}
+          SEND: ${{ (github.event_name == 'schedule' || inputs.send == '1') && '1' || '' }}
+          KEYWORDS: ${{ inputs.keywords || 'verteilergetriebe,differential,differenzial,diferencial,differentiel,kardanwelle,achsträger,hinterachsträger,übersetzung,übstz' }}
         run: python3 scripts/ebay_buyer_msg.py
