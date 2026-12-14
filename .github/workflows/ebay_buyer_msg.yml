@@ -1,0 +1,28 @@
+name: ebay-buyer-msg
+on:
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "1 = wirklich senden, sonst Trockenlauf"
+        default: "0"
+      keywords:
+        description: "Stichwörter im Titel, kommagetrennt"
+        default: "differential,getriebe,kardanwelle,achsgetriebe"
+concurrency: ebay-buyer-msg
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q firebase-admin
+      - env:
+          TOKEN_BMW: ${{ secrets.EBAY_USER_TOKEN_BMW }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          SEND: ${{ inputs.send == '1' && '1' || '' }}
+          KEYWORDS: ${{ inputs.keywords }}
+        run: python3 scripts/ebay_buyer_msg.py
