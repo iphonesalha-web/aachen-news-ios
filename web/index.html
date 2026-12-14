@@ -24,7 +24,7 @@
   .card p { margin:0 0 8px; font-size:15px; line-height:1.7; color:var(--ink); opacity:.9; }
   .src { font-size:13px; color:var(--muted); text-decoration:none; }
   .empty { text-align:center; color:var(--muted); padding:40px 0; }
-  .refresh { border:0; background:none; color:var(--accent); font-size:14px; padding:4px 0; }
+  .refresh { text-decoration:none; border:0; background:none; color:var(--accent); font-size:14px; padding:4px 0; }
 </style>
 </head>
 <body>
@@ -93,8 +93,25 @@ async function sendReq(payload, title) {
   return r.ok;
 }
 
+// بحث أرخص سعر: يفتح صفحة الأداة على الـ Pi (تعمل على شبكة البيت)
+const PRICE_URL = "http://192.168.178.140:8765/";
+
+function renderPriceSearch(list) {
+  const c = document.createElement("article");
+  c.className = "card";
+  const box = "width:100%;padding:10px;border-radius:10px;border:1px solid #ccd;font-size:16px;box-sizing:border-box";
+  c.innerHTML = `<h2>🔎 ابحث عن أرخص سعر</h2>
+    <p><input id="sq" placeholder="اسم القطعة أو رقمها" dir="auto" style="${box}"></p>
+    <p><a id="sb" class="refresh" href="${PRICE_URL}">ابحث</a></p>
+    <div class="src">يعمل على واي فاي البيت</div>`;
+  const q = c.querySelector("#sq"), b = c.querySelector("#sb");
+  q.oninput = () => { b.href = PRICE_URL + (q.value.trim() ? "?q=" + encodeURIComponent(q.value.trim()) : ""); };
+  list.appendChild(c);
+}
+
 function renderParts() {
   const list = document.getElementById("list");
+  renderPriceSearch(list);
   const add = document.createElement("article");
   add.className = "card";
   add.innerHTML = `<h2>إضافة قطعة للمراقبة</h2>
