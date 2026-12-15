@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape
 TOK = os.environ.get("TOKEN_BMW", "")
 if not TOK: raise SystemExit("ABORT: kein eBay-Token")
 APP, CERT = os.environ["EBAY_CLIENT_ID"], os.environ["EBAY_CLIENT_SECRET"]
-SEND = os.environ.get("SEND", "") == "1"; DAYS = int(os.environ.get("DAYS", "3"))
+SEND = os.environ.get("SEND", "") == "1"; DAYS = int(os.environ.get("DAYS", "4"))
 KW = [k.strip().lower() for k in os.environ.get("KEYWORDS", "").split(",") if k.strip()]
 if not KW: raise SystemExit("ABORT: keine KEYWORDS")
 NS = {"e": "urn:ebay:apis:eBLBaseComponents"}
@@ -39,8 +39,8 @@ def tg(msg):
 now = dt.datetime.utcnow(); f = lambda d: d.strftime("%Y-%m-%dT%H:%M:%S.000Z")
 orders, page, pages = [], 1, 1
 while page <= pages:
-    root = call("GetOrders", f"<DetailLevel>ReturnAll</DetailLevel><CreateTimeFrom>{f(now - dt.timedelta(days=DAYS))}</CreateTimeFrom>"
-        f"<CreateTimeTo>{f(now)}</CreateTimeTo><OrderRole>Seller</OrderRole><OrderStatus>All</OrderStatus>"
+    root = call("GetOrders", f"<DetailLevel>ReturnAll</DetailLevel><ModTimeFrom>{f(now - dt.timedelta(days=DAYS))}</ModTimeFrom>"
+        f"<ModTimeTo>{f(now)}</ModTimeTo><OrderRole>Seller</OrderRole><OrderStatus>All</OrderStatus>"
         f"<Pagination><EntriesPerPage>100</EntriesPerPage><PageNumber>{page}</PageNumber></Pagination>")
     if t(root, "e:Ack") not in ("Success", "Warning"):
         raise SystemExit("ABORT: eBay " + t(root, "e:Ack") + " " + t(root, "e:Errors/e:ShortMessage"))
