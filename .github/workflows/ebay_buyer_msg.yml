@@ -5,6 +5,9 @@ on:
       send:
         description: "1 = wirklich senden, sonst Trockenlauf"
         default: "0"
+      only:
+        description: "optional: nur diese OrderID"
+        default: ""
       keywords:
         description: "Stichwörter im Titel, kommagetrennt"
         default: "verteilergetriebe,differential,differenzial,diferencial,differentiel,kardanwelle,achsträger,hinterachsträger,übersetzung,übstz"
@@ -25,6 +28,8 @@ jobs:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          ONLY: ${{ inputs.only }}
+          EVENT: ${{ github.event_name }}
           SEND: ${{ (github.event_name == 'schedule' || inputs.send == '1') && '1' || '' }}
           KEYWORDS: ${{ inputs.keywords || 'verteilergetriebe,differential,differenzial,diferencial,differentiel,kardanwelle,achsträger,hinterachsträger,übersetzung,übstz' }}
         run: python3 scripts/ebay_buyer_msg.py

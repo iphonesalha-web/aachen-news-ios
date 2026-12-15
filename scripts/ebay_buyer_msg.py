@@ -10,6 +10,8 @@ APP, CERT = os.environ["EBAY_CLIENT_ID"], os.environ["EBAY_CLIENT_SECRET"]
 SEND = os.environ.get("SEND", "") == "1"; DAYS = int(os.environ.get("DAYS", "4"))
 KW = [k.strip().lower() for k in os.environ.get("KEYWORDS", "").split(",") if k.strip()]
 if not KW: raise SystemExit("ABORT: keine KEYWORDS")
+ONLY = os.environ.get("ONLY", "").strip(); MIN_PAID = os.environ.get("MIN_PAID", "2026-12-15T21:30:00Z")
+SCHED = os.environ.get("EVENT", "") == "schedule"
 NS = {"e": "urn:ebay:apis:eBLBaseComponents"}
 SUBJECT = "Ihre Bestellung: Fahrgestellnummer (VIN) benötigt"
 BODY = ("Guten Tag und vielen Dank für Ihren Kauf! Damit wir die Kompatibilität des Ersatzteils bestätigen können, "
@@ -50,6 +52,9 @@ while page <= pages:
 cand = []
 for o in orders:
     if not t(o, "e:PaidTime") or t(o, "e:OrderStatus") in ("Cancelled", "Inactive", "CancelPending"): continue
+    if ONLY and t(o, "e:OrderID") != ONLY: continue
+    if not ONLY and t(o, "e:PaidTime") < MIN_PAID.replace("Z", ".000Z"): continue
+    if t(o, "e:ShippedTime"): continue
     for tr in o.findall("e:TransactionArray/e:Transaction", NS):
         title = t(tr, "e:Item/e:Title")
         if any(k in title.lower() for k in KW):
@@ -79,7 +84,8 @@ while True:
         if t(m, "e:Subject") == SUBJECT: done.add((t(m, "e:RecipientUserID").lower(), t(m, "e:ItemID")))
     if page >= int(t(r, "e:PaginationResult/e:TotalNumberOfPages", "1") or 1): break
     page += 1
-if SEND and ref is None: print("INFO ohne Firestore: nur eBay-Gesendet-Ordner als Absicherung", flush=True)
+if SEND and ref is None and SCHED:
+    print("ABORT: Firestore nicht verfügbar, geplanter Lauf sendet nichts (Doppelsende-Schutz)", flush=True); SEND = False
 todo = [c for c in cand if c["oid"].replace("-", "_") not in sent and (c["user"].lower(), c["item"]) not in done]
 print(f"Bestellungen: {len(orders)} | bezahlt mit Stichwort: {len(cand)} | schon gesendet (eBay): {len(done)} | noch ohne Nachricht: {len(todo)} | SEND={int(SEND)}", flush=True)
 ok = 0
