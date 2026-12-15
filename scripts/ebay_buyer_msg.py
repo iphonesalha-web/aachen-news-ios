@@ -55,25 +55,43 @@ for o in orders:
         if any(k in title.lower() for k in KW):
             cand.append({"oid": t(o, "e:OrderID"), "item": t(tr, "e:Item/e:ItemID"), "user": t(o, "e:BuyerUserID"), "title": title}); break
 
-sent = {}
+sent = {}; db = ref = None; fs = None
 sa = os.environ.get("FIREBASE_SA", "")
-db = ref = None
 if sa:
-    import firebase_admin
-    from firebase_admin import credentials, firestore
-    firebase_admin.initialize_app(credentials.Certificate(json.loads(sa)))
-    db = firestore.client(); ref = db.collection("config").document("ebayMsgSent")
-    snap = ref.get(); sent = (snap.to_dict() or {}).get("sent", {}) if snap.exists else {}
-elif SEND: raise SystemExit("ABORT: FIREBASE_SA fehlt")
-todo = [c for c in cand if c["oid"].replace("-", "_") not in sent]
-print(f"Bestellungen: {len(orders)} | bezahlt mit Stichwort: {len(cand)} | noch ohne Nachricht: {len(todo)} | SEND={int(SEND)}", flush=True)
+    try:
+        import firebase_admin
+        from firebase_admin import credentials, firestore as fs
+        firebase_admin.initialize_app(credentials.Certificate(json.loads(sa)))
+        db = fs.client(); ref = db.collection("config").document("ebayMsgSent")
+        snap = ref.get(); sent = (snap.to_dict() or {}).get("sent", {}) if snap.exists else {}
+    except Exception as e:
+        print("WARN Firestore nicht verfügbar:", type(e).__name__, flush=True); ref = None
+# zweite, unabhängige Absicherung: bereits gesendete eBay-Nachrichten (Ordner Gesendet) -> (Empfänger, Artikel)
+done = set()
+page = 1
+while True:
+    r = call("GetMyMessages", f"<FolderID>1</FolderID><StartTime>{f(now - dt.timedelta(days=DAYS + 2))}</StartTime><EndTime>{f(now + dt.timedelta(days=1))}</EndTime>"
+             f"<DetailLevel>ReturnHeaders</DetailLevel><Pagination><EntriesPerPage>200</EntriesPerPage><PageNumber>{page}</PageNumber></Pagination>")
+    if t(r, "e:Ack") not in ("Success", "Warning"):
+        if SEND: raise SystemExit("ABORT: GetMyMessages " + t(r, "e:Errors/e:ShortMessage"))
+        break
+    for m in r.findall("e:Messages/e:Message", NS):
+        if t(m, "e:Subject") == SUBJECT: done.add((t(m, "e:RecipientUserID").lower(), t(m, "e:ItemID")))
+    if page >= int(t(r, "e:PaginationResult/e:TotalNumberOfPages", "1") or 1): break
+    page += 1
+if SEND and ref is None: print("INFO ohne Firestore: nur eBay-Gesendet-Ordner als Absicherung", flush=True)
+todo = [c for c in cand if c["oid"].replace("-", "_") not in sent and (c["user"].lower(), c["item"]) not in done]
+print(f"Bestellungen: {len(orders)} | bezahlt mit Stichwort: {len(cand)} | schon gesendet (eBay): {len(done)} | noch ohne Nachricht: {len(todo)} | SEND={int(SEND)}", flush=True)
 ok = 0
 for c in todo:
     if not SEND: continue
     r = call("AddMemberMessageAAQToPartner", f"<ItemID>{c['item']}</ItemID><MemberMessage><Subject>{escape(SUBJECT)}</Subject>"
              f"<Body>{escape(BODY)}</Body><QuestionType>General</QuestionType><RecipientID>{escape(c['user'])}</RecipientID></MemberMessage>")
     if t(r, "e:Ack") in ("Success", "Warning"):
-        ok += 1; ref.set({"sent": {c["oid"].replace("-", "_"): firestore.SERVER_TIMESTAMP}}, merge=True)
+        ok += 1
+        try:
+            if ref is not None: ref.set({"sent": {c["oid"].replace("-", "_"): fs.SERVER_TIMESTAMP}}, merge=True)
+        except Exception: pass
         tg(f"✉️ رسالة VIN أُرسلت تلقائياً\nالمشتري: {c['user']}\nالقطعة: {c['title']}")
     else:
         print("FAIL", c["oid"][-4:], t(r, "e:Errors/e:ShortMessage"), flush=True)
