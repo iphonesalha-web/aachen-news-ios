@@ -11,8 +11,6 @@ on:
       keywords:
         description: "Stichwörter im Titel, kommagetrennt"
         default: "verteilergetriebe,differential,differenzial,diferencial,differentiel,kardanwelle,achsträger,hinterachsträger,übersetzung,übstz"
-  schedule:
-    - cron: "*/15 * * * *"
 concurrency: ebay-buyer-msg
 jobs:
   s:
