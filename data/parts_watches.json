@@ -16,23 +16,6 @@
   "min_price": 60
  },
  {
-  "id": "1796504985089",
-  "name": "Lavazza Crema e Aroma 1kg",
-  "queries": [
-   "Lavazza Crema e Aroma 1kg"
-  ],
-  "must": [
-   "Lavazza",
-   "Crema",
-   "Aroma",
-   "1kg"
-  ],
-  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
-  "max_price": 14,
-  "deals_only": false,
-  "deals_too": true
- },
- {
   "id": "1796544579119",
   "name": "33316782158",
   "queries": [
