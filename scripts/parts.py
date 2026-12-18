@@ -7,6 +7,8 @@ TOKEN = os.environ.get("TG_BOT_TOKEN", "")
 CHAT = os.environ.get("TG_CHAT_ID", "")
 EBAY_ID = os.environ.get("EBAY_CLIENT_ID", "")
 EBAY_SECRET = os.environ.get("EBAY_CLIENT_SECRET", "")
+SERPER = os.environ.get("SERPER_KEY", "").strip()
+FORCE_SHOP = os.environ.get("FORCE_SHOP", "") == "1"
 STATE = "data/parts_state.json"
 WATCHES_FILE = "data/parts_watches.json"
 OFFSET_FILE = "data/parts_offset.json"
@@ -147,6 +149,40 @@ def ebay(q, tok, maxp):
                         "date": _iso_local(it.get("itemCreationDate", ""))})
     except Exception:
         pass
+    return out
+
+def shopping_due():
+    """Google Shopping يعمل كل 6 ساعات فقط (لتوفير حصة المفتاح)، أو فوراً عند FORCE_SHOP=1."""
+    return bool(SERPER) and (FORCE_SHOP or time.gmtime().tm_hour % 6 == 5)
+
+def google_shopping(q):
+    """قطع جديدة من المتاجر عبر Serper (أو SerpApi إن كان المفتاح 64 حرفاً)."""
+    try:
+        if len(SERPER) == 64:
+            url = "https://serpapi.com/search.json?" + urllib.parse.urlencode(
+                {"engine": "google_shopping", "q": q, "gl": "de", "hl": "de", "google_domain": "google.de", "api_key": SERPER})
+            res = json.loads(urllib.request.urlopen(url, timeout=30).read())
+            rows = res.get("shopping_results", [])
+            link = lambda i: i.get("link") or i.get("product_link", "")
+            seller = lambda i: i.get("source", "")
+        else:
+            req = urllib.request.Request("https://google.serper.dev/shopping",
+                                         json.dumps({"q": q, "gl": "de", "hl": "de", "num": 40}).encode(),
+                                         {"X-API-KEY": SERPER, "Content-Type": "application/json"})
+            rows = json.loads(urllib.request.urlopen(req, timeout=30).read()).get("shopping", [])
+            link = lambda i: i.get("link", "")
+            seller = lambda i: i.get("source", "")
+    except Exception as e:
+        print("shopping failed", type(e).__name__)
+        return []
+    out = []
+    for i in rows:
+        title, price = i.get("title", ""), to_price(i.get("price") or "")
+        if not title or not link(i):
+            continue
+        sid = base64.urlsafe_b64encode(f"{seller(i)}|{title}".encode()).decode()[:40]
+        out.append({"id": "gs" + sid, "title": title, "price": price, "url": link(i),
+                    "src": "Google Shopping · " + (seller(i) or "?"), "date": ""})
     return out
 
 def ltr(s):
@@ -295,6 +331,8 @@ def main():
     me = tg_api("getMe").get("result", {})
     if me.get("username"):
         status["bot"] = me["username"]
+    shop_run = shopping_due()
+    print("google shopping:", "on" if shop_run else ("off (no key)" if not SERPER else "skipped (not due)"))
     for w in watches:
         found = {}
         if w.get("deals_only") or w.get("deals_too"):
@@ -304,6 +342,13 @@ def main():
             for q in w["queries"]:
                 for it in kleinanzeigen(q) + ebay(q, tok, w["max_price"]):
                     found.setdefault(it["id"], it)
+            if shop_run and w.get("shop", True) and w["queries"]:
+                gs_key = "gsinit:" + w["id"]
+                first_gs = gs_key not in state
+                for it in google_shopping(w["queries"][0]):
+                    it["base"] = first_gs          # أول مرة: نسجّل الموجود دون تنبيه
+                    found.setdefault(it["id"], it)
+                state[gs_key] = time.time()
         print(w["name"], "found", len(found), "baseline" if w.get("new") else "")
         matches = []
         for it in found.values():
@@ -315,7 +360,7 @@ def main():
             if key in state or (w["id"] == "0" and it["id"] in state):
                 continue
             state[key] = time.time()           # نسجّله دائماً حتى لا يعاد فحصه
-            if not ok or w.get("new"):
+            if not ok or w.get("new") or it.get("base"):
                 continue                        # أول فحص للقطعة: نسجّل الموجود فقط دون إغراق المحادثة
             if it["price"] is not None and (it["price"] > w["max_price"] or it["price"] < w.get("min_price", 0)):
                 continue
