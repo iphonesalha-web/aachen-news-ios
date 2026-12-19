@@ -334,6 +334,11 @@ elif MODE.startswith("fixphone"):
             r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
             print("FPREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:80] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:1]])
     print("FPSUM changed", ch)
+elif MODE.startswith("peek:"):
+    for i_ in MODE[5:].split(","):
+        r = getitem(i_)
+        g_ = lambda t: (re.findall(rf"<{t}>(.*?)</{t}>", r, re.S) or [""])[0]
+        print("PK", i_, "|", g_("Site"), "|", g_("ListingStatus"), "|", g_("StartTime"), "|", html.unescape(g_("Title"))[:90], "|", re.findall(r"<Ack>(.*?)<", r))
 elif MODE.startswith("textpeek:"):
     r = getitem(MODE[9:])
     if "<Description>" not in r: print("TP ERR", re.findall(r"<Ack>(.*?)<", r), re.findall(r"<LongMessage>(.*?)<", r)[:2], len(r)); raise SystemExit
