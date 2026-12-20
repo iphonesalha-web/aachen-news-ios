@@ -1,0 +1,11 @@
+name: fs-fields
+on: workflow_dispatch
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q firebase-admin
+      - env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+        run: python3 scripts/fs_fields.py
