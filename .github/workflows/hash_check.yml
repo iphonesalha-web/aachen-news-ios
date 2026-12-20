@@ -1,0 +1,11 @@
+name: hash-check
+on: workflow_dispatch
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --silent --no-audit --no-fund firebase-admin
+      - env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+        run: node scripts/hash_check.mjs
