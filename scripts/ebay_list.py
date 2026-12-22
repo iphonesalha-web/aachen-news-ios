@@ -334,6 +334,25 @@ elif MODE.startswith("fixphone"):
             r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
             print("FPREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:80] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:1]])
     print("FPSUM changed", ch)
+elif MODE.startswith("newlist"):
+    pubn = MODE.startswith("newlist!")
+    N = json.load(open("data/newlist.json", encoding="utf8"))
+    sp = "".join(f"<NameValueList><Name>{esc(k)}</Name><Value>{esc(v)}</Value></NameValueList>" for k, v in N["specifics"].items())
+    item = (f"<Item><Title>{esc(N['title'])}</Title><Description><![CDATA[{N['description']}]]></Description>"
+            f"<PrimaryCategory><CategoryID>{N['category']}</CategoryID></PrimaryCategory><StartPrice currencyID=\"EUR\">{N['price']}</StartPrice><ConditionID>3000</ConditionID>"
+            "<Country>DE</Country><Currency>EUR</Currency><Location>Alsdorf</Location><PostalCode>52477</PostalCode><DispatchTimeMax>2</DispatchTimeMax>"
+            "<ListingDuration>GTC</ListingDuration><ListingType>FixedPriceItem</ListingType><Quantity>1</Quantity>"
+            f"<ItemSpecifics>{sp}</ItemSpecifics><PictureDetails>{''.join('<PictureURL>'+esc(u)+'</PictureURL>' for u in N['pics'])}</PictureDetails>"
+            f"<SellerProfiles><SellerPaymentProfile><PaymentProfileID>{N['payment']}</PaymentProfileID></SellerPaymentProfile>"
+            f"<SellerReturnProfile><ReturnProfileID>{N['ret']}</ReturnProfileID></SellerReturnProfile>"
+            f"<SellerShippingProfile><ShippingProfileID>{N['ship']}</ShippingProfileID></SellerShippingProfile></SellerProfiles></Item>")
+    r = call("AddFixedPriceItem" if pubn else "VerifyAddFixedPriceItem", item)
+    print("NL Ack", re.findall(r"<Ack>(.*?)</Ack>", r))
+    for m in re.finditer(r"<Errors>(.*?)</Errors>", r, re.S):
+        b = m.group(1)
+        print("NL ERR", re.findall(r"<SeverityCode>(.*?)<", b), re.findall(r"<LongMessage>(.*?)<", b))
+    print("NL FEES", [f for f in re.findall(r"<Name>(.*?)</Name><Fee currencyID=\"EUR\">([\d.]+)</Fee>", r) if float(f[1]) > 0])
+    print("NL ITEMID", re.findall(r"<ItemID>(\d+)</ItemID>", r))
 elif MODE.startswith("refpeek:"):
     r = getitem(MODE[8:])
     g_ = lambda t: (re.findall(rf"<{t}>(.*?)</{t}>", r, re.S) or [""])[0]
