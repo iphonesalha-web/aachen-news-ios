@@ -334,6 +334,15 @@ elif MODE.startswith("fixphone"):
             r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
             print("FPREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:80] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:1]])
     print("FPSUM changed", ch)
+elif MODE.startswith("refpeek:"):
+    r = getitem(MODE[8:])
+    g_ = lambda t: (re.findall(rf"<{t}>(.*?)</{t}>", r, re.S) or [""])[0]
+    print("RP cat", g_("CategoryID"), "|", g_("CategoryName"))
+    print("RP cond", g_("ConditionID"), "disp", g_("DispatchTimeMax"), "loc", g_("Location"), g_("PostalCode"), "dur", g_("ListingDuration"))
+    print("RP profiles", re.findall(r"<(?:PaymentProfileID|ReturnProfileID|ShippingProfileID)>(\d+)<", r))
+    print("RP ship", re.findall(r"<ShippingService>(.*?)</ShippingService>", r)[:4], re.findall(r"<ShippingServiceCost[^>]*>(.*?)<", r)[:4], g_("ShipToLocations"))
+    print("RP specifics", re.findall(r"<NameValueList><Name>(.*?)</Name>(?:<Source>.*?</Source>)?<Value>(.*?)</Value>", r)[:15])
+    print("RP title", html.unescape(g_("Title")))
 elif MODE.startswith("peek:"):
     for i_ in MODE[5:].split(","):
         r = getitem(i_)
