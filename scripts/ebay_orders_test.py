@@ -24,3 +24,26 @@ if orders:
     print("Währungen:", dict(collections.Counter(re.findall(r'<Total currencyID="(\w+)"', x))))
     print("Status:", dict(collections.Counter(re.findall(r"<OrderStatus>(\w+)</OrderStatus>", x))))
     print("Positionen/Bestellung:", dict(collections.Counter(len(re.findall(r"<Transaction>", o)) for o in orders)))
+
+# آخر المبيعات: عنوان/سعر/تاريخ فقط، بلا أي بيانات مشترٍ
+import html as _h
+print("---- LASTSOLD ----")
+body2 = (f"<DetailLevel>ReturnAll</DetailLevel><ModTimeFrom>{f(now-dt.timedelta(days=30))}</ModTimeFrom>"
+         f"<ModTimeTo>{f(now)}</ModTimeTo><OrderRole>Seller</OrderRole><OrderStatus>All</OrderStatus>"
+         "<Pagination><EntriesPerPage>100</EntriesPerPage><PageNumber>1</PageNumber></Pagination>")
+xml2 = xml.replace(body, body2)
+x2 = urllib.request.urlopen(urllib.request.Request("https://api.ebay.com/ws/api.dll", data=xml2.encode(), headers=h), timeout=120).read().decode("utf8", "ignore")
+rows = []
+for o in re.findall(r"<Order>(.*?)</Order>", x2, re.S):
+    paid = (re.search(r"<PaidTime>(.*?)</PaidTime>", o) or [0, ""])[1]
+    created = (re.search(r"<CreatedTime>(.*?)</CreatedTime>", o) or [0, ""])[1]
+    total = (re.search(r"<Total currencyID=\"\w+\">(.*?)</Total>", o) or [0, ""])[1]
+    shipped = "ShippedTime" in o
+    status = (re.search(r"<OrderStatus>(\w+)</OrderStatus>", o) or [0, ""])[1]
+    for t in re.findall(r"<Transaction>(.*?)</Transaction>", o, re.S):
+        title = _h.unescape((re.search(r"<Title>(.*?)</Title>", t, re.S) or [0, ""])[1])
+        iid = (re.search(r"<ItemID>(\d+)</ItemID>", t) or [0, ""])[1]
+        rows.append((paid or created, created, title[:80], iid, total, status, shipped))
+rows.sort(reverse=True)
+print("ORDERS30", len(rows))
+for r in rows[:8]: print("LS", *r)
