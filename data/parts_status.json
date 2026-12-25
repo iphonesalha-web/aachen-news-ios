@@ -1,31 +1,16 @@
 {
- "updated": "2026-12-25T17:10:07Z",
+ "updated": "2026-12-25T18:09:20Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
    "id": "0",
    "name": "BMW X1 E84 — Hinterachsträger",
    "max_price": 250,
-   "count": 2,
+   "count": 0,
    "deals": false,
    "both": false,
    "deal_count": 0,
-   "cheapest": [
-    {
-     "title": "BMW X1 E84 sDrive18d Hinterachsträger Achsträger mit Stabilisator",
-     "price": 200.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-x1-e84-sdrive18d-hinterachstraeger-achstraeger-mit-stabilisator/3583713747-223-8339",
-     "src": "Kleinanzeigen",
-     "date": "2026-11-27"
-    },
-    {
-     "title": "Bmw X1 E84 Achsträger Hinterachse Hintenachsträger hinten",
-     "price": 999.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-x1-e84-achstraeger-hinterachse-hintenachstraeger-hinten/3414491717-223-1714",
-     "src": "Kleinanzeigen",
-     "date": "2026-12-17"
-    }
-   ]
+   "cheapest": []
   },
   {
    "id": "1796544579119",
@@ -110,19 +95,11 @@
    "id": "1796922635270",
    "name": "26117855000",
    "max_price": 700,
-   "count": 1,
+   "count": 0,
    "deals": false,
    "both": true,
    "deal_count": 0,
-   "cheapest": [
-    {
-     "title": "BMW M3 F80 M4 F82 CFK Kardanwelle 8600530 7855000 26117855000 TOP",
-     "price": 899.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-m3-f80-m4-f82-cfk-kardanwelle-8600530-7855000-26117855000-top/3565059261-223-1965",
-     "src": "Kleinanzeigen",
-     "date": "2026-12-08"
-    }
-   ]
+   "cheapest": []
   },
   {
    "id": "1796972938428",
@@ -138,7 +115,7 @@
    "id": "1797008992271",
    "name": "7602984",
    "max_price": 500,
-   "count": 4,
+   "count": 1,
    "deals": false,
    "both": true,
    "deal_count": 0,
@@ -149,27 +126,6 @@
      "url": "https://www.ebay.de/itm/407265379649?_skw=7602984&hash=item5ed2e88541:g:DmUAAeSw9bdquSdC",
      "src": "eBay",
      "date": "2026-10-04 12:27"
-    },
-    {
-     "title": "7552527 BMW E70 X5 Differential Hinterachsgetriebe 3.64 7602984",
-     "price": 950.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/7552527-bmw-e70-x5-differential-hinterachsgetriebe-3-64-7602984/3379143076-223-9193",
-     "src": "Kleinanzeigen",
-     "date": "2026-10-29"
-    },
-    {
-     "title": "7602984 7552528 7552527 BMW X5 E70 Hinterachsgetriebe 3.64",
-     "price": 1039.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/7602984-7552528-7552527-bmw-x5-e70-hinterachsgetriebe-3-64/3195698000-223-42",
-     "src": "Kleinanzeigen",
-     "date": "2026-12-16"
-    },
-    {
-     "title": "BMW X5 E70 3.0d 7552527 7602984 Hinterachsdifferential",
-     "price": 1069.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-x5-e70-3-0d-7552527-7602984-hinterachsdifferential/3161912154-223-20199",
-     "src": "Kleinanzeigen",
-     "date": "2026-12-08"
     }
    ]
   },
@@ -215,19 +171,11 @@
    "id": "1797184622041",
    "name": "8686203",
    "max_price": 500,
-   "count": 1,
+   "count": 0,
    "deals": false,
    "both": true,
    "deal_count": 0,
-   "cheapest": [
-    {
-     "title": "BMW 5 G30 G31 G38 Hinterachsgetriebe Differenzial 3310-8686203",
-     "price": 1700.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-5-g30-g31-g38-hinterachsgetriebe-differenzial-3310-8686203/3490368724-223-8175",
-     "src": "Kleinanzeigen",
-     "date": "2026-08-21"
-    }
-   ]
+   "cheapest": []
   },
   {
    "id": "1797192535732",
@@ -253,7 +201,7 @@
    "id": "1797858626472",
    "name": "7599469",
    "max_price": 300,
-   "count": 2,
+   "count": 1,
    "deals": false,
    "both": true,
    "deal_count": 0,
@@ -264,13 +212,6 @@
      "url": "https://www.ebay.de/itm/318024339672?_skw=7599469&hash=item4a0bba50d8:g:SgEAAeSwfUJpuspo",
      "src": "eBay",
      "date": "2026-03-18 16:56"
-    },
-    {
-     "title": "Bmw F20 F31 F30 Hinterachsdifferential 7599469",
-     "price": 350.0,
-     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-f20-f31-f30-hinterachsdifferential-7599469/3560266955-223-6232",
-     "src": "Kleinanzeigen",
-     "date": "2026-12-03"
     }
    ]
   }
