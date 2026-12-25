@@ -250,6 +250,45 @@ elif MODE.startswith("num7"):
             r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID>{tx}<Description><![CDATA[{nd}]]></Description></Item>")
             print("N7REV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
     print("N7SUM changed", ch)
+elif MODE.startswith("num9"):
+    apply = MODE.startswith("num9!:")
+    _a = MODE.split(":", 1)[1]
+    if _a.startswith("file:"):
+        _, fp, st, cn = _a.split(":"); ids_ = open(fp).read().split()[int(st):int(st) + int(cn)]
+    else: ids_ = _a.split(",")
+    _run8 = re.compile(r"\\d{8,}")
+    _grp = re.compile(r"(?<![\\w.,/-])\\d+(?: \\d+){1,5}(?![\\w])")
+    _pick9 = re.compile(r"[^.!?<>]*52477\\s+Alsdorf[^.!?<>]*[.!?]?", re.I)
+    def _g(m):
+        toks = m.group(0).split()
+        if len("".join(toks)) < 8: return m.group(0)
+        keep = []
+        for x in toks:
+            if len(x) >= 5 and x not in keep: keep.append(x)
+        return " ".join(keep)
+    def cut9(t):
+        t = _grp.sub(_g, t)
+        t = _run8.sub("", t)
+        t = _pick9.sub("", t)
+        t = re.sub(r"\\s+/\\s*(?=\\s|$)", " ", t)
+        return re.sub(r"\\s{2,}", " ", t)
+    ch = 0
+    for iid in ids_:
+        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
+        if not dm: print("N9 noDesc", iid); continue
+        d = html.unescape(dm.group(1))
+        parts_ = re.split(r"(<[^>]+>)", d)
+        nd = "".join(x if x.startswith("<") else cut9(x) for x in parts_)
+        nd = re.sub(r"<li>\\s*Weitere Angaben:\\s*</li>", "", nd)
+        tt = html.unescape(re.search(r"<Title>(.*?)</Title>", r, re.S).group(1)); nt = cut9(tt).strip()
+        if nd == d and nt == tt: print("N9 same", iid); continue
+        ch += 1; print("N9", iid, "descChanged", nd != d, "titleChanged", tt != nt, "len", len(d), "->", len(nd))
+        if apply:
+            tx = f"<Title>{esc(nt)}</Title>" if nt != tt else ""
+            r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID>{tx}<Description><![CDATA[{nd}]]></Description></Item>")
+            print("N9REV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2))
+    print("N9SUM changed", ch)
 elif MODE.startswith("clean2"):
     apply = MODE.startswith("clean2!:")
     _a = MODE.split(":", 1)[1]
