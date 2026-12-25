@@ -256,9 +256,9 @@ elif MODE.startswith("num9"):
     if _a.startswith("file:"):
         _, fp, st, cn = _a.split(":"); ids_ = open(fp).read().split()[int(st):int(st) + int(cn)]
     else: ids_ = _a.split(",")
-    _run8 = re.compile(r"\\d{8,}")
-    _grp = re.compile(r"(?<![\\w.,/-])\\d+(?: \\d+){1,5}(?![\\w])")
-    _pick9 = re.compile(r"[^.!?<>]*52477\\s+Alsdorf[^.!?<>]*[.!?]?", re.I)
+    _run8 = re.compile(r"\d{8,}")
+    _grp = re.compile(r"(?<![\w.,/-])\d+(?: \d+){1,5}(?![\w])")
+    _pick9 = re.compile(r"[^.!?<>]*52477\s+Alsdorf[^.!?<>]*[.!?]?", re.I)
     def _g(m):
         toks = m.group(0).split()
         if len("".join(toks)) < 8: return m.group(0)
@@ -270,8 +270,8 @@ elif MODE.startswith("num9"):
         t = _grp.sub(_g, t)
         t = _run8.sub("", t)
         t = _pick9.sub("", t)
-        t = re.sub(r"\\s+/\\s*(?=\\s|$)", " ", t)
-        return re.sub(r"\\s{2,}", " ", t)
+        t = re.sub(r"\s+/\s*(?=\s|$)", " ", t)
+        return re.sub(r"\s{2,}", " ", t)
     ch = 0
     for iid in ids_:
         r = getitem(iid)
@@ -280,7 +280,7 @@ elif MODE.startswith("num9"):
         d = html.unescape(dm.group(1))
         parts_ = re.split(r"(<[^>]+>)", d)
         nd = "".join(x if x.startswith("<") else cut9(x) for x in parts_)
-        nd = re.sub(r"<li>\\s*Weitere Angaben:\\s*</li>", "", nd)
+        nd = re.sub(r"<li>\s*Weitere Angaben:\s*</li>", "", nd)
         tt = html.unescape(re.search(r"<Title>(.*?)</Title>", r, re.S).group(1)); nt = cut9(tt).strip()
         if nd == d and nt == tt: print("N9 same", iid); continue
         ch += 1; print("N9", iid, "descChanged", nd != d, "titleChanged", tt != nt, "len", len(d), "->", len(nd))
