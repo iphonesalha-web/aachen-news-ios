@@ -274,7 +274,7 @@ elif MODE.startswith("num9"):
         return re.sub(r"\\s{2,}", " ", t)
     ch = 0
     for iid in ids_:
-        r = call("GetItem", f"<ItemID>{iid}</ItemID><DetailLevel>ReturnAll</DetailLevel>")
+        r = getitem(iid)
         dm = re.search(r"<Description>(.*?)</Description>", r, re.S)
         if not dm: print("N9 noDesc", iid); continue
         d = html.unescape(dm.group(1))
