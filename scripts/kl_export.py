@@ -12,11 +12,12 @@ def call(name, body, site="77"):
 def rd(p):
     try: return set(open(p).read().split())
     except Exception: return set()
+DE = rd("data/ship_ids.txt")
 bad = rd("data/pyro_ids.txt") | rd("data/hidden_union.txt")
 DIFF = re.compile(r"differenz|differential|hinterachsgetriebe|sperr|\bdiff\b|achsgetriebe|vorderachsgetriebe", re.I)
 PYRO = re.compile(r"airbag|gurtstraff|pretension|gasgenerator|pyro", re.I)
 cands = []
-for pg in range(1, 12):
+for pg in range(1, 126):
     r = call("GetMyeBaySelling", f"<ActiveList><Sort>CurrentPriceDescending</Sort><Pagination><EntriesPerPage>200</EntriesPerPage><PageNumber>{pg}</PageNumber></Pagination></ActiveList>")
     items = re.findall(r"<Item>(.*?)</Item>", r, re.S)
     if pg == 1: print("DBG", re.findall(r"<Ack>(.*?)</Ack>", r), re.findall(r"<ShortMessage>(.*?)</ShortMessage>", r), len(r), re.findall(r"<TotalNumberOfEntries>(\d+)", r))
@@ -27,11 +28,12 @@ for pg in range(1, 12):
         pm = re.search(r"<CurrentPrice[^>]*>([\d.]+)</CurrentPrice>", it); pr = float(pm.group(1)) if pm else 0
         site = re.search(r"<Site>(.*?)</Site>", it)
         if site and site.group(1) != "Germany": continue
+        if iid not in DE: continue
         if iid in bad or DIFF.search(t) or PYRO.search(t): continue
         if not re.search(r"[a-zäöü]{4}", t) or re.search(r"(Traduzione|Rapporto|Posteriore|Anteriore|Cambio )", t): continue  # translated copies
         cands.append((pr, iid, t))
     print("PAGE", pg, "cands", len(cands)); 
-    if len(cands) >= N * 3: break
+    if len(cands) >= N * 3 and pg >= 8: break
 cands.sort(reverse=True)
 out = pathlib.Path("data/kl"); out.mkdir(parents=True, exist_ok=True)
 n = 0
