@@ -1,0 +1,23 @@
+name: kl-export
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        default: "10"
+permissions:
+  contents: write
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          TOKEN_BMW: ${{ secrets.EBAY_USER_TOKEN_BMW }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          N: ${{ inputs.n }}
+        run: python3 scripts/kl_export.py
+      - run: |
+          cd data/kl && zip -qr ../kl_export.zip . && cd ../..
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add data/kl data/kl_export.zip; git commit -qm "kl export" || true; git push
