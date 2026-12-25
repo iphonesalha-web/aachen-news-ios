@@ -19,6 +19,7 @@ cands = []
 for pg in range(1, 12):
     r = call("GetMyeBaySelling", f"<ActiveList><Sort>PriceDescending</Sort><Pagination><EntriesPerPage>200</EntriesPerPage><PageNumber>{pg}</PageNumber></Pagination></ActiveList>")
     items = re.findall(r"<Item>(.*?)</Item>", r, re.S)
+    if pg == 1: print("DBG", re.findall(r"<Ack>(.*?)</Ack>", r), re.findall(r"<ShortMessage>(.*?)</ShortMessage>", r), len(r), re.findall(r"<TotalNumberOfEntries>(\d+)", r))
     if not items: break
     for it in items:
         iid = re.search(r"<ItemID>(\d+)</ItemID>", it).group(1)
