@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-27T10:09:06Z",
+ "updated": "2026-12-27T11:08:56Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
    "id": "0",
    "name": "BMW X1 E84 — Hinterachsträger",
    "max_price": 250,
-   "count": 2,
+   "count": 3,
    "deals": false,
    "both": false,
    "deal_count": 0,
@@ -17,6 +17,13 @@
      "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-x1-e84-sdrive18d-hinterachstraeger-achstraeger-mit-stabilisator/3583713747-223-8339",
      "src": "Kleinanzeigen",
      "date": "2026-12-27 11:08"
+    },
+    {
+     "title": "BMW 6792474 E84 Hinterachse Hinterachsträger",
+     "price": 667.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-6792474-e84-hinterachse-hinterachstraeger/3608440685-223-6300",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-27 11:54"
     },
     {
      "title": "Bmw X1 E84 Achsträger Hinterachse Hintenachsträger hinten",
@@ -100,11 +107,19 @@
    "id": "1796590915989",
    "name": "6792474",
    "max_price": 299,
-   "count": 0,
+   "count": 1,
    "deals": false,
    "both": true,
    "deal_count": 0,
-   "cheapest": []
+   "cheapest": [
+    {
+     "title": "BMW 6792474 E84 Hinterachse Hinterachsträger",
+     "price": 667.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-6792474-e84-hinterachse-hinterachstraeger/3608440685-223-6300",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-27 11:54"
+    }
+   ]
   },
   {
    "id": "1796922635270",
