@@ -384,7 +384,8 @@ elif MODE.startswith("newlist"):
             f"<ItemSpecifics>{sp}</ItemSpecifics><PictureDetails>{''.join('<PictureURL>'+esc(u)+'</PictureURL>' for u in N['pics'])}</PictureDetails>"
             f"<SellerProfiles><SellerPaymentProfile><PaymentProfileID>{N['payment']}</PaymentProfileID></SellerPaymentProfile>"
             f"<SellerReturnProfile><ReturnProfileID>{N['ret']}</ReturnProfileID></SellerReturnProfile>"
-            f"<SellerShippingProfile><ShippingProfileID>{N['ship']}</ShippingProfileID></SellerShippingProfile></SellerProfiles></Item>")
+            + (f"<SellerShippingProfile><ShippingProfileID>{N['ship']}</ShippingProfileID></SellerShippingProfile>" if N.get("ship") else "") + "</SellerProfiles>"
+            + (f"<ShippingDetails><ShippingType>Flat</ShippingType><ShippingServiceOptions><ShippingServicePriority>1</ShippingServicePriority><ShippingService>{N['ship_service']}</ShippingService><ShippingServiceCost currencyID=\"EUR\">{N['ship_cost']}</ShippingServiceCost></ShippingServiceOptions></ShippingDetails>" if not N.get("ship") else "") + "</Item>")
     r = call("AddFixedPriceItem" if pubn else "VerifyAddFixedPriceItem", item)
     print("NL Ack", re.findall(r"<Ack>(.*?)</Ack>", r))
     for m in re.finditer(r"<Errors>(.*?)</Errors>", r, re.S):
