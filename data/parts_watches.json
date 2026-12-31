@@ -268,5 +268,24 @@
   "max_price": 300,
   "deals_only": false,
   "deals_too": true
+ },
+ {
+  "id": "1798733364226",
+  "name": "BMW X1 E84 Hinter Achs Träger",
+  "queries": [
+   "BMW X1 E84 Hinter Achs Träger"
+  ],
+  "must": [
+   "BMW",
+   "X1",
+   "E84",
+   "Hinter",
+   "Achs",
+   "Träger"
+  ],
+  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
+  "max_price": 400,
+  "deals_only": false,
+  "deals_too": true
  }
 ]
