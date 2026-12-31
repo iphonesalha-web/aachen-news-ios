@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:11:50Z",
+ "updated": "2026-12-31T12:09:12Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
@@ -220,11 +220,19 @@
    "id": "1797084535919",
    "name": "BMW 7537722",
    "max_price": 300,
-   "count": 0,
+   "count": 1,
    "deals": false,
    "both": true,
    "deal_count": 0,
-   "cheapest": []
+   "cheapest": [
+    {
+     "title": "BMW X3 E83 Hinterachsgetriebe 3,91 7537722",
+     "price": 999.0,
+     "url": "https://www.kleinanzeigen.de/s-anzeige/bmw-x3-e83-hinterachsgetriebe-3-91-7537722/3612031484-223-1714",
+     "src": "Kleinanzeigen",
+     "date": "2026-12-31 12:18"
+    }
+   ]
   },
   {
    "id": "1797184622041",
