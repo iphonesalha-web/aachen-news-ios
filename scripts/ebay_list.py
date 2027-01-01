@@ -373,6 +373,17 @@ elif MODE.startswith("fixphone"):
             r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Description><![CDATA[{nd}]]></Description></Item>")
             print("FPREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:80] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:1]])
     print("FPSUM changed", ch)
+elif MODE.startswith("revnew"):
+    # يعدّل عنوان ووصف ومواصفات إعلان منشور من data/newlist.json (لا يغيّر السعر ولا الصور)
+    apply = MODE.startswith("revnew!:")
+    N = json.load(open("data/newlist.json", encoding="utf8"))
+    iid = MODE.split(":", 1)[1]
+    assert len(N["title"]) <= 80, len(N["title"])
+    sp = "".join(f"<NameValueList><Name>{esc(k)}</Name><Value>{esc(v)}</Value></NameValueList>" for k, v in N["specifics"].items())
+    print("RV", iid, "|", N["title"], "| specs", list(N["specifics"].items()))
+    if apply:
+        r2 = call("ReviseFixedPriceItem", f"<Item><ItemID>{iid}</ItemID><Title>{esc(N['title'])}</Title><Description><![CDATA[{N['description']}]]></Description><ItemSpecifics>{sp}</ItemSpecifics></Item>")
+        print("RVREV", iid, re.findall(r"<Ack>(.*?)</Ack>", r2), [m[:160] for m in re.findall(r"<LongMessage>(.*?)<", r2)[:3]])
 elif MODE.startswith("newlist"):
     pubn = MODE.startswith("newlist!")
     N = json.load(open("data/newlist.json", encoding="utf8"))
