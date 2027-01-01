@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T10:09:13Z",
+ "updated": "2027-01-01T11:08:49Z",
  "bot": "nizar_aachen_news_bot",
  "watches": [
   {
@@ -9,6 +9,7 @@
    "count": 3,
    "deals": false,
    "both": false,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": [
     {
@@ -41,6 +42,7 @@
    "count": 0,
    "deals": false,
    "both": false,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": []
   },
@@ -51,6 +53,7 @@
    "count": 0,
    "deals": false,
    "both": false,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": []
   },
@@ -61,6 +64,7 @@
    "count": 0,
    "deals": false,
    "both": false,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": []
   },
@@ -71,6 +75,7 @@
    "count": 4,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": [
     {
@@ -110,6 +115,7 @@
    "count": 1,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": [
     {
@@ -128,6 +134,7 @@
    "count": 1,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": [
     {
@@ -146,6 +153,7 @@
    "count": 0,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": []
   },
@@ -156,6 +164,7 @@
    "count": 4,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": [
     {
@@ -195,6 +204,7 @@
    "count": 1,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": [
     {
@@ -213,6 +223,7 @@
    "count": 0,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": []
   },
@@ -223,6 +234,7 @@
    "count": 1,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": [
     {
@@ -241,6 +253,7 @@
    "count": 2,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": [
     {
@@ -266,6 +279,7 @@
    "count": 0,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": []
   },
@@ -276,6 +290,7 @@
    "count": 0,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": []
   },
@@ -286,6 +301,7 @@
    "count": 2,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": [
     {
@@ -308,9 +324,10 @@
    "id": "1798733364226",
    "name": "BMW X1 E84 Hinter Achs Träger",
    "max_price": 400,
-   "count": 4,
+   "count": 5,
    "deals": false,
    "both": true,
+   "ovoko": false,
    "deal_count": 0,
    "cheapest": [
     {
@@ -326,6 +343,13 @@
      "url": "https://www.ebay.de/itm/128226198719?_skw=BMW+X1+E84+Hinter+Achs+Tr%C3%A4ger&hash=item1ddae084bf:g:YtUAAOSwJzxmNLft",
      "src": "eBay",
      "date": "2026-12-01 01:51"
+    },
+    {
+     "title": "Hintere Differenzial Achsträger Übersetzung 3:15 N20 OEM BMW E84 X1 11-15 99k",
+     "price": 198.38,
+     "url": "https://www.ebay.de/itm/287828327542?fits=Platform%3AE84%7CModel%3AX1+SUV%7CMake%3ABMW&_skw=BMW+X1+E84+Hinter+Achs+Tr%C3%A4ger&hash=item4303e7bc76:g:ENQAAeSwHUxqFIUT",
+     "src": "eBay",
+     "date": "2027-01-01 11:20"
     },
     {
      "title": "BMW X1 E84 sDrive18d Hinterachsträger Achsträger mit Stabilisator",
