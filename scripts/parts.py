@@ -292,10 +292,12 @@ def process_issues(watches):
             deals = mode == "deal"
             both = mode == "both"
             ovoko = mode == "ovoko"
-            words = [w for w in q.split(" ") if len(w) >= 2]
-            watches.append({"id": str(int(time.time() * 1000)), "name": q, "queries": [q],
+            words = [w.lstrip("+") for w in q.split(" ") if len(w) >= 2 and not w.startswith("-")]
+            bad = [re.escape(w[1:]) for w in q.split(" ") if w.startswith("-") and len(w) > 2]
+            base_q = " ".join(w.lstrip("+") for w in q.split(" ") if not w.startswith("-")) or q
+            watches.append({"id": str(int(time.time() * 1000)), "name": q, "queries": [base_q],
                             "must": [re.escape(w) for w in words],
-                            "exclude": r"\bsuche\b|gesucht|kapsel|pads|gemahlen",
+                            "exclude": "|".join([r"\bsuche\b|gesucht|kapsel|pads|gemahlen"] + bad),
                             "max_price": price, "new": True, "deals_only": deals, "deals_too": both, "ovoko": ovoko})
             changed = True
             tg(f"✅ أضفت من التطبيق ({'Ovoko + الإعلانات' if ovoko else 'الإعلانات + العروض' if both else 'عروض المتاجر' if deals else 'إعلانات مستعملة'}):\n🔎 {q}\n💶 أقصى سعر: {ltr(str(price) + ' €')}")
