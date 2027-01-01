@@ -291,13 +291,14 @@ def process_issues(watches):
             mode = str(req.get("mode") or ("deal" if req.get("deals") else "used"))
             deals = mode == "deal"
             both = mode == "both"
+            ovoko = mode == "ovoko"
             words = [w for w in q.split(" ") if len(w) >= 2]
             watches.append({"id": str(int(time.time() * 1000)), "name": q, "queries": [q],
                             "must": [re.escape(w) for w in words],
                             "exclude": r"\bsuche\b|gesucht|kapsel|pads|gemahlen",
-                            "max_price": price, "new": True, "deals_only": deals, "deals_too": both})
+                            "max_price": price, "new": True, "deals_only": deals, "deals_too": both, "ovoko": ovoko})
             changed = True
-            tg(f"✅ أضفت من التطبيق ({'الإعلانات + العروض' if both else 'عروض المتاجر' if deals else 'إعلانات مستعملة'}):\n🔎 {q}\n💶 أقصى سعر: {ltr(str(price) + ' €')}")
+            tg(f"✅ أضفت من التطبيق ({'Ovoko + الإعلانات' if ovoko else 'الإعلانات + العروض' if both else 'عروض المتاجر' if deals else 'إعلانات مستعملة'}):\n🔎 {q}\n💶 أقصى سعر: {ltr(str(price) + ' €')}")
         elif req.get("op") == "del":
             before = len(watches)
             watches[:] = [w for w in watches if str(w.get("id")) != str(req.get("id"))]
@@ -377,6 +378,7 @@ def main():
             "id": w["id"], "name": w["name"], "max_price": w["max_price"], "count": len(matches),
             "deals": bool(w.get("deals_only")),
             "both": bool(w.get("deals_too")),
+            "ovoko": bool(w.get("ovoko")),
             "deal_count": len([m for m in matches if m["id"].startswith("dl")]),
             "cheapest": [{"title": m["title"], "price": m["price"], "url": m["url"], "src": m["src"], "date": m.get("date", "")} for m in (priced + [m for m in matches if m['price'] is None])[:30]],
         })
