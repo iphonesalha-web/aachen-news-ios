@@ -287,5 +287,26 @@
   "max_price": 400,
   "deals_only": false,
   "deals_too": true
+ },
+ {
+  "id": "1798805348111",
+  "name": "‏BMW X1 E84 Schaltgetriebe Achsträger Achse hinten",
+  "queries": [
+   "‏BMW X1 E84 Schaltgetriebe Achsträger Achse hinten"
+  ],
+  "must": [
+   "‏BMW",
+   "X1",
+   "E84",
+   "Schaltgetriebe",
+   "Achsträger",
+   "Achse",
+   "hinten"
+  ],
+  "exclude": "\\bsuche\\b|gesucht|kapsel|pads|gemahlen",
+  "max_price": 300,
+  "deals_only": false,
+  "deals_too": false,
+  "ovoko": true
  }
 ]
